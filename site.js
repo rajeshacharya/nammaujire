@@ -75,7 +75,7 @@ function placeUrl(id) {
   return id<=5 ? '/locations/'+id+'/' : '/locations/?place='+id;
 }
 function placeImage(place,large=false) {
-  if (!place.image) return '<span class="guide-logo"><span class="mark">⛰</span><b>Namma Ujire</b></span>';
+  if (!place.image) return `<span class="guide-logo"><img loading="lazy" src="/images/ujire-${large?384:180}.png" alt="Namma Ujire"></span>`;
   return `<img class="${large?'cover':'photo'}" loading="${large?'eager':'lazy'}" src="${escapeText(place.image)}" alt="${escapeText(place.name)}">`;
 }
 function placeCards(list) {
