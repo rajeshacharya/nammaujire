@@ -13,7 +13,7 @@ const escapeText = value => String(value ?? '').replaceAll('&','&amp;').replaceA
 const date = value => new Date(value).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'});
 const matches = text => !query || query.toLowerCase().split(/\s+/).some(word => text.toLowerCase().includes(word));
 const encode = encodeURIComponent;
-const localNews = '/news.json';
+const localNews = '/news.json?v=ujire1';
 const liveNews = 'https://raw.githubusercontent.com/' + repo + '/main/community/news.json';
 const types = {'education':'Education','temples':'Temples','nature':'Nature','historical':'History'};
 const icons = [
@@ -23,7 +23,7 @@ const icons = [
 'M7 3H3v4c0 7 7 14 14 14h4v-5l-5-2-2 2a16 16 0 0 1-6-6l2-2z'
 ];
 function shortcuts() {
-  const links = [['daily','Local news','ಕನ್ನಡ ಸುದ್ದಿ'],['community','Ask Ujire','Local answers'],['services','Services','Find nearby'],['contacts','Emergency','Tap to call']];
+  const links = [['daily','Ujire news','ಕನ್ನಡ ಸುದ್ದಿ'],['community','Ask Ujire','Local answers'],['services','Services','Find nearby'],['contacts','Emergency','Tap to call']];
   return '<div class="shortcuts">' + links.map(([route,title,note],i) =>
     `<a class="tile" href="/${route}/"><span class="icon"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${icons[i]}"/></svg></span><span>${title}<small>${note}</small></span></a>`).join('') + '</div>';
 }
@@ -46,7 +46,7 @@ function renderNews(data,limit) {
   const stories = [];
   for (const [source,host] of Object.entries(publishers)) {
     for (const item of data[source]?.items || []) {
-      if (item.url.startsWith('https://'+host+'/') && matches(item.title+' '+source)) stories.push({...item,source});
+      if (item.location === 'Ujire' && item.url.startsWith('https://'+host+'/') && matches(item.title+' '+source+' Ujire ಉಜಿರೆ')) stories.push({...item,source});
     }
   }
   stories.sort((a,b)=>b.date.localeCompare(a.date));
@@ -213,7 +213,7 @@ async function start() {
       const source = params.get('source') || 'All';
       return `<a class="${name===source?'selected':''}" href="/daily/${name==='All'?'':'?source='+encode(name)}">${name}</a>`;
     });
-    main.innerHTML = `<h1>Belthangady news</h1><p>Kannada headlines updated every Monday. Open a story to read it at the source.</p><small id="checked"></small><div class="chips">${links.join('')}</div>${newsPanel}`;
+    main.innerHTML = `<h1>Ujire news</h1><p>Ujire headlines in Kannada, refreshed every Monday. Open a story to read it at the source.</p><small id="checked"></small><div class="chips">${links.join('')}</div>${newsPanel}`;
     news();
   } else if (area==='community') {
     main.innerHTML = `<h1>Community questions</h1><p>Ask a question, reply to a neighbour or vote on a helpful answer.</p><div class="split"><div class="panel">${questions}</div>${askForm()}</div>`;
@@ -247,7 +247,7 @@ async function start() {
     main.innerHTML = `<div class="hero"><span class="eyebrow">ದಕ್ಷಿಣ ಕನ್ನಡ &nbsp; / &nbsp; Karnataka</span>
     <h1>Namma Ujire</h1><p>Find local services, catch up on news and ask your neighbours.</p>${search()}</div>
     ${shortcuts()}
-    <div class="split"><div><div class="row"><h2>Local news</h2><a href="/daily/">All headlines →</a></div>${newsPanel}</div>
+    <div class="split"><div><div class="row"><h2>Ujire news</h2><a href="/daily/">All headlines →</a></div>${newsPanel}</div>
     <div>${ask}<section><div class="row"><h2>Quick calls</h2><a href="/contacts/">All numbers →</a></div><div class="panel">${calls(contacts.slice(0,3))}</div></section></div></div>
     <section>${explore}<div class="grid" id="places"></div></section>`;
     news(4);
