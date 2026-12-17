@@ -1,0 +1,1382 @@
+[
+  {
+    "id": 1,
+    "name": "SDM College (Autonomous)",
+    "area": "Ujire",
+    "category": "education",
+    "description": "Undergraduate college with arts, science and commerce departments. The postgraduate centre is listed separately.",
+    "map": "https://www.google.com/maps/search/?api=1&query=12.9902652%2C75.3326518",
+    "image": "/images/degree.jpg",
+    "source": "https://sdm.ac.in/"
+  },
+  {
+    "id": 2,
+    "name": "Sri Manjunatha Temple",
+    "area": "Dharmasthala",
+    "category": "temples",
+    "description": "The central shrine of Sri Kshetra Dharmasthala. The nearby basadi, museum and hill make a useful walking itinerary.",
+    "map": "https://www.google.com/maps/search/?api=1&query=12.9503489%2C75.3805616",
+    "image": "/images/2.jpg",
+    "source": "https://www.openstreetmap.org/relation/5523530"
+  },
+  {
+    "id": 3,
+    "name": "Charmadi Ghat",
+    "area": "Charmadi",
+    "category": "nature",
+    "description": "The winding NH 73 mountain road climbs from the taluk towards the high grasslands. Enjoy the forested ridges from designated stopping places.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Charmadi+Ghat%2C+Karnataka",
+    "image": "/images/ghat.jpg",
+    "source": "https://en.wikipedia.org/wiki/Ujire",
+    "credit": [
+      "Glany Saldanha",
+      "CC BY 3.0",
+      "https://commons.wikimedia.org/wiki/File:Charmadi_Ghat_-_panoramio_(1).jpg",
+      "https://creativecommons.org/licenses/by/3.0"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Jamalabad Fort (Gadaikallu)",
+    "area": "Nada",
+    "category": "historical",
+    "description": "A granite hill fort also called Narasimha Gada. Rock-cut steps ascend to the remains of the hilltop defences.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Jamalabad+Fort+Nada+Karnataka",
+    "image": "/images/4.jpg",
+    "source": "https://www.openstreetmap.org/node/2619352530"
+  },
+  {
+    "id": 5,
+    "name": "Netravati River",
+    "area": "Dharmasthala",
+    "category": "rivers",
+    "description": "The river crossing on the approach to Dharmasthala is a familiar landmark for pilgrims travelling from Ujire.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Netravati+bridge%2C+Dharmasthala",
+    "image": "/images/5.jpg",
+    "source": "https://www.shridharmasthala.org/history/place-to-visit"
+  },
+  {
+    "id": 6,
+    "name": "Bandaje Arbi Falls",
+    "area": "Bandaje",
+    "category": "falls",
+    "description": "The Bandaje stream drops over a cliff below the grasslands of the Charmadi range. This is a trekking destination.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Bandaje+Arbi+Falls%2C+Bandaje%2C+Belthangady%2C+Karnataka",
+    "image": "/images/bandaje.jpg",
+    "credit": [
+      "Sumesh Always",
+      "Public domain",
+      "https://commons.wikimedia.org/wiki/File:Bandaje_falls.jpg",
+      ""
+    ],
+    "source": "https://www.openstreetmap.org/way/404535983"
+  },
+  {
+    "id": 7,
+    "name": "St. Antony’s Church",
+    "area": "Ujire",
+    "category": "churches",
+    "description": "The Catholic parish church on the Ujire side of the Belthangady deanery.",
+    "map": "https://www.google.com/maps/search/?api=1&query=13.0030207%2C75.339625",
+    "source": "https://www.openstreetmap.org/node/1719092097"
+  },
+  {
+    "id": 8,
+    "name": "Shri Janardhana Swamy Temple",
+    "area": "Ujire",
+    "category": "temples",
+    "description": "A town-centre shrine dedicated to Janardhana, close to Ujire’s main junction.",
+    "map": "https://www.google.com/maps/search/?api=1&query=12.9963705%2C75.3302271",
+    "source": "https://www.openstreetmap.org/node/1719092090"
+  },
+  {
+    "id": 9,
+    "name": "Netravati Peak",
+    "area": "Western Ghats",
+    "category": "nature",
+    "description": "A high grassland trek with long views across the folded ridges of the Kudremukh landscape.",
+    "map": "https://www.google.com/maps/search/?api=1&query=13.1283843%2C75.3304916",
+    "image": "/images/peak.jpg",
+    "credit": [
+      "iMahesh",
+      "CC BY-SA 4.0",
+      "https://commons.wikimedia.org/wiki/File:Trekking_trail_on_Netravati_peak.jpg",
+      "https://creativecommons.org/licenses/by-sa/4.0"
+    ],
+    "source": "https://www.openstreetmap.org/node/10570936878"
+  },
+  {
+    "id": 10,
+    "name": "Arafa Jamia Masjid",
+    "area": "Atthaje, Ujire",
+    "category": "mosques",
+    "description": "Neighbourhood mosque serving the Atthaje area.",
+    "map": "https://www.google.com/maps/search/?api=1&query=13.0048246%2C75.3183023",
+    "source": "https://www.openstreetmap.org/node/8196836553"
+  },
+  {
+    "id": 11,
+    "name": "Bahubali Hill • Ratnagiri",
+    "area": "Dharmasthala",
+    "category": "jain",
+    "description": "A monumental standing figure of Bahubali crowns the hill above the temple town.",
+    "map": "https://www.google.com/maps/search/?api=1&query=12.9553045%2C75.3787059",
+    "image": "/images/bahubali.jpg",
+    "credit": [
+      "Gpkp",
+      "CC BY-SA 4.0",
+      "https://commons.wikimedia.org/wiki/File:Ratnagiri_(Bahubali_vihar),_Dharmasthala_(2025)_01.jpg",
+      "https://creativecommons.org/licenses/by-sa/4.0"
+    ],
+    "source": "https://www.openstreetmap.org/node/3420939180"
+  },
+  {
+    "id": 12,
+    "name": "Ermai Falls (Ermayi)",
+    "area": "Malavanthige",
+    "category": "falls",
+    "description": "A forest waterfall near Didupe with several rock shelves along the stream.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Ermai+Falls+%28Ermayi%29%2C+Malavanthige%2C+Belthangady%2C+Karnataka",
+    "image": "/images/ermai.jpg",
+    "source": "https://www.alivekodi.in/index.php/ermai-water-falls/"
+  },
+  {
+    "id": 13,
+    "name": "Manjusha Museum",
+    "area": "Dharmasthala",
+    "category": "historical",
+    "description": "A collection of coastal Karnataka household objects, traditional crafts and historical artefacts.",
+    "map": "https://www.google.com/maps/search/?api=1&query=12.9510623%2C75.3821411",
+    "image": "/images/manjusha.jpg",
+    "source": "https://www.openstreetmap.org/way/334971902"
+  },
+  {
+    "id": 14,
+    "name": "Sadashiva Rudra Temple • Surya",
+    "area": "Nada",
+    "category": "temples",
+    "description": "Known for clay offerings shaped like everyday objects, animals and houses. Also called Surya Temple.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Sadashiva+Rudra+Temple%2C+Nada%2C+Belthangady%2C+Karnataka",
+    "image": "/images/surya.jpg",
+    "source": "https://en.wikipedia.org/wiki/Ujire"
+  },
+  {
+    "id": 15,
+    "name": "Amedikallu Peak",
+    "area": "Shishila",
+    "category": "nature",
+    "description": "A steep Western Ghats summit recognised by its large rounded rocks and open upper slopes.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Amedikallu+Peak%2C+Shishila%2C+Belthangady%2C+Karnataka",
+    "image": "/images/amedikallu.jpg",
+    "credit": [
+      "IndianCourser",
+      "CC BY-SA 4.0",
+      "https://commons.wikimedia.org/wiki/File:Amedikallu-Peak-From-Shishila.jpg",
+      "https://creativecommons.org/licenses/by-sa/4.0"
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Bahubali Monolith • Gomateshwara",
+    "area": "Venur",
+    "category": "jain",
+    "description": "The Ajila dynasty’s riverside monolith anchors a group of Jain shrines near the Phalguni.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Bahubali+Monolith%2C+Venur%2C+Belthangady%2C+Karnataka",
+    "image": "/images/venur.jpg",
+    "credit": [
+      "Vikas m at English Wikipedia",
+      "Public domain",
+      "https://commons.wikimedia.org/wiki/File:Venur_-_Bahubali.JPG",
+      ""
+    ],
+    "source": "https://www.jainheritagecentres.com/news/news-updates/venur-mahamasthakabhisheka/"
+  },
+  {
+    "id": 17,
+    "name": "Shishila Fish Sanctuary",
+    "area": "Shishila",
+    "category": "rivers",
+    "description": "A stretch of the river beside the temple where the community protects native fish.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Shishila+Fish+Sanctuary%2C+Shishila%2C+Belthangady%2C+Karnataka",
+    "image": "/images/fish.jpg",
+    "credit": [
+      "IndianCourser",
+      "CC BY-SA 4.0",
+      "https://commons.wikimedia.org/wiki/File:ShishilaFish-01.jpg",
+      "https://creativecommons.org/licenses/by-sa/4.0"
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Holy Redeemer Church",
+    "area": "Belthangady",
+    "category": "churches",
+    "description": "The parish church in Belthangady town, also called Most Holy Redeemer Church.",
+    "map": "https://www.google.com/maps/search/?api=1&query=12.9933521%2C75.268606",
+    "image": "/images/redeemer.jpg",
+    "credit": [
+      "Glany Saldanha",
+      "CC BY-SA 4.0",
+      "https://commons.wikimedia.org/wiki/File:Most_Holy_Redeemer_Church_(Beltangady).jpg",
+      "https://creativecommons.org/licenses/by-sa/4.0"
+    ],
+    "source": "https://www.openstreetmap.org/node/8196772458"
+  },
+  {
+    "id": 19,
+    "name": "Shishileshwara Temple",
+    "area": "Shishila",
+    "category": "temples",
+    "description": "A riverside Shiva temple beside the protected fish habitat on the Kapila.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Shishileshwara+Temple%2C+Shishila%2C+Belthangady%2C+Karnataka",
+    "image": "/images/shishila.jpg",
+    "credit": [
+      "Sharmila UB",
+      "CC BY-SA 3.0",
+      "https://commons.wikimedia.org/wiki/File:Shishileshwara-Temple-13.jpg",
+      "https://creativecommons.org/licenses/by-sa/3.0"
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Bangadi Palace",
+    "area": "Bangadi",
+    "category": "historical",
+    "description": "A local heritage landmark associated with the Bangadi rulers. Check permission before entering the grounds.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Bangadi+Palace%2C+Bangadi%2C+Belthangady%2C+Karnataka",
+    "image": "/images/palace.jpg",
+    "credit": [
+      "Yakshitha",
+      "CC BY-SA 4.0",
+      "https://commons.wikimedia.org/wiki/File:%E0%B2%AC%E0%B2%82%E0%B2%97%E0%B2%BE%E0%B2%A1%E0%B2%BF_%E0%B2%85%E0%B2%B0%E0%B2%AE%E0%B2%A8%E0%B3%86.jpg",
+      "https://creativecommons.org/licenses/by-sa/4.0"
+    ]
+  },
+  {
+    "id": 21,
+    "name": "Chaturvimshati Tirthankara Basadi",
+    "area": "Bangadi",
+    "category": "jain",
+    "description": "An old Jain shrine in Bangadi, also mapped as Ancient Bangadi Basadi.",
+    "map": "https://www.google.com/maps/search/?api=1&query=13.0765145%2C75.3589867",
+    "image": "/images/bangadi.jpg",
+    "credit": [
+      "Yakshitha",
+      "CC BY-SA 4.0",
+      "https://commons.wikimedia.org/wiki/File:%E0%B2%9A%E0%B2%A4%E0%B3%81%E0%B2%B0%E0%B3%8D%E0%B2%B5%E0%B2%BF%E0%B2%82%E0%B2%B6%E0%B2%A4%E0%B2%BF_%E0%B2%A4%E0%B3%80%E0%B2%B0%E0%B3%8D%E0%B2%A5%E0%B2%82%E0%B2%95%E0%B2%B0%E0%B2%B0_%E0%B2%AC%E0%B2%B8%E0%B2%A6%E0%B2%BF,_%E0%B2%AC%E0%B2%82%E0%B2%97%E0%B2%BE%E0%B2%A1%E0%B2%BF.jpg",
+      "https://creativecommons.org/licenses/by-sa/4.0"
+    ],
+    "source": "https://www.openstreetmap.org/node/2574652242"
+  },
+  {
+    "id": 22,
+    "name": "Santhana Priya Naga Kshetra",
+    "area": "Ujire",
+    "category": "temples",
+    "description": "A local shrine associated with Naga worship.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Santhana+Priya+Naga+Kshetra%2C+Ujire%2C+Belthangady%2C+Karnataka",
+    "image": "/images/naga.jpg",
+    "credit": [
+      "Nagakshetra5",
+      "CC BY-SA 4.0",
+      "https://commons.wikimedia.org/wiki/File:Santhana_Priya_Naga_Kshetra.jpg",
+      "https://creativecommons.org/licenses/by-sa/4.0"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Ujire"
+  },
+  {
+    "id": 23,
+    "name": "St. Lawrence Cathedral",
+    "area": "Belthangady",
+    "category": "churches",
+    "description": "The Syro-Malabar Catholic cathedral in Belthangady town.",
+    "map": "https://www.google.com/maps/search/?api=1&query=12.981086%2C75.2839793",
+    "image": "/images/lawrence.jpg",
+    "credit": [
+      "Glany Saldanha",
+      "CC BY 3.0",
+      "https://commons.wikimedia.org/wiki/File:St._Lawrence_Church,_Belthangady_-_panoramio.jpg",
+      "https://creativecommons.org/licenses/by/3.0"
+    ],
+    "source": "https://www.openstreetmap.org/node/8196772464"
+  },
+  {
+    "id": 24,
+    "name": "Ettina Bhuja • Shishila view",
+    "area": "Shishila",
+    "category": "nature",
+    "description": "The distinctive ox-shoulder profile of Yettina Bhuja seen from the Shishila side of the Ghats. The map points to the village.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Shishila%2C+Karnataka",
+    "image": "/images/ettina.jpg",
+    "credit": [
+      "IndianCourser",
+      "CC BY-SA 4.0",
+      "https://commons.wikimedia.org/wiki/File:YettinaBhujaFromShishila.jpg",
+      "https://creativecommons.org/licenses/by-sa/4.0"
+    ]
+  },
+  {
+    "id": 25,
+    "name": "Kudremukh National Park",
+    "area": "Navoor side",
+    "category": "nature",
+    "description": "Forested valleys and high grasslands along the taluk’s northern edge. Arrange visits through authorised forest entry points.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Navoor%2C+Belthangady%2C+Karnataka",
+    "image": "/images/kudremukh.jpg",
+    "credit": [
+      "Satya swami kiran bandi",
+      "CC BY-SA 4.0",
+      "https://commons.wikimedia.org/wiki/File:Kudremukh_National_Park.jpg",
+      "https://creativecommons.org/licenses/by-sa/4.0"
+    ]
+  },
+  {
+    "id": 26,
+    "name": "Kudremukha Peak",
+    "area": "Kudremukh range",
+    "category": "nature",
+    "description": "The horse-face mountain on the edge of the taluk. The summit marker is separate from the authorised trailhead.",
+    "map": "https://www.google.com/maps/search/?api=1&query=13.1255691%2C75.2748196",
+    "image": "/images/kpeak.jpg",
+    "credit": [
+      "Abhishekwanderer",
+      "CC BY-SA 4.0",
+      "https://commons.wikimedia.org/wiki/File:KUDREMUKHA_1.jpg",
+      "https://creativecommons.org/licenses/by-sa/4.0"
+    ],
+    "source": "https://www.openstreetmap.org/node/1422424823"
+  },
+  {
+    "id": 27,
+    "name": "Lalithodyana Park",
+    "area": "Dharmasthala",
+    "category": "parks",
+    "description": "A landscaped garden for a quieter break between the pilgrimage town’s landmarks.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Lalithodyana+Park%2C+Dharmasthala%2C+Belthangady%2C+Karnataka",
+    "image": "/images/park.jpg",
+    "credit": [
+      "Gpkp",
+      "CC BY-SA 4.0",
+      "https://commons.wikimedia.org/wiki/File:Lalithodyana_park,_Dharmasthala_(2025)_01.jpg",
+      "https://creativecommons.org/licenses/by-sa/4.0"
+    ]
+  },
+  {
+    "id": 28,
+    "name": "Lalithodyana Aquarium",
+    "area": "Dharmasthala",
+    "category": "parks",
+    "description": "An aquarium within the Lalithodyana garden complex.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Lalithodyana+Aquarium%2C+Dharmasthala%2C+Belthangady%2C+Karnataka",
+    "image": "/images/aquarium.jpg",
+    "credit": [
+      "Gpkp",
+      "CC BY-SA 4.0",
+      "https://commons.wikimedia.org/wiki/File:Lalithodyana_Aquarium,_Dharmasthala_(2025)_07.jpg",
+      "https://creativecommons.org/licenses/by-sa/4.0"
+    ]
+  },
+  {
+    "id": 29,
+    "name": "Southadka Mahaganapathi Temple",
+    "area": "Kokkada",
+    "category": "temples",
+    "description": "An open-air Ganesha shrine known for rows of bells. The photo shows the temple’s bellada appa offering.",
+    "map": "https://www.google.com/maps/search/?api=1&query=12.8723709%2C75.3973615",
+    "image": "/images/southadka.jpg",
+    "credit": [
+      "Sannidhishetty",
+      "CC BY-SA 4.0",
+      "https://commons.wikimedia.org/wiki/File:Bellada_Appa_(Temple_Prasada).jpg",
+      "https://creativecommons.org/licenses/by-sa/4.0"
+    ],
+    "source": "https://www.openstreetmap.org/way/549550802"
+  },
+  {
+    "id": 30,
+    "name": "Shri Chandranatha Swamy Basadi",
+    "area": "Dharmasthala",
+    "category": "jain",
+    "description": "A Jain place of worship near the main temple complex, dedicated to Chandranatha.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Shri+Chandranatha+Swamy+Basadi%2C+Dharmasthala%2C+Belthangady%2C+Karnataka",
+    "image": "/images/chandra.jpg",
+    "source": "https://www.shridharmasthala.org/history/place-to-visit"
+  },
+  {
+    "id": 31,
+    "name": "Siddhavana Gurukula",
+    "area": "Ujire",
+    "category": "historical",
+    "description": "A residential learning landmark on the Dharmasthala road, also spelled Siddavana.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Siddhavana+Gurukula%2C+Ujire%2C+Belthangady%2C+Karnataka",
+    "image": "/images/1.jpg",
+    "credit": [
+      "Giri",
+      "CC BY-SA 3.0",
+      "https://commons.wikimedia.org/wiki/File:Siddavana_gurukula.JPG",
+      "https://creativecommons.org/licenses/by-sa/3.0"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Ujire"
+  },
+  {
+    "id": 32,
+    "name": "SDM Institute of Technology",
+    "area": "Ujire",
+    "category": "education",
+    "description": "The SDMIT engineering campus on Dharmasthala Road near Siddhavana.",
+    "map": "https://www.google.com/maps/search/?api=1&query=12.9901503%2C75.3410847",
+    "image": "/images/sdmit.jpg",
+    "credit": [
+      "Anudeep N Rao",
+      "CC BY-SA 4.0",
+      "https://commons.wikimedia.org/wiki/File:Sri_Dharmastala_Manjunatheshwara_Institute_of_Technology,_Ujire,_Dharmasthala,_Dakshina_Kannada,_Karnataka,_India_(2017).jpg",
+      "https://creativecommons.org/licenses/by-sa/4.0"
+    ],
+    "source": "https://www.openstreetmap.org/node/1719438199"
+  },
+  {
+    "id": 33,
+    "name": "SDM College of Naturopathy and Yogic Sciences",
+    "area": "Ujire",
+    "category": "education",
+    "description": "A specialist college for naturopathy and yoga education, also known as SDMCNYS.",
+    "map": "https://www.google.com/maps/search/?api=1&query=12.9891675%2C75.3370077",
+    "image": "/images/yoga.jpg",
+    "source": "https://www.openstreetmap.org/node/1719438205"
+  },
+  {
+    "id": 34,
+    "name": "SDM Postgraduate Centre",
+    "area": "Ujire",
+    "category": "education",
+    "description": "The postgraduate campus of SDM College for advanced study and research.",
+    "map": "https://www.google.com/maps/search/?api=1&query=12.9883233%2C75.3375089",
+    "image": "/images/pg.jpg",
+    "source": "https://www.openstreetmap.org/node/13623623908"
+  },
+  {
+    "id": 35,
+    "name": "SDM Pre-University College",
+    "area": "Ujire",
+    "category": "education",
+    "description": "The town’s SDM PU college for first and second PUC.",
+    "map": "https://www.google.com/maps/search/?api=1&query=12.9915198%2C75.331418",
+    "source": "https://www.openstreetmap.org/node/1719438188"
+  },
+  {
+    "id": 36,
+    "name": "SDM Residential PU College",
+    "area": "Ujire",
+    "category": "education",
+    "description": "SDM’s residential pre-university programme.",
+    "map": "https://www.google.com/maps/search/?api=1&query=SDM+Residential+PU+College%2C+Ujire%2C+Belthangady%2C+Karnataka",
+    "source": "https://www.sdmesociety.in/institutions/"
+  },
+  {
+    "id": 37,
+    "name": "SDM College of Education",
+    "area": "Ujire",
+    "category": "education",
+    "description": "Teacher education college offering the B.Ed. programme.",
+    "map": "https://www.google.com/maps/search/?api=1&query=SDM+College+of+Education%2C+Ujire%2C+Belthangady%2C+Karnataka",
+    "source": "https://www.sdmesociety.in/institutions/"
+  },
+  {
+    "id": 38,
+    "name": "SDM Institute of Education",
+    "area": "Ujire",
+    "category": "education",
+    "description": "Teacher training institute also listed as SDM D.Ed. College.",
+    "map": "https://www.google.com/maps/search/?api=1&query=SDM+Institute+of+Education%2C+Ujire%2C+Belthangady%2C+Karnataka",
+    "source": "https://www.sdmesociety.in/institutions/"
+  },
+  {
+    "id": 39,
+    "name": "SDM Polytechnic",
+    "area": "Ujire",
+    "category": "education",
+    "description": "Technical diploma college in Ujire.",
+    "map": "https://www.google.com/maps/search/?api=1&query=SDM+Polytechnic%2C+Ujire%2C+Belthangady%2C+Karnataka",
+    "source": "https://www.sdmesociety.in/institutions/"
+  },
+  {
+    "id": 40,
+    "name": "Anugraha Pre-University College",
+    "area": "Ujire",
+    "category": "education",
+    "description": "Pre-university education for classes 11 and 12.",
+    "map": "https://www.google.com/maps/search/?api=1&query=13.0030191%2C75.3411705",
+    "source": "https://www.openstreetmap.org/node/1719092084"
+  },
+  {
+    "id": 41,
+    "name": "Anugraha English Medium School",
+    "area": "Ujire",
+    "category": "education",
+    "description": "English-medium schooling from primary through secondary classes.",
+    "map": "https://www.google.com/maps/search/?api=1&query=13.002371%2C75.3400762",
+    "source": "https://www.openstreetmap.org/node/1719092085"
+  },
+  {
+    "id": 42,
+    "name": "SDM English Medium School (CBSE)",
+    "area": "Ujire",
+    "category": "education",
+    "description": "The CBSE school in the SDM group, separate from the state syllabus school.",
+    "map": "https://www.google.com/maps/search/?api=1&query=12.9883088%2C75.330626",
+    "source": "https://www.openstreetmap.org/node/9493190168"
+  },
+  {
+    "id": 43,
+    "name": "SDM English Medium School (State)",
+    "area": "Ujire",
+    "category": "education",
+    "description": "English-medium school following the Karnataka state syllabus.",
+    "map": "https://www.google.com/maps/search/?api=1&query=SDM+English+Medium+School+%28State%29%2C+Ujire%2C+Belthangady%2C+Karnataka",
+    "source": "https://sdm.ac.in/files/docs/naac-5/CollegeCalendar/CollegeCalendar2026-2027.pdf#page=52"
+  },
+  {
+    "id": 44,
+    "name": "SDM Secondary School",
+    "area": "Ujire",
+    "category": "education",
+    "description": "The Sri Dharmasthala Manjunatheshwara secondary school in Ujire.",
+    "map": "https://www.google.com/maps/search/?api=1&query=SDM+Secondary+School%2C+Ujire%2C+Belthangady%2C+Karnataka",
+    "source": "https://sdm.ac.in/files/docs/naac-5/CollegeCalendar/CollegeCalendar2026-2027.pdf#page=52"
+  },
+  {
+    "id": 45,
+    "name": "SDM Higher Primary School",
+    "area": "Ujire",
+    "category": "education",
+    "description": "The higher primary school run by the SDM education group.",
+    "map": "https://www.google.com/maps/search/?api=1&query=SDM+Higher+Primary+School%2C+Ujire%2C+Belthangady%2C+Karnataka",
+    "source": "https://sdm.ac.in/files/docs/naac-5/CollegeCalendar/CollegeCalendar2026-2027.pdf#page=52"
+  },
+  {
+    "id": 46,
+    "name": "Didupe Falls • Kadamagundi",
+    "area": "Didupe",
+    "category": "falls",
+    "description": "Also known as Anadka or Kadamgundi Falls. A forest walk leads towards the rocky cascade.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Didupe+Falls%2C+Didupe%2C+Belthangady%2C+Karnataka",
+    "image": "/images/didupe.jpg",
+    "credit": [
+      "Keerthanrao",
+      "CC BY-SA 4.0",
+      "https://commons.wikimedia.org/wiki/File:Didupe_waterfalls,_Ujire,_Dakshina_Kannada_(2016).jpg",
+      "https://creativecommons.org/licenses/by-sa/4.0"
+    ]
+  },
+  {
+    "id": 47,
+    "name": "Dondole Falls",
+    "area": "Kakkinje approach",
+    "category": "falls",
+    "description": "A forest waterfall in the Ghats approached from Kakkinje on the Ujire–Charmadi route.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Dondole+Falls%2C+Dondole%2C+Belthangady%2C+Karnataka",
+    "image": "/images/dondole.jpg",
+    "source": "https://www.karnataka.com/mangalore/dondole-falls/"
+  },
+  {
+    "id": 48,
+    "name": "Elaneeru Waterfalls",
+    "area": "Elaneeru",
+    "category": "falls",
+    "description": "A mountain stream cascade in the Elaneeru area towards the Ghats.",
+    "map": "https://www.google.com/maps/search/?api=1&query=13.1780076%2C75.3446843",
+    "source": "https://www.openstreetmap.org/node/5324733346"
+  },
+  {
+    "id": 49,
+    "name": "Kannada Erikallu",
+    "area": "Charmadi",
+    "category": "nature",
+    "description": "A named high point on the forested Charmadi ridge.",
+    "map": "https://www.google.com/maps/search/?api=1&query=13.0663497%2C75.454125",
+    "source": "https://www.openstreetmap.org/node/9007972362"
+  },
+  {
+    "id": 50,
+    "name": "Baale Kallu",
+    "area": "Charmadi",
+    "category": "nature",
+    "description": "A rocky peak along the Charmadi mountain range.",
+    "map": "https://www.google.com/maps/search/?api=1&query=13.0974661%2C75.4679037",
+    "source": "https://www.openstreetmap.org/node/9008195940"
+  },
+  {
+    "id": 51,
+    "name": "Bandaje Grassland Approach",
+    "area": "Charmadi range",
+    "category": "nature",
+    "description": "The transition from shaded trail to open grassland on the Bandaje trek.",
+    "map": "https://www.google.com/maps/search/?api=1&query=13.0982727%2C75.4142097",
+    "source": "https://www.openstreetmap.org/node/1621172478"
+  },
+  {
+    "id": 52,
+    "name": "Ghatikallu Viewpoint",
+    "area": "Western Ghats fringe",
+    "category": "nature",
+    "description": "An escarpment viewpoint overlooking forested valleys near the taluk boundary.",
+    "map": "https://www.google.com/maps/search/?api=1&query=13.1641263%2C75.3977743",
+    "source": "https://www.openstreetmap.org/node/2354398528"
+  },
+  {
+    "id": 53,
+    "name": "Maidadi Viewpoint",
+    "area": "Western Ghats fringe",
+    "category": "nature",
+    "description": "A ridge viewpoint near Ghatikallu on the highland side of the taluk boundary.",
+    "map": "https://www.google.com/maps/search/?api=1&query=13.1652831%2C75.3963046",
+    "source": "https://www.openstreetmap.org/node/6869026954"
+  },
+  {
+    "id": 54,
+    "name": "Guruvayana Kere",
+    "area": "Guruvayanakere",
+    "category": "rivers",
+    "description": "The lake that gives Guruvayanakere its name, west of Belthangady town.",
+    "map": "https://www.google.com/maps/search/?api=1&query=12.9868545%2C75.2505844",
+    "source": "https://www.openstreetmap.org/way/245986071"
+  },
+  {
+    "id": 55,
+    "name": "Phalguni River • Gurupura",
+    "area": "Venur",
+    "category": "rivers",
+    "description": "The Phalguni flows past Venur’s Jain heritage sites. Also known downstream as the Gurupura River.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Phalguni+River%2C+Venur%2C+Belthangady%2C+Karnataka",
+    "source": "https://www.jainheritagecentres.com/news/news-updates/venur-mahamasthakabhisheka/"
+  },
+  {
+    "id": 56,
+    "name": "Kapila • Shishila Hole",
+    "area": "Shishila",
+    "category": "rivers",
+    "description": "The river by Shishileshwara Temple and its community fish sanctuary.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Shishileshwara+Temple+Shishila",
+    "source": "https://www.openstreetmap.org/way/155559035"
+  },
+  {
+    "id": 57,
+    "name": "Vintage Car Museum",
+    "area": "Dharmasthala",
+    "category": "historical",
+    "description": "A collection of historic automobiles, separate from the Manjusha collection.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Vintage+Car+Museum%2C+Dharmasthala%2C+Belthangady%2C+Karnataka",
+    "source": "https://www.shridharmasthala.org/history/place-to-visit"
+  },
+  {
+    "id": 58,
+    "name": "SDM Manuscript Research Centre",
+    "area": "Dharmasthala",
+    "category": "historical",
+    "description": "A centre for preserving and studying manuscripts. Check visitor arrangements with the centre.",
+    "map": "https://www.google.com/maps/search/?api=1&query=SDM+Manuscript+Research+Centre%2C+Dharmasthala%2C+Belthangady%2C+Karnataka",
+    "source": "https://www.shridharmasthala.org/history/place-to-visit"
+  },
+  {
+    "id": 59,
+    "name": "Veeragallu • Hero Stone",
+    "area": "Dharmasthala",
+    "category": "historical",
+    "description": "A commemorative stone marking a local tradition of honouring warriors.",
+    "map": "https://www.google.com/maps/search/?api=1&query=12.9538089%2C75.3821118",
+    "source": "https://www.openstreetmap.org/node/14297741821"
+  },
+  {
+    "id": 60,
+    "name": "Annappa Swamy Betta",
+    "area": "Dharmasthala",
+    "category": "temples",
+    "description": "The hill shrine associated with Annappa Swamy and the guardian deities of Dharmasthala. The Kshetra lists entry restrictions for women and children.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Annappa+Swamy+Betta%2C+Dharmasthala%2C+Belthangady%2C+Karnataka",
+    "source": "https://www.shridharmasthala.org/history/place-to-visit"
+  },
+  {
+    "id": 61,
+    "name": "Sri Rama Kshetra",
+    "area": "Kanyadi",
+    "category": "temples",
+    "description": "A Rama temple and spiritual centre on the route between Ujire and Dharmasthala.",
+    "map": "https://www.google.com/maps/search/?api=1&query=12.9702987%2C75.3605676",
+    "source": "https://www.openstreetmap.org/node/6813036350"
+  },
+  {
+    "id": 62,
+    "name": "Vyagrachamundi Temple",
+    "area": "Odala, Ujire",
+    "category": "temples",
+    "description": "A neighbourhood shrine dedicated to Vyagrachamundi in Odala.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Vyagrachamundi+Temple%2C+Odala%2C+Ujire%2C+Belthangady%2C+Karnataka",
+    "source": "https://en.wikipedia.org/wiki/Ujire"
+  },
+  {
+    "id": 63,
+    "name": "Kallu Basadi • Shantinatha",
+    "area": "Venur",
+    "category": "jain",
+    "description": "A stone Jain temple in the group of basadis around the Bahubali monument.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Kallu+Basadi%2C+Venur%2C+Belthangady%2C+Karnataka",
+    "image": "/images/kallu.jpg",
+    "source": "https://www.jainheritagecentres.com/news/news-updates/venur-mahamasthakabhisheka/"
+  },
+  {
+    "id": 64,
+    "name": "Akkangala Basadi",
+    "area": "Venur",
+    "category": "jain",
+    "description": "Also called Eda Basadi. Look for the image of Chandranatha carved in stone.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Akkangala+Basadi%2C+Venur%2C+Belthangady%2C+Karnataka",
+    "source": "https://www.jainheritagecentres.com/news/news-updates/venur-mahamasthakabhisheka/"
+  },
+  {
+    "id": 65,
+    "name": "Binnani Basadi",
+    "area": "Venur",
+    "category": "jain",
+    "description": "A Jain shrine known for its bronze image of Shantinatha.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Binnani+Basadi%2C+Venur%2C+Belthangady%2C+Karnataka",
+    "source": "https://www.jainheritagecentres.com/news/news-updates/venur-mahamasthakabhisheka/"
+  },
+  {
+    "id": 66,
+    "name": "Khalifa Jumma Masjid",
+    "area": "Gandhinagar, Ujire",
+    "category": "mosques",
+    "description": "A local mosque in the Gandhinagar neighbourhood.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Khalifa+Jumma+Masjid%2C+Gandhinagar%2C+Ujire%2C+Belthangady%2C+Karnataka",
+    "source": "https://kla.kar.nic.in/council/Replies/unstarred/15092022/usq379%2815092022%29.pdf#page=545"
+  },
+  {
+    "id": 67,
+    "name": "Kajoor Dargah Shareef",
+    "area": "Malavanthige",
+    "category": "mosques",
+    "description": "A pilgrimage shrine at Kajoor in the foothills of the Western Ghats.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Kajoor+Dargah+Shareef%2C+Malavanthige%2C+Belthangady%2C+Karnataka",
+    "source": "https://www.justdial.com/Belthangady/Kajoor-Darga-Shareef-Malavanthige/9999P8256-8256-180224164243-M6W2_BZDET"
+  },
+  {
+    "id": 68,
+    "name": "Badriya Jumma Masjid",
+    "area": "Kukkala, Punjalakatte",
+    "category": "mosques",
+    "description": "A congregational mosque serving the Punjalakatte area of Kukkala.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Badriya+Jumma+Masjid%2C+Kukkala%2C+Punjalakatte%2C+Belthangady%2C+Karnataka",
+    "source": "https://kla.kar.nic.in/council/Replies/unstarred/15092022/usq379%2815092022%29.pdf#page=545"
+  },
+  {
+    "id": 69,
+    "name": "Fazal Jumma Masjid",
+    "area": "Mallige Majalu, Kokkada",
+    "category": "mosques",
+    "description": "A neighbourhood mosque in Mallige Majalu.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Fazal+Jumma+Masjid%2C+Mallige+Majalu%2C+Kokkada%2C+Belthangady%2C+Karnataka",
+    "source": "https://kla.kar.nic.in/council/Replies/unstarred/15092022/usq379%2815092022%29.pdf#page=545"
+  },
+  {
+    "id": 70,
+    "name": "Badriya Juma Masjid",
+    "area": "Kokkada",
+    "category": "mosques",
+    "description": "A congregational mosque in Kokkada village.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Badriya+Juma+Masjid%2C+Kokkada%2C+Belthangady%2C+Karnataka",
+    "source": "https://kla.kar.nic.in/council/Replies/unstarred/15092022/usq379%2815092022%29.pdf#page=545"
+  },
+  {
+    "id": 71,
+    "name": "Mohiyuddin Jamiya Masjid",
+    "area": "Kolpadabailu, Malady",
+    "category": "mosques",
+    "description": "A local mosque in the Kolpadabailu area of Malady village.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Mohiyuddin+Jamiya+Masjid%2C+Kolpadabailu%2C+Malady%2C+Belthangady%2C+Karnataka",
+    "source": "https://kla.kar.nic.in/council/Replies/unstarred/15092022/usq379%2815092022%29.pdf#page=545"
+  },
+  {
+    "id": 72,
+    "name": "Madeena Masjid",
+    "area": "Manjotti",
+    "category": "mosques",
+    "description": "A neighbourhood mosque on the Laila side of Belthangady.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Madeena+Masjid%2C+Manjotti%2C+Belthangady%2C+Karnataka"
+  },
+  {
+    "id": 73,
+    "name": "St. Raphael Church",
+    "area": "Badyar",
+    "category": "churches",
+    "description": "The Catholic parish church serving the Badyar community.",
+    "map": "https://www.google.com/maps/search/?api=1&query=St.+Raphael+Church%2C+Badyar%2C+Belthangady%2C+Karnataka",
+    "source": "https://dioceseofmangalore.com/diocese/deaneries/"
+  },
+  {
+    "id": 74,
+    "name": "Mahaganapathy Temple Aladangady",
+    "area": "Aladangady",
+    "category": "temples",
+    "description": "Local place of worship · Aladangady. Use the mapped location to distinguish it from similarly named sites.",
+    "map": "https://www.google.com/maps/search/?api=1&query=13.0477211%2C75.2143666",
+    "source": "https://www.openstreetmap.org/node/3871348216"
+  },
+  {
+    "id": 75,
+    "name": "Shri Vaidyanatheshwara Temple",
+    "area": "Kokkada",
+    "category": "temples",
+    "description": "Local place of worship · Kokkada. Use the mapped location to distinguish it from similarly named sites.",
+    "map": "https://www.google.com/maps/search/?api=1&query=12.8589653%2C75.4043508",
+    "source": "https://www.openstreetmap.org/node/5308376515"
+  },
+  {
+    "id": 76,
+    "name": "Jumma Masjid Pattur",
+    "area": "Pattur",
+    "category": "mosques",
+    "description": "Community mosque · Pattur. Use the mapped location to distinguish it from similarly named sites.",
+    "map": "https://www.google.com/maps/search/?api=1&query=12.8737628%2C75.3746071",
+    "source": "https://www.openstreetmap.org/node/8196831403"
+  },
+  {
+    "id": 77,
+    "name": "Rifhayiyya Sunni Juma Masjid",
+    "area": "Near Kokkada",
+    "category": "mosques",
+    "description": "Community mosque · Near Kokkada. Use the mapped location to distinguish it from similarly named sites.",
+    "map": "https://www.google.com/maps/search/?api=1&query=12.8501223%2C75.4107386",
+    "source": "https://www.openstreetmap.org/node/8196831462"
+  },
+  {
+    "id": 78,
+    "name": "Muhiyuddeen Juma Masjid",
+    "area": "Near Bangadi",
+    "category": "mosques",
+    "description": "Community mosque · Near Bangadi. Use the mapped location to distinguish it from similarly named sites.",
+    "map": "https://www.google.com/maps/search/?api=1&query=13.097744%2C75.362107",
+    "source": "https://www.openstreetmap.org/node/8196836385"
+  },
+  {
+    "id": 79,
+    "name": "Hayatul Islam Mosque",
+    "area": "Near Indabettu",
+    "category": "mosques",
+    "description": "Community mosque · Near Indabettu. Use the mapped location to distinguish it from similarly named sites.",
+    "map": "https://www.google.com/maps/search/?api=1&query=13.0689282%2C75.3486585",
+    "source": "https://www.openstreetmap.org/node/8196836456"
+  },
+  {
+    "id": 80,
+    "name": "Muhyiddeen Juma Masjid",
+    "area": "Near Charmadi",
+    "category": "mosques",
+    "description": "Community mosque · Near Charmadi. Use the mapped location to distinguish it from similarly named sites.",
+    "map": "https://www.google.com/maps/search/?api=1&query=13.0581272%2C75.4293743",
+    "source": "https://www.openstreetmap.org/node/8196836470"
+  },
+  {
+    "id": 81,
+    "name": "Juma Masjid",
+    "area": "Near Kanalu",
+    "category": "mosques",
+    "description": "Community mosque · Near Kanalu. Use the mapped location to distinguish it from similarly named sites.",
+    "map": "https://www.google.com/maps/search/?api=1&query=13.0567213%2C75.3236389",
+    "source": "https://www.openstreetmap.org/node/8196836474"
+  },
+  {
+    "id": 82,
+    "name": "Venuru Jumma Masjid",
+    "area": "Venur",
+    "category": "mosques",
+    "description": "Community mosque · Venur. Use the mapped location to distinguish it from similarly named sites.",
+    "map": "https://www.google.com/maps/search/?api=1&query=13.0147806%2C75.1403133",
+    "source": "https://www.openstreetmap.org/node/8196836527"
+  },
+  {
+    "id": 83,
+    "name": "Muhiyuddeen Juma Masjid",
+    "area": "Halepete, Ujire",
+    "category": "mosques",
+    "description": "Community mosque · Halepete, Ujire. Use the mapped location to distinguish it from similarly named sites.",
+    "map": "https://www.google.com/maps/search/?api=1&query=12.9963887%2C75.3164995",
+    "source": "https://www.openstreetmap.org/node/8196836588"
+  },
+  {
+    "id": 84,
+    "name": "Baraya Shree Gopalakrishna Temple",
+    "area": "Baraya",
+    "category": "temples",
+    "description": "Local place of worship · Baraya. Use the mapped location to distinguish it from similarly named sites.",
+    "map": "https://www.google.com/maps/search/?api=1&query=13.0430976%2C75.1899011",
+    "source": "https://www.openstreetmap.org/node/11393875973"
+  },
+  {
+    "id": 85,
+    "name": "Sri Nagakallurti Daivasthana",
+    "area": "Near Guruvayanakere",
+    "category": "temples",
+    "description": "Local place of worship · Near Guruvayanakere. Use the mapped location to distinguish it from similarly named sites.",
+    "map": "https://www.google.com/maps/search/?api=1&query=13.0192889%2C75.2487131",
+    "source": "https://www.openstreetmap.org/node/12737119087"
+  },
+  {
+    "id": 86,
+    "name": "Kolli Sri Durgaparameshwari Temple",
+    "area": "Kolli",
+    "category": "temples",
+    "description": "Local place of worship · Kolli. Use the mapped location to distinguish it from similarly named sites.",
+    "map": "https://www.google.com/maps/search/?api=1&query=13.117882%2C75.3654155",
+    "source": "https://www.openstreetmap.org/node/12839308747"
+  },
+  {
+    "id": 87,
+    "name": "Saint Peter Claver Church",
+    "area": "Arva, Aladangady",
+    "category": "churches",
+    "description": "The Arva parish church, dedicated to St. Peter Claver, dates to 1914.",
+    "map": "https://www.google.com/maps/search/?api=1&query=13.0536126%2C75.212717",
+    "source": "https://dioceseofmangalore.com/parishes/a/arva/"
+  },
+  {
+    "id": 88,
+    "name": "Kabbinale River",
+    "area": "Kabbinale",
+    "category": "rivers",
+    "description": "A forest river in the eastern hills.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Kabbinale+River%2C+Kabbinale%2C+Belthangady%2C+Karnataka",
+    "source": "https://www.openstreetmap.org/way/98200550"
+  },
+  {
+    "id": 89,
+    "name": "Neriya Hole",
+    "area": "Neriya",
+    "category": "rivers",
+    "description": "A smaller river winding through the Neriya valley.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Neriya+Hole%2C+Neriya%2C+Belthangady%2C+Karnataka",
+    "source": "https://www.openstreetmap.org/way/155560739"
+  },
+  {
+    "id": 90,
+    "name": "Kumaradhara River",
+    "area": "Mogru",
+    "category": "rivers",
+    "description": "A tributary of the Netravati along the southern edge of the taluk.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Kumaradhara+River%2C+Mogru%2C+Belthangady%2C+Karnataka",
+    "source": "https://www.openstreetmap.org/way/159970578"
+  },
+  {
+    "id": 91,
+    "name": "Neerakatte Dam",
+    "area": "Neerakatte",
+    "category": "rivers",
+    "description": "A river impoundment near the southern taluk boundary.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Neerakatte+Dam%2C+Neerakatte%2C+Belthangady%2C+Karnataka",
+    "source": "https://www.openstreetmap.org/way/199356079"
+  },
+  {
+    "id": 92,
+    "name": "Beltangadi River",
+    "area": "Navoor",
+    "category": "rivers",
+    "description": "The Belthangady river corridor below the Western Ghats.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Beltangadi+River%2C+Navoor%2C+Belthangady%2C+Karnataka",
+    "source": "https://www.openstreetmap.org/way/236867880"
+  },
+  {
+    "id": 93,
+    "name": "Aniyuru Hole",
+    "area": "Aniyuru",
+    "category": "rivers",
+    "description": "A stream in the wooded Aniyuru valley.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Aniyuru+Hole%2C+Aniyuru%2C+Belthangady%2C+Karnataka",
+    "source": "https://www.openstreetmap.org/way/404459664"
+  },
+  {
+    "id": 94,
+    "name": "Bandaje Hole",
+    "area": "Bandaje",
+    "category": "rivers",
+    "description": "The stream feeding Bandaje Arbi Falls.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Bandaje+Hole%2C+Bandaje%2C+Belthangady%2C+Karnataka",
+    "source": "https://www.openstreetmap.org/way/404535984"
+  },
+  {
+    "id": 95,
+    "name": "Kempuhole",
+    "area": "Shiradi foothills",
+    "category": "rivers",
+    "description": "A forest watercourse on the Shiradi side of the taluk.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Kempuhole%2C+Shiradi+foothills%2C+Belthangady%2C+Karnataka",
+    "source": "https://www.openstreetmap.org/way/404535985"
+  },
+  {
+    "id": 96,
+    "name": "Mrutyunjaya River",
+    "area": "Kalamanja",
+    "category": "rivers",
+    "description": "Also spelled Mrityunjaya, this river runs through the Mundaje area.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Mrutyunjaya+River%2C+Kalamanja%2C+Belthangady%2C+Karnataka",
+    "source": "https://www.openstreetmap.org/way/404535987"
+  },
+  {
+    "id": 97,
+    "name": "Uppara Halla",
+    "area": "Mogru area",
+    "category": "rivers",
+    "description": "A small stream in the southern lowlands.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Uppara+Halla%2C+Mogru+area%2C+Belthangady%2C+Karnataka",
+    "source": "https://www.openstreetmap.org/way/404535992"
+  },
+  {
+    "id": 98,
+    "name": "Kodimbala Halla",
+    "area": "Southern foothills",
+    "category": "rivers",
+    "description": "A local watercourse in the southern part of the taluk.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Kodimbala+Halla%2C+Southern+foothills%2C+Belthangady%2C+Karnataka",
+    "source": "https://www.openstreetmap.org/way/404799255"
+  },
+  {
+    "id": 99,
+    "name": "Panikal Padi River",
+    "area": "Killuru area",
+    "category": "rivers",
+    "description": "A mountain watercourse near the northern taluk boundary.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Panikal+Padi+River%2C+Killuru+area%2C+Belthangady%2C+Karnataka",
+    "source": "https://www.openstreetmap.org/way/1386919777"
+  },
+  {
+    "id": 100,
+    "name": "Kuthlur - Adventure Tourism Village",
+    "area": "Kuthlur",
+    "category": "nature",
+    "description": "A village near Naravi recognised in the 2024 national tourism village awards. Its foothill landscape includes Arbi Falls.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Kuthlur+Belthangady",
+    "source": "https://www.karnataka.com/mangalore/kuthlur/"
+  },
+  {
+    "id": 101,
+    "name": "St. Sebastian Church",
+    "area": "Gardady",
+    "category": "churches",
+    "description": "Catholic parish in the Belthangady deanery of the Diocese of Mangalore. Check the parish directory for local contacts.",
+    "map": "https://www.google.com/maps/search/?api=1&query=St.+Sebastian+Church%2C+Gardady%2C+Belthangady%2C+Karnataka",
+    "source": "https://dioceseofmangalore.com/parishes/g/gardady/"
+  },
+  {
+    "id": 102,
+    "name": "Indabettu Parish Church",
+    "area": "Indabettu",
+    "category": "churches",
+    "description": "Catholic parish in the Belthangady deanery of the Diocese of Mangalore. Check the parish directory for local contacts.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Indabettu+Parish+Church%2C+Indabettu%2C+Belthangady%2C+Karnataka",
+    "source": "https://dioceseofmangalore.com/diocese/deaneries/"
+  },
+  {
+    "id": 103,
+    "name": "Sacred Heart of Jesus Church",
+    "area": "Madanthyar",
+    "category": "churches",
+    "description": "Catholic parish in the Belthangady deanery of the Diocese of Mangalore. Check the parish directory for local contacts.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Sacred+Heart+of+Jesus+Church%2C+Madanthyar%2C+Belthangady%2C+Karnataka",
+    "source": "https://dioceseofmangalore.com/parishes/m/madanthyar/"
+  },
+  {
+    "id": 104,
+    "name": "Holy Cross Church",
+    "area": "Manjotti",
+    "category": "churches",
+    "description": "Catholic parish in the Belthangady deanery of the Diocese of Mangalore. Check the parish directory for local contacts.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Holy+Cross+Church%2C+Manjotti%2C+Belthangady%2C+Karnataka",
+    "source": "https://dioceseofmangalore.com/parishes/m/manjotti/"
+  },
+  {
+    "id": 105,
+    "name": "St. Ann Church",
+    "area": "Nala",
+    "category": "churches",
+    "description": "Catholic parish in the Belthangady deanery of the Diocese of Mangalore. Check the parish directory for local contacts.",
+    "map": "https://www.google.com/maps/search/?api=1&query=St.+Ann+Church%2C+Nala%2C+Belthangady%2C+Karnataka",
+    "source": "https://dioceseofmangalore.com/diocese/deaneries/"
+  },
+  {
+    "id": 106,
+    "name": "St. Anthony Church",
+    "area": "Naravi",
+    "category": "churches",
+    "description": "Catholic parish in the Belthangady deanery of the Diocese of Mangalore. Check the parish directory for local contacts.",
+    "map": "https://www.google.com/maps/search/?api=1&query=St.+Anthony+Church%2C+Naravi%2C+Belthangady%2C+Karnataka",
+    "source": "https://dioceseofmangalore.com/parishes/n/naravi/"
+  },
+  {
+    "id": 107,
+    "name": "Christ the King Church",
+    "area": "Venur",
+    "category": "churches",
+    "description": "Catholic parish in the Belthangady deanery of the Diocese of Mangalore. Check the parish directory for local contacts.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Christ+the+King+Church%2C+Venur%2C+Belthangady%2C+Karnataka",
+    "source": "https://dioceseofmangalore.com/parishes/v/venur/"
+  },
+  {
+    "id": 108,
+    "name": "DKZP Government High School, Badanaje",
+    "area": "Badanaje, Ujire",
+    "category": "education",
+    "description": "Government high school in the Ujire village education directory.",
+    "map": "https://www.google.com/maps/search/?api=1&query=DKZP+Government+High+School%2C+Badanaje%2C+Badanaje%2C+Ujire%2C+Belthangady%2C+Karnataka",
+    "source": "https://karnatakainfo.com/dakshina-kannada/belthangady/ujre-belthangady-dakshina-kannada/"
+  },
+  {
+    "id": 109,
+    "name": "DKZP Government High School, Halepete",
+    "area": "Halepete, Ujire",
+    "category": "education",
+    "description": "Government high school in the Ujire village education directory.",
+    "map": "https://www.google.com/maps/search/?api=1&query=DKZP+Government+High+School%2C+Halepete%2C+Halepete%2C+Ujire%2C+Belthangady%2C+Karnataka",
+    "source": "https://karnatakainfo.com/dakshina-kannada/belthangady/ujre-belthangady-dakshina-kannada/"
+  },
+  {
+    "id": 110,
+    "name": "DKZP Government Higher Primary School, Dompadapalke",
+    "area": "Dompadapalke, Ujire",
+    "category": "education",
+    "description": "Government higher primary school in the Ujire village education directory.",
+    "map": "https://www.google.com/maps/search/?api=1&query=DKZP+Government+Higher+Primary+School%2C+Dompadapalke%2C+Dompadapalke%2C+Ujire%2C+Belthangady%2C+Karnataka",
+    "source": "https://karnatakainfo.com/dakshina-kannada/belthangady/ujre-belthangady-dakshina-kannada/"
+  },
+  {
+    "id": 111,
+    "name": "DKZP Government Higher Primary School, Guripalla",
+    "area": "Guripalla, Ujire",
+    "category": "education",
+    "description": "Government higher primary school in the Ujire village education directory.",
+    "map": "https://www.google.com/maps/search/?api=1&query=DKZP+Government+Higher+Primary+School%2C+Guripalla%2C+Guripalla%2C+Ujire%2C+Belthangady%2C+Karnataka",
+    "source": "https://karnatakainfo.com/dakshina-kannada/belthangady/ujre-belthangady-dakshina-kannada/"
+  },
+  {
+    "id": 112,
+    "name": "DKZP Government Higher Primary School, Halepete",
+    "area": "Halepete, Ujire",
+    "category": "education",
+    "description": "Government higher primary school in the Ujire village education directory.",
+    "map": "https://www.google.com/maps/search/?api=1&query=DKZP+Government+Higher+Primary+School%2C+Halepete%2C+Halepete%2C+Ujire%2C+Belthangady%2C+Karnataka",
+    "source": "https://karnatakainfo.com/dakshina-kannada/belthangady/ujre-belthangady-dakshina-kannada/"
+  },
+  {
+    "id": 113,
+    "name": "DKZP Government Higher Primary School, Mundathody Perla",
+    "area": "Mundathody Perla, Ujire",
+    "category": "education",
+    "description": "Government higher primary school in the Ujire village education directory.",
+    "map": "https://www.google.com/maps/search/?api=1&query=DKZP+Government+Higher+Primary+School%2C+Mundathody+Perla%2C+Mundathody+Perla%2C+Ujire%2C+Belthangady%2C+Karnataka",
+    "source": "https://karnatakainfo.com/dakshina-kannada/belthangady/ujre-belthangady-dakshina-kannada/"
+  },
+  {
+    "id": 114,
+    "name": "DKZP Government Lower Primary School, Atthaje",
+    "area": "Atthaje, Ujire",
+    "category": "education",
+    "description": "Government lower primary school in the Ujire village education directory.",
+    "map": "https://www.google.com/maps/search/?api=1&query=DKZP+Government+Lower+Primary+School%2C+Atthaje%2C+Atthaje%2C+Ujire%2C+Belthangady%2C+Karnataka",
+    "source": "https://karnatakainfo.com/dakshina-kannada/belthangady/ujre-belthangady-dakshina-kannada/"
+  },
+  {
+    "id": 115,
+    "name": "DKZP Government Lower Primary School, Gandhinagara",
+    "area": "Gandhinagara, Ujire",
+    "category": "education",
+    "description": "Government lower primary school in the Ujire village education directory.",
+    "map": "https://www.google.com/maps/search/?api=1&query=DKZP+Government+Lower+Primary+School%2C+Gandhinagara%2C+Gandhinagara%2C+Ujire%2C+Belthangady%2C+Karnataka",
+    "source": "https://karnatakainfo.com/dakshina-kannada/belthangady/ujre-belthangady-dakshina-kannada/"
+  },
+  {
+    "id": 116,
+    "name": "Nidigal Sri Mahaganapati Temple",
+    "area": "Nidigal",
+    "category": "temples",
+    "description": "Local shrine listed under PIN 574228. Check the linked directory for the village location before travelling.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Nidigal+Sri+Mahaganapati+Temple%2C+Nidigal%2C+Belthangady%2C+Karnataka",
+    "source": "https://hindutemplemap.com/temples/nidigal-sri-mahaganapati-temple-beltangadi"
+  },
+  {
+    "id": 117,
+    "name": "Shree Gopalakrishna Temple",
+    "area": "Belthangady",
+    "category": "temples",
+    "description": "Local shrine listed under PIN 574214. Check the linked directory for the village location before travelling.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Shree+Gopalakrishna+Temple%2C+Belthangady%2C+Belthangady%2C+Karnataka",
+    "source": "https://hindutemplemap.com/temples/shree-gopalakrishna-temple-beltangadi"
+  },
+  {
+    "id": 118,
+    "name": "Shri Durga Kalikamba Temple",
+    "area": "Belthangady",
+    "category": "temples",
+    "description": "Local shrine listed under PIN 574214. Check the linked directory for the village location before travelling.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Shri+Durga+Kalikamba+Temple%2C+Belthangady%2C+Belthangady%2C+Karnataka",
+    "source": "https://hindutemplemap.com/temples/shri-durga-kalikamba-temple-beltangadi-taluk"
+  },
+  {
+    "id": 119,
+    "name": "Shri Krishna Bhajana Mandir",
+    "area": "Madanthyar area",
+    "category": "temples",
+    "description": "Local shrine listed under PIN 574224. Check the linked directory for the village location before travelling.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Shri+Krishna+Bhajana+Mandir%2C+Madanthyar+area%2C+Belthangady%2C+Karnataka",
+    "source": "https://hindutemplemap.com/temples/shri-krishna-bhajana-mandir-beltangadi"
+  },
+  {
+    "id": 120,
+    "name": "Sri Gopalakrishna Temple, Punjalakatte",
+    "area": "Punjalakatte",
+    "category": "temples",
+    "description": "Local shrine listed under PIN 574233. Check the linked directory for the village location before travelling.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Sri+Gopalakrishna+Temple%2C+Punjalakatte%2C+Punjalakatte%2C+Belthangady%2C+Karnataka",
+    "source": "https://hindutemplemap.com/temples/sri-gopalakrishna-temple-punjalakatte-beltangadi"
+  },
+  {
+    "id": 121,
+    "name": "Sri Venkataramana Temple",
+    "area": "Belthangady",
+    "category": "temples",
+    "description": "Local shrine listed under PIN 574214. Check the linked directory for the village location before travelling.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Sri+Venkataramana+Temple%2C+Belthangady%2C+Belthangady%2C+Karnataka",
+    "source": "https://hindutemplemap.com/temples/sri-venkataramana-temple-beltangadi"
+  },
+  {
+    "id": 122,
+    "name": "Ammabhagavan Golden Age Temple",
+    "area": "Belthangady taluk",
+    "category": "temples",
+    "description": "Local shrine listed under PIN 574217. Check the linked directory for the village location before travelling.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Ammabhagavan+Golden+Age+Temple%2C+Belthangady+taluk%2C+Belthangady%2C+Karnataka",
+    "source": "https://hindutemplemap.com/temples/ammabhagavan-golden-age-temple-beltangadi"
+  },
+  {
+    "id": 123,
+    "name": "Bandaru Chamundeswari Temple",
+    "area": "Bandaru",
+    "category": "temples",
+    "description": "Local shrine listed under PIN 574326. Check the linked directory for the village location before travelling.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Bandaru+Chamundeswari+Temple%2C+Bandaru%2C+Belthangady%2C+Karnataka",
+    "source": "https://hindutemplemap.com/temples/bandaru-chamundeswari-temple-beltangadi-taluk"
+  },
+  {
+    "id": 124,
+    "name": "Durgaparameshwari Temple",
+    "area": "Belthangady taluk",
+    "category": "temples",
+    "description": "Local shrine listed under PIN 574217. Check the linked directory for the village location before travelling.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Durgaparameshwari+Temple%2C+Belthangady+taluk%2C+Belthangady%2C+Karnataka",
+    "source": "https://hindutemplemap.com/temples/durgaparameshwari-temple-beltangadi"
+  },
+  {
+    "id": 125,
+    "name": "Kuthyaru Shree Somnatheswara Temple",
+    "area": "Kuthyaru",
+    "category": "temples",
+    "description": "Local shrine listed under PIN 574214. Check the linked directory for the village location before travelling.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Kuthyaru+Shree+Somnatheswara+Temple%2C+Kuthyaru%2C+Belthangady%2C+Karnataka",
+    "source": "https://hindutemplemap.com/temples/kuthyaru-shree-somnatheswara-temple-beltangadi"
+  },
+  {
+    "id": 126,
+    "name": "Mahadeva Deveshwara Temple",
+    "area": "Belthangady",
+    "category": "temples",
+    "description": "Local shrine listed under PIN 574214. Check the linked directory for the village location before travelling.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Mahadeva+Deveshwara+Temple%2C+Belthangady%2C+Belthangady%2C+Karnataka",
+    "source": "https://hindutemplemap.com/temples/mahadeva-deveshwara-temple-beltangadi"
+  },
+  {
+    "id": 127,
+    "name": "Panchalingeshwara Temple",
+    "area": "Belthangady taluk",
+    "category": "temples",
+    "description": "Local shrine listed under PIN 574236. Check the linked directory for the village location before travelling.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Panchalingeshwara+Temple%2C+Belthangady+taluk%2C+Belthangady%2C+Karnataka",
+    "source": "https://hindutemplemap.com/temples/panchalingeshwara-temple-beltangadi"
+  },
+  {
+    "id": 128,
+    "name": "Rakteshwari and Parivaara Daivagala Daivasthana",
+    "area": "Belthangady taluk",
+    "category": "temples",
+    "description": "Local shrine listed under PIN 574229. Check the linked directory for the village location before travelling.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Rakteshwari+and+Parivaara+Daivagala+Daivasthana%2C+Belthangady+taluk%2C+Belthangady%2C+Karnataka",
+    "source": "https://hindutemplemap.com/temples/rakteshwari-and-parivaara-daivagala-daivasthana-beltangadi"
+  },
+  {
+    "id": 129,
+    "name": "Sri Anantheshwara Temple, Ballamanja",
+    "area": "Ballamanja",
+    "category": "temples",
+    "description": "Local shrine listed under PIN 574224. Check the linked directory for the village location before travelling.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Sri+Anantheshwara+Temple%2C+Ballamanja%2C+Ballamanja%2C+Belthangady%2C+Karnataka",
+    "source": "https://hindutemplemap.com/temples/sri-anantheshwara-temple-beltangadi"
+  },
+  {
+    "id": 130,
+    "name": "Sri Raktheswari Devasthana",
+    "area": "Belthangady taluk",
+    "category": "temples",
+    "description": "Local shrine listed under PIN 574228. Check the linked directory for the village location before travelling.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Sri+Raktheswari+Devasthana%2C+Belthangady+taluk%2C+Belthangady%2C+Karnataka",
+    "source": "https://hindutemplemap.com/temples/sri-raktheswari-devasthana-beltangadi"
+  },
+  {
+    "id": 131,
+    "name": "Sri Sanyasikatte Parashurama Temple",
+    "area": "Sanyasikatte",
+    "category": "temples",
+    "description": "Local shrine listed under PIN 574228. Check the linked directory for the village location before travelling.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Sri+Sanyasikatte+Parashurama+Temple%2C+Sanyasikatte%2C+Belthangady%2C+Karnataka",
+    "source": "https://hindutemplemap.com/temples/sri-sanyasikatte-parashurama-temple-beltangadi"
+  },
+  {
+    "id": 132,
+    "name": "Nelyadi Beedu",
+    "area": "Dharmasthala",
+    "category": "historical",
+    "description": "The ancestral home associated with the origin story of Dharmasthala and the Dharma Daivas.",
+    "source": "https://www.shridharmasthala.org/history/place-to-visit",
+    "map": "https://www.google.com/maps/search/?api=1&query=Nelyadi+Beedu+Dharmasthala"
+  },
+  {
+    "id": 133,
+    "name": "Annapoorna Dining Hall",
+    "area": "Dharmasthala",
+    "category": "historical",
+    "description": "The community dining hall where the Kshetra serves meals to pilgrims.",
+    "source": "https://www.shridharmasthala.org/history/place-to-visit",
+    "map": "https://www.google.com/maps/search/?api=1&query=Annapoorna+Dining+Hall+Dharmasthala"
+  },
+  {
+    "id": 134,
+    "name": "Jama Ugrana",
+    "area": "Dharmasthala",
+    "category": "historical",
+    "description": "The Kshetra’s traditional storehouse, included on its visitor circuit.",
+    "source": "https://www.shridharmasthala.org/history/place-to-visit",
+    "map": "https://www.google.com/maps/search/?api=1&query=Jama+Ugrana+Dharmasthala"
+  },
+  {
+    "id": 135,
+    "category": "falls",
+    "area": "Kuthlur",
+    "name": "Kuthlur Arbi Falls",
+    "description": "A waterfall in the wooded hills of Kuthlur village near Naravi. Ask locally about forest access before visiting.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Kuthlur+Arbi+Falls+Belthangady",
+    "source": "https://www.karnataka.com/mangalore/kuthlur/"
+  },
+  {
+    "id": 136,
+    "category": "education",
+    "area": "Ujire",
+    "name": "RUDSET Institute - Ujire",
+    "description": "The original Rural Development and Self Employment Training Institute, founded in 1982. See the institute page for current skill training programmes.",
+    "map": "https://www.google.com/maps/search/?api=1&query=RUDSET+Institute+Ujire",
+    "source": "https://rudsetitraining.org/web/ujire/"
+  }
+]

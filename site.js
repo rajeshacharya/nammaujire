@@ -8,14 +8,12 @@ const repo = 'rajeshacharya/nammaujire';
 const query = (params.get('q') || '').trim();
 const contacts = [['Emergency • Police', '112'], ['Ambulance', '108'], ['Fire brigade', '101'], ['Women’s helpline', '1091'], ['Child helpline', '1098']];
 const services = ['Plumber','Electrician','Auto rickshaw','Barber','Pharmacy','Hospital','Bus stand','ATM','Mobile repair','Petrol pump','Restaurant','Grocery store'];
-const categories = ['education','temples','nature','historical','nature'];
 const escapeText = value => String(value ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const date = value => new Date(value).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'});
 const matches = text => !query || query.toLowerCase().split(/\s+/).some(word => text.toLowerCase().includes(word));
 const encode = encodeURIComponent;
 const localNews = '/news.json?v=ujire1';
 const liveNews = 'https://raw.githubusercontent.com/' + repo + '/main/community/news.json';
-const types = {'education':'Education','temples':'Temples','nature':'Nature','historical':'History'};
 const icons = [
 'M3 5h18v14H3z M7 9h4v4H7z M15 9h2 M15 13h2 M7 16h10',
 'M3 4h18v13H9l-6 4z M7 9h10 M7 13h6',
@@ -63,12 +61,98 @@ async function news(limit=20) {
     document.querySelector('#news').insertAdjacentHTML('beforeend','<small>Live refresh unavailable. Showing saved links where available.</small>');
   }
 }
-function placeCards(places,category,limit=5) {
-  return places.map(([name,description],i)=>{
-    if (category && categories[i]!==category || !matches(name+' '+description+' '+categories[i])) return '';
-    return `<a class="card" href="/locations/${i+1}/"><img loading="lazy" src="/images/${i+1}.jpg" alt="${escapeText(name)}"><div class="pad"><span class="source">${types[categories[i]]}</span><h3>${escapeText(name)}</h3><span class="more">View place →</span></div></a>`;
-  }).filter(Boolean).slice(0,limit).join('');
+const types = {
+  nature:'Hills & trails', falls:'Waterfalls', rivers:'Rivers & lakes', parks:'Parks & gardens',
+  historical:'Heritage & museums', temples:'Temples', jain:'Jain sites', churches:'Churches',
+  mosques:'Mosques & dargahs', education:'Schools & colleges'
+};
+const directoryUrl = '/explore.json';
+function placeText(place) {
+  const aliases = {mosques:'masjid',churches:'church',jain:'basadi',education:'school college',falls:'falls arbi'};
+  return [place.name,place.area,place.description,types[place.category],aliases[place.category]].join(' ').toLowerCase();
 }
+function placeUrl(id) {
+  return id<=5 ? '/locations/'+id+'/' : '/locations/?place='+id;
+}
+function placeImage(place,large=false) {
+  if (!place.image) return '<span class="guide-logo"><span class="mark">⛰</span><b>Namma Ujire</b></span>';
+  return `<img class="${large?'cover':'photo'}" loading="${large?'eager':'lazy'}" src="${escapeText(place.image)}" alt="${escapeText(place.name)}">`;
+}
+function placeCards(list) {
+  return list.map(place=>`<a class="card place-card${place.image?'':' compact'}" href="${placeUrl(place.id)}">
+    ${placeImage(place)}
+    <div class="pad"><span class="source">${types[place.category]}</span>
+    <h3>${escapeText(place.name)}</h3><span class="muted">${escapeText(place.area)}</span></div>
+  </a>`).join('');
+}
+function showPlace(place,places) {
+  const {category,name,area,description,map,source,credit} = place;
+  const back = '/locations/?type='+category;
+  const access = {
+    nature:'Check forest access, permits and weather before setting out. A summit pin is not a trailhead.',
+    falls:'Check seasonal closures and access with the forest office. A waterfall pin marks the feature, not an entry point.',
+    rivers:'The map identifies the waterway or nearby locality. Public access and swimming conditions vary.',
+    education:'Contact the institution before visiting the campus.'
+  };
+  const related = places.filter(p=>p.id!==place.id && p.category===category).slice(0,3);
+  main.innerHTML = `<div class="row"><a href="/locations/">← Explore Ujire</a><a href="${back}">${types[category]} →</a></div>
+    <article class="panel guide-detail">
+      <div>${placeImage(place,true)}
+      ${credit?`<small>Photo · <a href="${escapeText(credit[2])}">${escapeText(credit[0])}</a> · ${credit[3]?`<a href="${escapeText(credit[3])}">${escapeText(credit[1])}</a>`:escapeText(credit[1])}</small>`:''}</div>
+      <div><p class="source">${escapeText(area)}</p><h1>${escapeText(name)}</h1>
+      <p>${escapeText(description)}</p>
+      <p class="muted">${access[category]||(['temples','mosques','churches','jain'].includes(category)?'Check visiting hours, entry customs and photography rules locally.':'')}</p>
+      <a class="button" href="${escapeText(map)}">Open in Google Maps ↗</a>
+      ${source?`<a class="ref" href="${escapeText(source)}">${source.includes('openstreetmap')?'© OpenStreetMap contributors':'Source'} ↗</a>`:''}</div>
+    </article><section><h2>More ${types[category].toLowerCase()}</h2><div class="grid">${placeCards(related)}</div></section>`;
+}
+function directory(places) {
+  const legacy = path.split('/')[2];
+  const place = places.find(p=>String(p.id)===(params.get('place')||legacy));
+  if (place) return showPlace(place,places);
+  let type = params.get('type') || legacy;
+  if (!Object.hasOwn(types,type)) type='';
+  const areas = [...new Set(places.map(p=>p.area))].sort();
+  main.innerHTML = `<h1>Explore Ujire</h1><p class="muted">Schools and colleges in Ujire · Places to visit across Belthangady taluk and the nearby Ghats</p>
+  <div class="finder"><input type="search" placeholder="Search by name, village or landmark" aria-label="Search places">
+    <select aria-label="Choose locality"><option value="">All localities</option>${areas.map(a=>`<option>${escapeText(a)}</option>`).join('')}</select>
+    <button id="reset">Clear filters</button></div>
+  <select class="mobile-types" aria-label="Place category"></select><div class="chips" id="categories"></div>
+  <div class="row"><strong id="count" aria-live="polite"></strong></div><div class="grid" id="results"></div><small class="gap">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="${directoryUrl}">Directory data</a> · OpenStreetMap data under ODbL</small>`;
+  const input=main.querySelector('input');
+  const locality=main.querySelector('select');
+  input.value=query;
+  if(areas.includes(params.get('area'))) locality.value=params.get('area');
+  const picker=main.querySelector('.mobile-types');
+  picker.onchange=()=>{type=picker.value;render()};
+  function render() {
+    const words=input.value.toLowerCase().trim().split(/\s+/);
+    const candidates=places.filter(p=>(!locality.value || p.area===locality.value) && words.every(w=>placeText(p).includes(w)));
+    const visible=candidates.filter(p=>!type || p.category===type);
+    const filters=new URLSearchParams();
+    if (input.value) filters.set('q',input.value);
+    if (locality.value) filters.set('area',locality.value);
+    if (type) filters.set('type',type);
+    history.replaceState(null,'','/locations/'+(filters.size?'?'+filters:''));
+    document.querySelector('#categories').innerHTML=Object.entries({'':'All places',...types}).map(([key,label])=>{
+      const count=key?candidates.filter(p=>p.category===key).length:candidates.length;
+      const next=new URLSearchParams(filters);
+      if(key) next.set('type',key); else next.delete('type');
+      return `<a class="${type===key?'selected':''}" href="/locations/?${next}">${label} · ${count}</a>`;
+    }).join('');
+    picker.replaceChildren(...Array.from(document.querySelectorAll('#categories a'),link=>{
+      const key = new URL(link.href).searchParams.get('type') || '';
+      return new Option(link.textContent,key,false,key===type);
+    }));
+    document.querySelector('#count').textContent=visible.length+' '+(visible.length===1?'place':'places');
+    document.querySelector('#results').innerHTML=placeCards(visible) || '<p>No places match. Try another village or clear the filters.</p>';
+  }
+  input.oninput=render;
+  locality.onchange=render;
+  document.querySelector('#reset').onclick=()=>{input.value='';locality.value='';type='';render()};
+  render();
+}
+
 const endpoint = 'https://nammaujire-board.rajeshacharya65.workers.dev/board';
 function askForm() {
   const topic = params.get('topic');
@@ -223,23 +307,17 @@ async function start() {
   } else if (area==='services') {
     main.innerHTML = '<h1>Local services</h1><p>Browse nearby businesses on Google Maps or ask neighbours for a recommendation.</p><div class="grid">'+serviceCards(services)+'</div>';
   } else if (area==='locations') {
-    const id = path.split('/')[2];
-    const places = await json('/places.json');
-    if (Number(id)>0 && places[Number(id)-1]) {
-      const [name,description,url] = places[Number(id)-1];
-      main.innerHTML = `<a href="/locations/">← Explore Ujire</a><img class="cover" src="/images/${Number(id)}.jpg" alt="${escapeText(name)}"><h1>${escapeText(name)}</h1><p>${escapeText(description)}</p><a class="button" href="${escapeText(url)}">Directions on Google Maps ↗</a>`;
-    } else {
-      const links = Object.entries({'':'All places',...types}).map(([key,name])=>`<a class="${key===id?'selected':''}" href="/locations/${key?key+'/':''}">${name}</a>`);
-      main.innerHTML = `<h1>Explore Ujire</h1><div class="chips">${links.join('')}</div><div class="grid">${placeCards(places,id)}</div>`;
-    }
+    directory(await json(directoryUrl));
   } else if (area==='ask') {
     const found = serviceCards(services.filter(matches));
     const numbers = calls(contacts.filter(pair=>matches(pair.join(' '))));
-    const places = placeCards(await json('/places.json'));
+    const foundPlaces = (await json(directoryUrl)).filter(p=>matches(placeText(p)));
+    const places = placeCards(foundPlaces.slice(0,9));
     main.innerHTML = `<h1>Search Ujire</h1>${search()}
     ${found?'<section class="grid">'+found+'</section>':''}
     ${numbers?'<section class="panel">'+numbers+'</section>':''}
     ${places?'<section class="grid">'+places+'</section>':''}
+    ${foundPlaces.length>9 ? '<a class="more" href="/locations/?q='+encode(query)+'">Search all places →</a>' : ''}
     <section class="split"><div><h2>Questions</h2>${questions}<h2 class="gap">News</h2>${newsPanel}</div>${askForm()}</section>`;
     board();
     news(5);
@@ -251,7 +329,7 @@ async function start() {
     <div>${ask}<section><div class="row"><h2>Quick calls</h2><a href="/contacts/">All numbers →</a></div><div class="panel">${calls(contacts.slice(0,3))}</div></section></div></div>
     <section>${explore}<div class="grid" id="places"></div></section>`;
     news(4);
-    document.querySelector('#places').innerHTML = placeCards(await json('/places.json'),'',3);
+    document.querySelector('#places').innerHTML = placeCards((await json(directoryUrl)).slice(0,3));
   }
   document.title = main.querySelector('h1').textContent + (area?' · Namma Ujire':' · Your town guide');
   if (location.hash==='#ask') document.querySelector('#ask')?.scrollIntoView();

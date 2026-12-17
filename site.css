@@ -108,3 +108,33 @@ footer.wrap{gap:12px}
 button:disabled{opacity:.65;cursor:wait}
 [role=status]:not(:empty){margin-top:12px;font-weight:600}
 .thread h3,.reply p{overflow-wrap:anywhere}
+
+.finder{display:grid;grid-template-columns:2fr 1fr auto;gap:12px;margin:24px 0 18px}
+.finder select{min-width:0;padding:12px;border:1px solid #abbeb4;border-radius:10px;font:inherit;color:inherit;background:white}
+.place-card{display:flex;flex-direction:column;min-width:0}
+.place-card h3{margin:5px 0;line-height:1.3;overflow-wrap:anywhere}
+.place-card .pad{padding:17px 20px}
+.guide-logo{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--pine);background:#e6eee4;font:600 25px Georgia;min-height:165px;border-radius:14px}
+.compact{display:grid;grid-template-columns:68px 1fr;align-items:center;padding-left:16px}
+.compact .guide-logo{min-height:70px;flex-direction:column;gap:4px;font-size:10px}
+.compact .mark{width:34px;line-height:34px;font-size:23px}
+.compact h3{font-size:17px}
+.guide-detail{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.guide-detail .cover{margin:0 0 8px;height:340px}
+.guide-detail h1{font-size:clamp(28px,4vw,44px)}
+.guide-detail .ref{display:block;margin-top:16px;font-size:14px;text-decoration:underline}
+@media(max-width:760px){
+.finder{grid-template-columns:1fr auto;gap:8px}
+.finder input{grid-column:1/-1}
+.guide-detail{grid-template-columns:1fr}
+.guide-detail .cover{height:235px}
+#categories{flex-wrap:nowrap;overflow-x:auto;padding-bottom:9px}
+#categories a{white-space:nowrap}
+}
+
+
+.mobile-types{display:none}
+@media(max-width:760px){
+ #categories{display:none}
+ .mobile-types{display:block;color:var(--pine);background:white;font:inherit;border-radius:10px;border:1px solid #abbeb4;padding:12px;margin:-8px 0 20px;width:100%}
+}
