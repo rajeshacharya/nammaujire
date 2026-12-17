@@ -14,25 +14,39 @@ const matches = text => !query || query.toLowerCase().split(/\s+/).some(word => 
 const encode = encodeURIComponent;
 const localNews = '/news.json?v=ujire1';
 const liveNews = 'https://raw.githubusercontent.com/' + repo + '/main/community/news.json';
-const icons = [
-'M3 5h18v14H3z M7 9h4v4H7z M15 9h2 M15 13h2 M7 16h10',
-'M3 4h18v13H9l-6 4z M7 9h10 M7 13h6',
-'M14 6a5 5 0 0 0-6 6l-5 5 4 4 5-5a5 5 0 0 0 6-6l-3 3-4-4z',
-'M7 3H3v4c0 7 7 14 14 14h4v-5l-5-2-2 2a16 16 0 0 1-6-6l2-2z'
-];
+const paths = {
+  home:'M3 10 12 3l9 7v11h-6v-7H9v7H3z',
+  news:'M5 5H2v14a2 2 0 0 0 2 2h15a2 2 0 0 0 2-2V3H6v16a2 2 0 0 1-2 2M10 7h7v5h-7zM10 16h7',
+  chat:'M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4v-4a2 2 0 0 1-1-2V6a2 2 0 0 1 2-2zM7 9h10M7 13h6',
+  service:'M3 7h18v13H3zM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 11q9 5 18 0M12 12v3',
+  phone:'M6 3H4a2 2 0 0 0-2 2c1 9 8 16 17 17a2 2 0 0 0 2-2v-4l-5-2-2 2a16 16 0 0 1-6-6l2-2-2-5z',
+  explore:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0zM16 8l-2.5 5.5L8 16l2.5-5.5z',
+  search:'M18 10.5A7.5 7.5 0 1 1 3 10.5a7.5 7.5 0 0 1 15 0zM16 16l5 5',
+  next:'M4 12h16m-7-7 7 7-7 7',
+  pin:'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0zM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0z'
+};
+function icon(key) {
+  return `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${paths[key]}"/></svg>`;
+}
 function shortcuts() {
-  const links = [['daily','Ujire news','ಕನ್ನಡ ಸುದ್ದಿ'],['community','Ask Ujire','Local answers'],['services','Services','Find nearby'],['contacts','Emergency','Tap to call']];
-  return '<div class="shortcuts">' + links.map(([route,title,note],i) =>
-    `<a class="tile" href="/${route}/"><span class="icon"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${icons[i]}"/></svg></span><span>${title}<small>${note}</small></span></a>`).join('') + '</div>';
+  const links = [
+    ['daily','news','Ujire news','ಕನ್ನಡ ಸುದ್ದಿ'],
+    ['services','service','Local services','Find help nearby'],
+    ['community','chat','Community','Ask & answer'],
+    ['contacts','phone','Emergency','Tap to call']
+  ];
+  return '<div class="shortcuts">' + links.map(([route,key,title,note]) =>
+    `<a class="tile" href="/${route}/"><span class="icon">${icon(key)}</span><span>${title}<small>${note}</small></span>${icon('next')}</a>`).join('') + '</div>';
 }
 function search() {
-  return `<form class="search" action="/ask/"><input name="q" type="search" aria-label="Search Ujire" placeholder="Try plumber, temple, bus…" value="${escapeText(query)}"><button>Search</button></form>`;
+  return `<form class="search" role="search" action="/ask/">${icon('search')}<input name="q" type="search" aria-label="Search Ujire" placeholder="Search places, services, news…" value="${escapeText(query)}"><button>Search</button></form>`;
 }
+
 function calls(list) {
-  return list.map(([title,number]) => `<a class="story row" href="tel:${number}">${title} <b>☎ ${number}</b></a>`).join('');
+  return list.map(([title,number]) => `<a class="story row" href="tel:${number}">${title} <b>${number} ${icon("phone")}</b></a>`).join('');
 }
 function serviceCards(list) {
-  return list.map(name => `<div class="panel"><h3>${name}</h3><a class="more" href="https://www.google.com/maps/search/?api=1&query=${encode(name+' near Ujire Karnataka')}">Find on Maps ↗</a><br><a href="/community/?topic=${encode(name)}#ask">Ask for a recommendation →</a></div>`).join('');
+  return list.map(name => `<div class="panel service"><h3>${name}</h3><a class="more" href="https://www.google.com/maps/search/?api=1&query=${encode(name+' near Ujire Karnataka')}">Find on Maps ↗</a><a href="/community/?topic=${encode(name)}#ask">Ask for a recommendation →</a></div>`).join('');
 }
 async function json(url) {
   const response = await fetch(url,{signal:AbortSignal.timeout(9000)});
@@ -51,7 +65,7 @@ function renderNews(data,limit) {
   const selected = params.get('source');
   const visible = stories.filter(item=>!selected || selected===item.source).slice(0,limit);
   document.querySelector('#news').innerHTML = visible.map(item=>
-    `<a class="story" target="_blank" rel="noopener noreferrer" href="${escapeText(item.url)}"><small><span class="source">${item.source}</span>${date(item.date)} ↗</small><strong lang="kn">${escapeText(item.title)}</strong></a>`).join('') || 'No matching stories.';
+    `<a class="story" target="_blank" rel="noopener noreferrer" href="${escapeText(item.url)}"><small><span class="source">${item.source}</span>${date(item.date)} <span class="out">↗</span></small><strong lang="kn">${escapeText(item.title)}</strong></a>`).join('') || 'No matching stories.';
   const stamp = document.querySelector('#checked');
   if (stamp) stamp.textContent = Object.entries(data).map(([name,value])=>name+' checked '+date(value.checked)).join(' · ');
 }
@@ -75,7 +89,7 @@ function placeUrl(id) {
   return id<=5 ? '/locations/'+id+'/' : '/locations/?place='+id;
 }
 function placeImage(place,large=false) {
-  if (!place.image) return `<span class="guide-logo"><img loading="lazy" src="/images/ujire-${large?384:180}.png" alt="Namma Ujire"></span>`;
+  if (!place.image) return `<span class="guide-logo"><img loading="lazy" src="/images/seal-${large?384:180}.png" alt="Namma Ujire"></span>`;
   return `<img class="${large?'cover':'photo'}" loading="${large?'eager':'lazy'}" src="${escapeText(place.image)}" alt="${escapeText(place.name)}">`;
 }
 function placeCards(list) {
@@ -288,16 +302,44 @@ function board(limit=100) {
 const newsPanel = '<div class="panel" id="news">Loading headlines…</div>';
 const questions = '<div id="questions">Loading questions…</div>';
 const explore = '<div class="row"><h2>Explore Ujire</h2><a href="/locations/">All places →</a></div>';
-const ask = '<div class="panel tint"><h2>Ask Ujire</h2><p>Need a plumber’s number or advice on getting around? Ask people who live here.</p><a class="button" href="/community/#ask">＋ Ask a question</a></div>';
+function home() {
+  return `<div class="hero">
+    <div class="wrap">
+      <div class="eyebrow" lang="kn">ನಮ್ಮ ಉಜಿರೆ</div>
+      <h1>Namma <em>Ujire</em></h1>
+      <p>Discover places, find local help and connect with your neighbours.</p>
+      ${search()}
+    </div>
+  </div>
+  ${shortcuts()}
+  <section class="discover">
+    <div class="row">${explore}
+      <div class="gallery-controls"><button aria-label="Previous place">${icon('next')}</button><button aria-label="Next place">${icon('next')}</button></div>
+    </div>
+    <div id="places" aria-label="Featured places"></div>
+  </section>
+  <section class="split home-feed">
+    <div><div class="row"><h2>Ujire news</h2><a href="/daily/">All headlines →</a></div>${newsPanel}</div>
+    <div>
+      <div class="panel tint">${icon('chat')}<h2>Ask your neighbours</h2><p>Looking for a recommendation? Get answers from people in Ujire.</p><a class="button" href="/community/#ask">＋ Ask a question</a></div>
+      <section><div class="row"><h2>Quick calls</h2><a href="/contacts/">All numbers →</a></div><div class="panel">${calls(contacts.slice(0,3))}</div></section>
+    </div>
+  </section>`;
+}
+
 async function start() {
   const area = path.split('/')[1];
-  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.pathname==='/'+(area?area+'/':'')));
+  main.dataset.area = area;
+  document.querySelectorAll('nav a').forEach((a,index)=>{
+    a.insertAdjacentHTML('afterbegin',icon(['home','news','explore','service','chat'][index]));
+    if (a.pathname==='/'+(area?area+'/':'')) a.setAttribute('aria-current','page');
+  });
   if (area==='daily') {
     const links = ['All','Suddi Bidugade','Suddi Udaya'].map(name=>{
       const source = params.get('source') || 'All';
       return `<a class="${name===source?'selected':''}" href="/daily/${name==='All'?'':'?source='+encode(name)}">${name}</a>`;
     });
-    main.innerHTML = `<h1>Ujire news</h1><p>Ujire headlines in Kannada, refreshed every Monday. Open a story to read it at the source.</p><small id="checked"></small><div class="chips">${links.join('')}</div>${newsPanel}`;
+    main.innerHTML = `<h1>Ujire news</h1><p>Ujire headlines in Kannada, refreshed every Monday. </p><small id="checked"></small><div class="chips">${links.join('')}</div>${newsPanel}`;
     news();
   } else if (area==='community') {
     main.innerHTML = `<h1>Community questions</h1><p>Ask a question, reply to a neighbour or vote on a helpful answer.</p><div class="split"><div class="panel">${questions}</div>${askForm()}</div>`;
@@ -322,14 +364,25 @@ async function start() {
     board();
     news(5);
   } else {
-    main.innerHTML = `<div class="hero"><span class="eyebrow">ದಕ್ಷಿಣ ಕನ್ನಡ &nbsp; / &nbsp; Karnataka</span>
-    <h1>Namma Ujire</h1><p>Find local services, catch up on news and ask your neighbours.</p>${search()}</div>
-    ${shortcuts()}
-    <div class="split"><div><div class="row"><h2>Ujire news</h2><a href="/daily/">All headlines →</a></div>${newsPanel}</div>
-    <div>${ask}<section><div class="row"><h2>Quick calls</h2><a href="/contacts/">All numbers →</a></div><div class="panel">${calls(contacts.slice(0,3))}</div></section></div></div>
-    <section>${explore}<div class="grid" id="places"></div></section>`;
+    main.classList.add('home');
+    main.innerHTML = home();
     news(4);
-    document.querySelector('#places').innerHTML = placeCards((await json(directoryUrl)).slice(0,3));
+    const places = await json(directoryUrl);
+    const featured = [3,6,2,4,15,27].map(id=>places.find(p=>p.id===id)).filter(Boolean);
+    const gallery = document.querySelector('#places');
+    gallery.innerHTML = placeCards(featured);
+    const buttons = document.querySelectorAll('.gallery-controls button');
+    function updateGallery() {
+      buttons[0].disabled = gallery.scrollLeft < 2;
+      buttons[1].disabled = gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 2;
+    }
+    buttons.forEach((button,i)=>button.onclick=()=>{
+      const distance=gallery.children[1].offsetLeft-gallery.children[0].offsetLeft;
+      gallery.scrollBy({left:i?distance:-distance,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    });
+    gallery.addEventListener('scroll',updateGallery);
+    new ResizeObserver(updateGallery).observe(gallery);
+    updateGallery();
   }
   document.title = main.querySelector('h1').textContent + (area?' · Namma Ujire':' · Your town guide');
   if (location.hash==='#ask') document.querySelector('#ask')?.scrollIntoView();
