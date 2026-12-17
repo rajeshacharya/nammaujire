@@ -1,4 +1,4 @@
-name: Weekly Belthangady news
+name: Weekly Ujire news
 on:
   schedule:
     - cron: '47 0 * * 1'
