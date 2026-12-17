@@ -1,86 +1,19 @@
-
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Namma Ujire</title>
-<!-- Meta tags for SEO -->
-<meta content="Namma Ujire - Your centralized platform to find trusted local services, daily workers, and explore the town of Ujire." name="description"/>
-<!-- FontAwesome for Icons -->
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
-<!-- Custom CSS -->
-<link href="/static/css/main.css" rel="stylesheet"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Namma Ujire · Local news, places and community</title>
+<meta name="description" content="Find places around Ujire, Kannada news from Belthangady, local services and community answers.">
+<link rel="stylesheet" href="/site.css">
+<script src="/site.js" defer></script>
 </head>
 <body>
-<!-- Navigation Bar -->
-<nav class="navbar">
-<a class="nav-brand" href="/" style="font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px;">
-<span style="color: var(--primary);">Namma</span>Ujire<span style="color: var(--secondary);">.</span>
-</a>
-<div class="nav-links">
-<a class="nav-link" href="/">Home</a>
-<a class="nav-link" href="/ask/">Ask Ujire</a>
-<a class="nav-link" href="/daily/">Daily Ujire</a>
-<a class="nav-link" href="/locations/">Explore</a>
-<a class="nav-link" href="/services/">Services</a>
-</div>
-</nav>
-<!-- Main Content -->
-<main>
-<!-- Alerts/Messages -->
-<div class="hero-section" style="padding: 4rem 1rem; text-align: center; background: linear-gradient(135deg, var(--bg-color), var(--card-bg)); border-bottom: 1px solid var(--card-border); margin-bottom: 3rem;">
-<h1 class="animate-fade-in-up" style="font-size: 3rem; margin-bottom: 1rem; color: var(--primary);">Explore Ujire</h1>
-<p class="animate-fade-in-up" style="color: var(--text-muted); font-size: 1.25rem; max-width: 600px; margin: 0 auto;">Discover the rich heritage, majestic temples, beautiful nature, and premier educational hubs of Ujire.</p>
-</div>
-<div class="container">
-<!-- Categories Filter -->
-<div class="flex justify-center flex-wrap gap-4 mb-8">
-<a class="btn btn-outline" href="/locations/" style="border-radius: 2rem;">
-            All Places
-        </a>
-<a class="btn btn-outline" href="/locations/education/" style="border-radius: 2rem;">
-<i class="fa-solid fa-graduation-cap"></i> Education
-        </a>
-<a class="btn btn-outline" href="/locations/temples/" style="border-radius: 2rem;">
-<i class="fa-solid fa-om"></i> Temples &amp; Spiritual
-        </a>
-<a class="btn btn-outline" href="/locations/nature/" style="border-radius: 2rem;">
-<i class="fa-solid fa-mountain-sun"></i> Nature &amp; Trekking
-        </a>
-<a class="btn btn-primary" href="/locations/historical/" style="border-radius: 2rem;">
-<i class="fa-brands fa-fort-awesome"></i> Historical
-        </a>
-</div>
-<!-- Places Grid -->
-<div class="grid grid-cols-3 gap-6">
-
-
-
-<a class="glass-card animate-fade-in-up" data-category="historical" href="/locations/4/" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 6px -1px rgba(0,0,0,0.05)';" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 10px 20px rgba(0,0,0,0.1)';" style="padding: 0; overflow: hidden; text-decoration: none; color: inherit; transition: transform 0.3s ease, box-shadow 0.3s ease; display: block;">
-<div style="height: 200px; width: 100%; overflow: hidden; background: linear-gradient(135deg, var(--card-bg), var(--bg-color)); display: flex; align-items: center; justify-content: center; font-size: 3rem; color: var(--primary);">
-<img alt="Jamalabad Fort (Gadaikallu)" src="/images/4.jpg" style="width: 100%; height: 100%; object-fit: cover;"/>
-</div>
-<div style="padding: 1.5rem;">
-<div class="flex justify-between" style="margin-bottom: 0.5rem; align-items: center;">
-<span style="font-size: 0.8rem; font-weight: 600; color: var(--primary); text-transform: uppercase; letter-spacing: 0.05em;">Historical</span>
-</div>
-<h3 style="margin: 0 0 0.5rem 0; font-size: 1.25rem;">Jamalabad Fort (Gadaikallu)</h3>
-<p style="color: var(--text-muted); font-size: 0.95rem; margin: 0; line-height: 1.5;">A historic hill fort built by Tipu Sultan.</p>
-</div>
-</a>
-
-</div>
-</div>
-</main>
-<!-- Footer -->
-<footer style="background: white; padding: 3rem 5%; margin-top: 4rem; border-top: 1px solid var(--card-border); text-align: center;">
-<h3 style="color: var(--primary); margin-bottom: 1rem;"><i class="fa-solid fa-leaf"></i> Namma Ujire</h3>
-<p class="text-muted">Connecting our community with trusted services.</p>
-<div style="margin-top: 1.5rem; display: flex; justify-content: center; gap: 1rem;">
-</div>
-<p class="text-muted" style="margin-top: 2rem; font-size: 0.875rem;">© 2026 Namma Ujire. All rights reserved.</p>
-</footer>
-</body>
-</html>
+<header><div class="wrap bar">
+<a class="brand" href="/"><span class="mark">⛰</span>Namma Ujire</a>
+<nav><a href="/">Home</a><a href="/daily/">News</a><a href="/locations/">Explore</a><a href="/services/">Services</a><a href="/community/">Community</a></nav>
+<a class="button" href="/community/#ask">＋ Ask a question</a>
+</div></header>
+<main class="wrap" id="main"><h1>Namma Ujire</h1><p>Loading the town guide…</p></main>
+<footer class="wrap"><strong>Namma Ujire</strong><a href="/contacts/">Emergency numbers</a><a href="/community/">Community</a><a href="/daily/">Local news</a></footer>
+</body></html>

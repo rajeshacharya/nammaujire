@@ -1,122 +1,19 @@
-
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Namma Ujire</title>
-<!-- Meta tags for SEO -->
-<meta content="Namma Ujire - Your centralized platform to find trusted local services, daily workers, and explore the town of Ujire." name="description"/>
-<!-- FontAwesome for Icons -->
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
-<!-- Custom CSS -->
-<link href="/static/css/main.css" rel="stylesheet"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Namma Ujire · Local news, places and community</title>
+<meta name="description" content="Find places around Ujire, Kannada news from Belthangady, local services and community answers.">
+<link rel="stylesheet" href="/site.css">
+<script src="/site.js" defer></script>
 </head>
 <body>
-<!-- Navigation Bar -->
-<nav class="navbar">
-<a class="nav-brand" href="/" style="font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px;">
-<span style="color: var(--primary);">Namma</span>Ujire<span style="color: var(--secondary);">.</span>
-</a>
-<div class="nav-links">
-<a class="nav-link" href="/">Home</a>
-<a class="nav-link" href="/ask/">Ask Ujire</a>
-<a class="nav-link" href="/daily/">Daily Ujire</a>
-<a class="nav-link" href="/locations/">Explore</a>
-<a class="nav-link" href="/services/">Services</a>
-
-
-
-</div>
-</nav>
-<!-- Main Content -->
-<main>
-<!-- Alerts/Messages -->
-<div class="hero animate-fade-in-up">
-<h1>Welcome to Namma Ujire</h1>
-<p>Your centralized platform to solve daily local needs, connect with trusted workers, and stay updated with Ujire.</p>
-<form action="/ask/" class="home-ask-form" method="GET">
-<input class="form-control" name="q" placeholder="Search for a place or emergency contact" type="search"/>
-<button class="btn btn-primary" type="submit"><i class="fa-solid fa-wand-magic-sparkles"></i> Ask Ujire</button>
-</form>
-</div>
-<div class="container animate-fade-in-up" style="animation-delay: 0.1s;">
-<div class="home-daily-panel">
-<div class="section-heading">
-<div>
-<span class="section-kicker"><i class="fa-solid fa-bell"></i> Today in town</span>
-<h2>Useful Local Updates</h2>
-<p class="text-muted">Transport, panchayat notices, temple events, jobs, health camps, rain alerts, and emergency contacts.</p>
-</div>
-<a class="btn btn-primary" href="/daily/">Open Daily Ujire <i class="fa-solid fa-arrow-right"></i></a>
-</div>
-<div class="daily-preview-grid">
-<a class="daily-preview-item" href="/daily/">
-<i class="fa-solid fa-circle-info"></i>
-<div>
-<span>Daily Ujire</span>
-<strong>Local updates will appear here after review.</strong>
-</div>
-</a>
-</div>
-</div>
-</div>
-<div class="container animate-fade-in-up" style="animation-delay: 0.2s;">
-<h2 class="text-center mb-6">Explore Our Platform</h2>
-<div class="grid grid-cols-3">
-<!-- Ask Ujire Card -->
-<a class="glass-card text-center" href="/ask/" style="color: inherit;">
-<div style="font-size: 3rem; color: var(--secondary); margin-bottom: 1rem;">
-<i class="fa-solid fa-wand-magic-sparkles"></i>
-</div>
-<h3>Ask Ujire</h3>
-<p class="text-muted mt-2">Type a local problem and get the right action: call, book, check alert, or find a place.</p>
-<div class="mt-4" style="font-weight: 600; color: var(--secondary);">Try It <i class="fa-solid fa-arrow-right"></i></div>
-</a>
-<!-- Daily Ujire Card -->
-<a class="glass-card text-center" href="/daily/" style="color: inherit;">
-<div style="font-size: 3rem; color: var(--danger); margin-bottom: 1rem;">
-<i class="fa-solid fa-bell"></i>
-</div>
-<h3>Daily Ujire</h3>
-<p class="text-muted mt-2">Check local announcements, bus updates, emergency contacts, jobs, and community alerts.</p>
-<div class="mt-4" style="font-weight: 600; color: var(--danger);">See Today <i class="fa-solid fa-arrow-right"></i></div>
-</a>
-<!-- Service Card -->
-<a class="glass-card text-center" href="/services/" style="color: inherit;">
-<div style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;">
-<i class="fa-solid fa-tools"></i>
-</div>
-<h3>Book a Service</h3>
-<p class="text-muted mt-2">Find reliable plumbers, electricians, barbers, and auto drivers in Ujire.</p>
-<div class="mt-4 text-primary" style="font-weight: 600; color: var(--primary);">Explore Services <i class="fa-solid fa-arrow-right"></i></div>
-</a>
-<!-- Ads Card -->
-
-<!-- Explore Ujire Card -->
-<a class="glass-card text-center" href="/locations/" style="color: inherit;">
-<div style="font-size: 3rem; color: var(--secondary); margin-bottom: 1rem;">
-<i class="fa-solid fa-map-location-dot"></i>
-</div>
-<h3>Explore Ujire</h3>
-<p class="text-muted mt-2">Discover tourist spots, famous temples, and educational hubs.</p>
-<div class="mt-4" style="font-weight: 600; color: var(--secondary);">Discover <i class="fa-solid fa-arrow-right"></i></div>
-</a>
-</div>
-</div>
-
-</main>
-<!-- Footer -->
-<footer style="background: white; padding: 3rem 5%; margin-top: 4rem; border-top: 1px solid var(--card-border); text-align: center;">
-<h3 style="color: var(--primary); margin-bottom: 1rem;"><i class="fa-solid fa-leaf"></i> Namma Ujire</h3>
-<p class="text-muted">Connecting our community with trusted services.</p>
-<div style="margin-top: 1.5rem; display: flex; justify-content: center; gap: 1rem;">
-
-
-
-</div>
-<p class="text-muted" style="margin-top: 2rem; font-size: 0.875rem;">© 2026 Namma Ujire. All rights reserved.</p>
-</footer>
-</body>
-</html>
+<header><div class="wrap bar">
+<a class="brand" href="/"><span class="mark">⛰</span>Namma Ujire</a>
+<nav><a href="/">Home</a><a href="/daily/">News</a><a href="/locations/">Explore</a><a href="/services/">Services</a><a href="/community/">Community</a></nav>
+<a class="button" href="/community/#ask">＋ Ask a question</a>
+</div></header>
+<main class="wrap" id="main"><h1>Namma Ujire</h1><p>Loading the town guide…</p></main>
+<footer class="wrap"><strong>Namma Ujire</strong><a href="/contacts/">Emergency numbers</a><a href="/community/">Community</a><a href="/daily/">Local news</a></footer>
+</body></html>
