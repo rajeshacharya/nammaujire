@@ -1,9 +1,10 @@
+if (location.protocol==='http:' && location.hostname==='nammaujire.com' && ['/community/','/ask/'].includes(location.pathname)) {
+  location.replace('https://nammaujire.com'+location.pathname+location.search+location.hash);
+}
 const main = document.querySelector('main');
 const path = location.pathname.replace(/index\.html$/, '');
 const params = new URLSearchParams(location.search);
 const repo = 'rajeshacharya/nammaujire';
-const issues = 'https://github.com/' + repo + '/issues';
-const endpoint = 'https://api.github.com/repos/' + repo + '/issues';
 const query = (params.get('q') || '').trim();
 const contacts = [['Emergency • Police', '112'], ['Ambulance', '108'], ['Fire brigade', '101'], ['Women’s helpline', '1091'], ['Child helpline', '1098']];
 const services = ['Plumber','Electrician','Auto rickshaw','Barber','Pharmacy','Hospital','Bus stand','ATM','Mobile repair','Petrol pump','Restaurant','Grocery store'];
@@ -68,56 +69,137 @@ function placeCards(places,category,limit=5) {
     return `<a class="card" href="/locations/${i+1}/"><img loading="lazy" src="/images/${i+1}.jpg" alt="${escapeText(name)}"><div class="pad"><span class="source">${types[categories[i]]}</span><h3>${escapeText(name)}</h3><span class="more">View place →</span></div></a>`;
   }).filter(Boolean).slice(0,limit).join('');
 }
-const boardLink = issues+'?q=is%3Aissue+%22%5BUjire%5D%22+in%3Atitle';
+const endpoint = 'https://nammaujire-board.rajeshacharya65.workers.dev/board';
 function askForm() {
   const topic = params.get('topic');
   const prompt = topic ? 'Can anyone recommend a '+topic.toLowerCase()+' in Ujire?' : query;
   return `<form class="panel tint" id="ask"><h2>Ask your neighbours</h2>
-  <p>Questions and replies are public. Share business contacts with permission and keep personal details private.</p>
+  <p>Post publicly as a guest. Share business numbers only with permission and leave out personal details.</p>
   <label>Question<input required maxlength="175" name="title" value="${escapeText(prompt)}" placeholder="Can anyone recommend a plumber?"></label>
-  <label>Details (optional)<textarea maxlength="450" name="details" placeholder="Which area? What do you need?"></textarea></label>
-  <button>Continue to GitHub ↗</button><small>Sign in free to publish, reply or vote. Keep the [Ujire] tag in the title.</small></form>`;
+  <label>Details (optional)<textarea maxlength="800" name="details" placeholder="Which area? What do you need?"></textarea></label>
+  <button>Post</button><p role="status"></p></form>`;
 }
-function votes(entry,url) {
-  return `<div class="actions"><a href="${url}">Reply ↗</a><a aria-label="Like on GitHub" href="${url}">👍 ${Number(entry.reactions?.['+1']||0)}</a><a aria-label="Dislike on GitHub" href="${url}">👎 ${Number(entry.reactions?.['-1']||0)}</a></div>`;
+
+async function send(payload) {
+  const response = await fetch(endpoint,{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(payload),signal:AbortSignal.timeout(15000)
+  });
+  const result = await response.json();
+  if (!response.ok || !result.saved) throw Error(result.error || 'Please retry.');
 }
-async function board(limit=30) {
-  const target = document.querySelector('#questions');
-  const form = document.querySelector('#ask');
-  if (form) form.onsubmit = event=>{
+function reportError(error) {
+  return error instanceof TypeError || error.name==='TimeoutError'
+    ? 'Could not reach the board. Please retry.' : error.message;
+}
+function bindForm(form,parent,refresh) {
+  let previous, id;
+  form.onsubmit = async event=>{
     event.preventDefault();
+    const button = form.querySelector('button');
+    if (button.disabled) return;
+    const status = form.querySelector('[role=status]');
     const values = new FormData(form);
-    const title = values.get('title').trim();
-    if (!title) return form.elements.title.focus();
-    location.href = issues+'/new?'+new URLSearchParams({title:'[Ujire] '+title,body:values.get('details').trim()});
-  };
-  try {
-    const all = await json(endpoint+'?state=all&per_page=100&sort=updated');
-    const questions = all.filter(q=>!q.pull_request && !q.locked && /^\[Ujire\]/i.test(q.title) && matches(q.title+' '+q.body)).slice(0,limit);
-    target.textContent = questions.length ? '' : 'No questions here yet. Start a conversation about Ujire.';
-    for (const q of questions) {
-      const url = issues+'/'+Number(q.number);
-      const article = document.createElement('article');
-      article.className = 'thread';
-      article.innerHTML = `<small>${escapeText(q.user.login)} · ${date(q.created_at)}</small><h3><a href="${url}">${escapeText(q.title.slice(7))}</a></h3><p>${escapeText(q.body?.slice(0,600))}</p>${votes(q,url)}`;
-      target.append(article);
-      if (!q.comments) continue;
-      const button = document.createElement('button');
-      button.textContent = 'Show replies ('+q.comments+')';
-      article.append(button);
-      button.onclick = async ()=>{
-        button.disabled = true;
-        try {
-          const replies = await json(endpoint+'/'+q.number+'/comments?per_page=100');
-          button.remove();
-          for (const reply of replies) {
-            article.insertAdjacentHTML('beforeend',`<div class="reply"><small>${escapeText(reply.user.login)} · ${date(reply.created_at)}</small><p>${escapeText(reply.body.slice(0,900))}</p>${votes(reply,url+'#issuecomment-'+Number(reply.id))}</div>`);
-          }
-          article.insertAdjacentHTML('beforeend','<a class="more" href="'+url+'">Full discussion ↗</a>');
-        } catch { button.replaceWith('Open the question on GitHub to read replies.'); }
-      };
+    const title = String(values.get('title') || '').trim();
+    const body = values.get('details').trim();
+    if (parent ? !body : !title) {
+      status.textContent = parent ? 'Enter a reply.' : 'Enter a question.';
+      return;
     }
-  } catch { target.innerHTML = '<a href="'+boardLink+'">Read the questions on GitHub ↗</a>'; }
+    button.disabled = true;
+    status.textContent = 'Posting…';
+    try {
+      const content = JSON.stringify([title,body]);
+      if (content!==previous) {
+        id = crypto.randomUUID();
+        previous = content;
+      }
+      await send({action:'post',parent,id,title,body});
+      previous = null;
+      for (const field of form.querySelectorAll('input,textarea')) field.value = '';
+      status.textContent = parent ? 'Reply posted.' : 'Question posted.';
+      await refresh();
+    } catch (error) { status.textContent = reportError(error); }
+    finally { button.disabled = false; }
+  };
+}
+
+function entry(item,isReply=false) {
+  const article = document.createElement('article');
+  article.className = isReply ? 'reply' : 'thread';
+  article.innerHTML = `<small>Guest · ${date(item.created)}</small>
+    <h3>${escapeText(item.title)}</h3><p>${escapeText(item.body)}</p>
+    <div class="actions"></div><small role="status"></small>`;
+  const actions = article.querySelector('.actions');
+  const status = article.querySelector('[role=status]');
+  for (const [score,label,icon,key] of [[1,'Like','👍','likes'],[-1,'Dislike','👎','dislikes']]) {
+    const button = document.createElement('button');
+    button.dataset.score = score;
+    button.setAttribute('aria-label',label);
+    button.setAttribute('aria-pressed',item.mine===score);
+    button.textContent = icon+' '+item[key];
+    button.onclick = async ()=>{
+      const buttons = actions.querySelectorAll('[data-score]');
+      buttons.forEach(b=>b.disabled=true);
+      const next = item.mine===score ? 0 : score;
+      try {
+        await send({action:'vote',parent:item.id,score:next});
+        for (const b of buttons) {
+          const value = Number(b.dataset.score);
+          const field = value===1 ? 'likes' : 'dislikes';
+          item[field] += Number(next===value)-Number(item.mine===value);
+          b.textContent = (value===1?'👍 ':'👎 ')+item[field];
+          b.setAttribute('aria-pressed',next===value);
+        }
+        item.mine = next;
+        status.textContent = '';
+      } catch(error) { status.textContent = reportError(error); }
+      finally { buttons.forEach(b=>b.disabled=false); }
+    };
+    actions.append(button);
+  }
+  if (isReply) return article;
+  const toggle = document.createElement('button');
+  toggle.textContent = 'Reply ('+item.replies+')';
+  actions.prepend(toggle);
+  const thread = document.createElement('div');
+  thread.hidden = true;
+  thread.innerHTML = '<form><label>Your reply<textarea name="details" required maxlength="800"></textarea></label><button>Post reply</button><p role="status"></p></form><div class="answers"></div>';
+  article.append(thread);
+  const answers = thread.querySelector('.answers');
+  let version = 0;
+  async function refresh() {
+    const current = ++version;
+    try {
+      const replies = await json(endpoint+'?parent='+encode(item.id));
+      if (current!==version) return;
+      toggle.textContent = 'Reply ('+replies.length+')';
+      answers.replaceChildren(...replies.map(reply=>entry(reply,true)));
+    } catch { if (current===version) answers.textContent='Close and reopen replies to retry.'; }
+  }
+  bindForm(thread.querySelector('form'),item.id,refresh);
+  toggle.onclick = ()=>{
+    thread.hidden = !thread.hidden;
+    if (!thread.hidden) refresh();
+  };
+  return article;
+}
+
+function board(limit=100) {
+  const target = document.querySelector('#questions');
+  let version = 0;
+  async function refresh(showAll=false) {
+    const current = ++version;
+    try {
+      const items = await json(endpoint);
+      if (version!==current) return;
+      const visible = items.filter(q=>showAll || matches(q.title+' '+q.body)).slice(0,limit);
+      target.replaceChildren(...visible.map(q=>entry(q)));
+      if (!visible.length) target.textContent = query ? 'No matching questions.' : 'Be the first to ask a question about Ujire.';
+    } catch { if (version===current) target.textContent='Unable to load questions. Refresh to try again.'; }
+  }
+  bindForm(document.querySelector('#ask'),null,()=>refresh(true));
+  refresh();
 }
 const newsPanel = '<div class="panel" id="news">Loading headlines…</div>';
 const questions = '<div id="questions">Loading questions…</div>';
@@ -134,7 +216,7 @@ async function start() {
     main.innerHTML = `<h1>Belthangady news</h1><p>Kannada headlines updated every Monday. Open a story to read it at the source.</p><small id="checked"></small><div class="chips">${links.join('')}</div>${newsPanel}`;
     news();
   } else if (area==='community') {
-    main.innerHTML = `<h1>Community questions</h1><p>Open a question or reply on GitHub and use the smiley menu to vote 👍 or 👎.</p><div class="split"><div class="panel">${questions}<div class="gap"><a class="more" href="${boardLink}">Browse all on GitHub ↗</a></div></div>${askForm()}</div>`;
+    main.innerHTML = `<h1>Community questions</h1><p>Ask a question, reply to a neighbour or vote on a helpful answer.</p><div class="split"><div class="panel">${questions}</div>${askForm()}</div>`;
     board();
   } else if (area==='contacts') {
     main.innerHTML = '<h1>Emergency numbers</h1><p>Tap a number to open your phone dialler.</p><div class="panel">'+calls(contacts)+'</div>';
@@ -162,7 +244,7 @@ async function start() {
     board();
     news(5);
   } else {
-    main.innerHTML = `<div class="hero"><span class="eyebrow">ನಮ್ಮ ಉಜಿರೆ &nbsp; / &nbsp; Dakshina Kannada</span>
+    main.innerHTML = `<div class="hero"><span class="eyebrow">ದಕ್ಷಿಣ ಕನ್ನಡ &nbsp; / &nbsp; Karnataka</span>
     <h1>Namma Ujire</h1><p>Find local services, catch up on news and ask your neighbours.</p>${search()}</div>
     ${shortcuts()}
     <div class="split"><div><div class="row"><h2>Local news</h2><a href="/daily/">All headlines →</a></div>${newsPanel}</div>
@@ -175,4 +257,5 @@ async function start() {
   if (location.hash==='#ask') document.querySelector('#ask')?.scrollIntoView();
 }
 start().catch(()=>{ main.innerHTML='<h1>Couldn’t load this page</h1><a href="/">Return home</a>'; });
+
 
