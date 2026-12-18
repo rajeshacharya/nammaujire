@@ -14,7 +14,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Prepare public newspaper reader
+        run: npm install --prefix "$RUNNER_TEMP/reader" --no-audit --no-fund --ignore-scripts playwright-core@1.60.0
+        continue-on-error: true
       - run: python3 community/refresh.py
+        env:
+          NODE_PATH: ${{ runner.temp }}/reader/node_modules
       - name: Publish news data
         run: |
           git config user.name 'github-actions[bot]'

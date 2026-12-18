@@ -1,7 +1,8 @@
-"""Refresh attributed RSS links without downloading article bodies."""
+"""Refresh attributed Ujire headline links from RSS and public newspaper listings."""
 import json
+import subprocess
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
 from html import unescape
 from pathlib import Path
@@ -13,6 +14,11 @@ from xml.etree import ElementTree
 SOURCES = {
     "Suddi Bidugade": "belthangady.suddinews.com",
     "Suddi Udaya": "suddiudaya.com",
+}
+DAILIES = {
+    "Udayavani": "udayavani.com",
+    "Vijaya Karnataka": "vijaykarnataka.com",
+    "Vijayavani": "www.vijayavani.net",
 }
 OUTPUT = Path(__file__).with_name("news.json")
 UJIRE = "ಉಜಿರೆ"
@@ -53,9 +59,52 @@ def headlines(host):
         yield {"title": label, "url": url, "date": date.astimezone(timezone.utc).isoformat(), "location": "Ujire"}
 
 
+def regional(data):
+    try:
+        raw = subprocess.check_output(
+            ["node", str(OUTPUT.with_name("dailies.cjs"))], timeout=145)
+        feeds = json.loads(raw)
+    except (OSError, subprocess.SubprocessError, ValueError) as exc:
+        print(f"::warning::Regional sources unavailable ({type(exc).__name__})")
+        feeds = {}
+    host = DAILIES["Vijaya Karnataka"]
+    try:
+        url = "https://" + host + "/staticsitemap/vk/news/sitemap-48hours.xml"
+        with urlopen(url, timeout=12) as response:
+            root = ElementTree.fromstring(response.read(3_000_000))
+        for entry in root.findall("{*}url"):
+            title = entry.findtext(".//{*}title") or ""
+            date = entry.findtext(".//{*}publication_date")
+            link = entry.findtext("{*}loc") or ""
+            if date and "/articleshow/" in link and is_local(title, ""):
+                feeds.setdefault(host, []).append(dict(title=title, date=date, url=link))
+    except (OSError, ElementTree.ParseError) as error:
+        print(f"::warning::News sitemap unavailable ({type(error).__name__})")
+    now = datetime.now(timezone.utc)
+    for name, host in DAILIES.items():
+        previous = data.get(name, {})
+        links = {}
+        for story in previous.get("items", []) + feeds.get(host, []):
+            title = " ".join(unescape(story["title"]).split("|")[0].split())
+            url = story["url"]
+            if not url.startswith("https://" + host + "/") or not is_local(title, ""):
+                continue
+            try:
+                date = datetime.fromisoformat(story["date"].replace("Z", "+00:00")).astimezone(timezone.utc)
+            except ValueError:
+                continue
+            if now - timedelta(days=90) <= date <= now:
+                links[url] = dict(title=title[:160], url=url, location="Ujire", date=date.isoformat())
+        checked = now.isoformat() if host in feeds else previous.get("checked")
+        data[name] = {"checked": checked, "items": sorted(
+            links.values(), key=lambda item: item["date"], reverse=True)[:10]}
+        print(name, len(links))
+    return len(feeds)
+
+
 def refresh():
     data = json.loads(OUTPUT.read_text(encoding="utf-8")) if OUTPUT.exists() else {}
-    successes = 0
+    successes = regional(data)
     for source, host in SOURCES.items():
         if source in data:
             data[source]["items"] = [
@@ -70,7 +119,7 @@ def refresh():
         successes += 1
         print(source, len(stories))
     if not successes:
-        raise SystemExit("Both feeds unavailable")
+        raise SystemExit("All feeds unavailable")
     OUTPUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
