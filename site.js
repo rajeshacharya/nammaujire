@@ -397,6 +397,20 @@ const questions = '<div id="questions">Loading questions…</div>';
 const explore = '<div class="row"><h2>Explore Ujire</h2><a href="/locations/">All places →</a></div>';
 function home() {
   return `<div class="hero">
+    <div class="town-scene" aria-hidden="true">
+      <svg viewBox="0 0 2172 724" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <clipPath id="temple-outline">
+            <path d="M439 568L458 381 468 376 467 326 477 323 488 299 500 276 499 253 512 245 527 198 527 183 545 136 554 110 552 88 558 63 558 47 568 46 575 67 582 67 584 49 590 49 592 67 598 67 600 49 606 49 608 67 614 67 616 49 622 49 623 67 629 67 631 49 637 49 639 67 644 67 646 49 652 49 654 67 659 67 661 49 667 49 669 67 675 67 676 49 682 49 684 67 693 67 695 46 706 47 710 76 714 112 717 134 731 178 736 186 751 239 762 251 765 278 778 301 789 315 797 327 794 370 805 380 826 568Z"/>
+          </clipPath>
+          <clipPath id="street-front">
+            <path d="M1530 549L1567 553 1585 555 1591 565 1604 566 1606 576 1591 578 1591 584 1599 585 1599 578 1611 578 1616 586 1616 597 1619 597 1620 586 1626 583 1642 582 1651 586 1653 598 1658 598 1658 582 1669 577 1671 550 1700 529 1700 640 1530 640Z"/>
+          </clipPath>
+        </defs>
+        <image class="temple" href="/images/ujire-janardhana.jpg" width="1280" height="573" transform="translate(1444 444) scale(.279)" clip-path="url(#temple-outline)"/>
+        <image href="/images/ujire-town.webp" width="2172" height="724" clip-path="url(#street-front)"/>
+      </svg>
+    </div>
     <div class="wrap">
       <div class="eyebrow" lang="kn">ನಮ್ಮ ಉಜಿರೆ</div>
       <h1>Namma <em>Ujire</em></h1>

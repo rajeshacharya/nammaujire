@@ -205,7 +205,7 @@ footer .brand-logo{width:44px}
  .bar .button{font-size:13px;padding:10px 12px;gap:3px}
  .brand{font-size:21px;gap:6px}
  .brand-logo{width:44px}
- .hero{background:linear-gradient(transparent 27vw,#0e2040 56vw),url('/images/ujire-town.webp') 92% top/190% auto no-repeat,#0e2040;padding:43vw 0 49px}
+ .hero{background-image:linear-gradient(transparent 46vw,#0e2040 61vw),linear-gradient(90deg,#0e204099,transparent 48%),url("/images/ujire-town.webp");background-position:center,center,92% top;background-size:100% 100%,100% 100%,190% auto;background-repeat:no-repeat;background-color:#0e2040;padding:51vw 0 49px}
  .hero h1{font-size:clamp(41px,11vw,58px);margin:0 0 7px}
  .hero p{font-size:16px;max-width:370px;margin-bottom:17px}
  .hero .search{max-width:100%;padding:4px 4px 4px 11px}
@@ -238,17 +238,19 @@ footer .brand-logo{width:44px}
 }
 
 .hero{position:relative;isolation:isolate;overflow:hidden}
-.hero::before{
- content:"";position:absolute;z-index:-1;pointer-events:none;
- top:1%;left:max(148px,10%,min(18%,50% - 580px));
- height:94%;aspect-ratio:1;transform:translateX(-53%);
- background:url('/images/ujire-tower.webp') center/contain no-repeat;
- mask-image:radial-gradient(ellipse closest-side,#000 68%,transparent 100%);
- mix-blend-mode:lighten;opacity:.42
+.town-scene{position:absolute;inset:0;z-index:-1;pointer-events:none;container-type:size}
+.town-scene svg{position:absolute;width:max(100%,300cqh);height:auto;left:50%;top:50%;transform:translate(-50%,-50%)}
+@media(min-width:1650px){
+ .hero{min-height:26vw;background-position:center 65%}
+ .town-scene svg{top:65%;transform:translate(-50%,-65%)}
 }
+.town-scene .temple{filter:sepia(.74) saturate(1.85) brightness(.85) contrast(1.08);opacity:.96}
+@media(max-width:1100px){.town-scene svg{left:60%;transform:translate(-60%,-50%)}}
+@media(max-width:950px){.town-scene svg{left:56%;transform:translate(-56%,-50%)}}
 @media(max-width:760px){
  .hero p{max-width:min(70%,370px)}
- .hero::before{top:auto;bottom:80px;left:86%;height:min(39vw,165px);opacity:.55}
+ .town-scene svg{width:190%;left:92%;top:0;transform:translateX(-92%)}
+ .town-scene{mask-image:linear-gradient(#000 46vw,transparent 61vw)}
 }
 
 /* Preserve full portrait views and keep landscape previews sharp. */
