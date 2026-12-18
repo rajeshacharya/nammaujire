@@ -80,10 +80,10 @@ const types = {
   historical:'Heritage & museums', temples:'Temples', jain:'Jain sites', churches:'Churches',
   mosques:'Mosques & dargahs', education:'Schools & colleges'
 };
-const directoryUrl = '/explore.json?v=exteriors1';
+const directoryUrl = '/explore.json?v=lake137';
 function placeText(place) {
   const aliases = {mosques:'masjid',churches:'church',jain:'basadi',education:'school college',falls:'falls arbi'};
-  return [place.name,place.area,place.description,types[place.category],aliases[place.category]].join(' ').toLowerCase();
+  return [place.name,place.area,place.description,place.aliases,types[place.category],aliases[place.category]].join(' ').toLowerCase();
 }
 function placeUrl(id) {
   return id<=5 ? '/locations/'+id+'/' : '/locations/?place='+id;
@@ -108,7 +108,7 @@ function placeImage(place,large=false) {
     if (large) return view + '<small>Google Street View · Nearby street, drag to look around</small>';
     return `<div class="street-preview">${view}</div>`;
   }
-  if (!place.image) return `<span class="guide-logo"><img loading="lazy" src="/images/seal-${large?384:180}.png" alt="Namma Ujire"></span>`;
+  if (!place.image) return `<span class="guide-logo"><img loading="lazy" src="/images/seal-384.png" alt="Namma Ujire"></span>`;
   const preview=place.image.startsWith('https://')?'data-preview referrerpolicy="no-referrer" ':'';
   return `<img ${preview}class="${large?'cover':'photo'}" loading="${large?'eager':'lazy'}" src="${escapeText(place.image)}" alt="${escapeText(place.photoCaption ? place.name + ' · ' + place.photoCaption : place.name)}">`;
 }
@@ -117,7 +117,7 @@ function placeCards(list) {
     ${placeImage(place)}
     <a class="pad" href="${placeUrl(place.id)}"><span class="source">${types[place.category]}</span>
     <h3>${escapeText(place.name)} →</h3><small>${escapeText(place.photoCaption)}</small></a>
-  </article>` : `<a class="card place-card${place.image?'':' compact'}" href="${placeUrl(place.id)}">
+  </article>` : `<a class="card place-card" href="${placeUrl(place.id)}">
     ${placeImage(place)}
     <div class="pad"><span class="source">${types[place.category]}</span>
     <h3>${escapeText(place.name)}</h3><span class="muted">${escapeText(place.area)}</span>${place.photoCaption ? `<small class="scene">${escapeText(place.photoCaption)}</small>` : ''}</div>

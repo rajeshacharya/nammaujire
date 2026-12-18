@@ -95,8 +95,6 @@ button:disabled{opacity:.65;cursor:wait}
 .place-card .pad{padding:17px 20px}
 .guide-logo{display:grid;place-items:center;background:white}
 .guide-logo img{display:block;width:min(100%,240px);height:auto}
-.compact{display:grid;grid-template-columns:68px 1fr;align-items:center;padding-left:16px}
-.compact h3{font-size:17px}
 .guide-detail{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
 .guide-detail .cover{margin:0 0 8px;height:340px}
 .guide-detail h1{font-size:clamp(28px,4vw,44px)}
@@ -259,7 +257,6 @@ footer .brand-logo{width:44px}
 .place-card img:is([src$="/8.webp"],[src$="/51.webp"],[src$="/67.webp"],[src$="/132.webp"]){
  object-fit:contain;background:#12294a
 }
-.grid .place-card.compact{align-self:start}
 .guide-detail small a{text-decoration:underline;text-underline-offset:3px}
 
 .place-card .scene{margin-top:8px;font-size:14px;color:#536077}
@@ -270,6 +267,10 @@ footer .brand-logo{width:44px}
 .card img[data-preview][alt*="minaret"],.card img[data-preview][alt*="shrine" i]{object-fit:contain;background:#12294a}
 
 .street-view{border:0;width:100%;height:340px;display:block}
-.street-preview .street-view{height:230px}
+.place-card{--media-height:210px}
+.place-card img,.street-preview .street-view{height:var(--media-height)}
+.place-card .guide-logo img,.place-card img.preview-missing{
+ width:100%;object-fit:contain;padding:21px;background:radial-gradient(ellipse at center,#fffaf1,#f6e7cc)
+}
 .street-preview{display:block}
 .guide-detail>div{min-width:0}
