@@ -90,13 +90,13 @@ function placeUrl(id) {
 }
 function placeImage(place,large=false) {
   if (!place.image) return `<span class="guide-logo"><img loading="lazy" src="/images/seal-${large?384:180}.png" alt="Namma Ujire"></span>`;
-  return `<img class="${large?'cover':'photo'}" loading="${large?'eager':'lazy'}" src="${escapeText(place.image)}" alt="${escapeText(place.name)}">`;
+  return `<img class="${large?'cover':'photo'}" loading="${large?'eager':'lazy'}" src="${escapeText(place.image)}" alt="${escapeText(place.photoCaption ? place.name + ' · ' + place.photoCaption : place.name)}">`;
 }
 function placeCards(list) {
   return list.map(place=>`<a class="card place-card${place.image?'':' compact'}" href="${placeUrl(place.id)}">
     ${placeImage(place)}
     <div class="pad"><span class="source">${types[place.category]}</span>
-    <h3>${escapeText(place.name)}</h3><span class="muted">${escapeText(place.area)}</span></div>
+    <h3>${escapeText(place.name)}</h3><span class="muted">${escapeText(place.area)}</span>${place.photoCaption ? `<small class="scene">${escapeText(place.photoCaption)}</small>` : ''}</div>
   </a>`).join('');
 }
 function showPlace(place,places) {

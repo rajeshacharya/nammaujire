@@ -261,3 +261,6 @@ footer .brand-logo{width:44px}
 }
 .grid .place-card.compact{align-self:start}
 .guide-detail small a{text-decoration:underline;text-underline-offset:3px}
+
+.place-card .scene{margin-top:8px;font-size:14px;color:#536077}
+.place-card img.photo:is([src$="/43.webp"],[src$="/86.webp"],[src$="/62.webp"]){object-fit:contain;background:#12294a}

@@ -548,7 +548,14 @@
     "category": "education",
     "description": "Pre-university education for classes 11 and 12.",
     "map": "https://www.google.com/maps/search/?api=1&query=13.0030191%2C75.3411705",
-    "source": "https://www.openstreetmap.org/node/1719092084"
+    "source": "https://www.openstreetmap.org/node/1719092084",
+    "image": "/images/places/40.webp",
+    "credit": [
+      "Daijiworld",
+      "Student council inauguration",
+      "https://www.daijiworld.com/news/newsDisplay?newsID=1204360"
+    ],
+    "photoCaption": "Student council inauguration"
   },
   {
     "id": 41,
@@ -557,7 +564,14 @@
     "category": "education",
     "description": "English-medium schooling from primary through secondary classes.",
     "map": "https://www.google.com/maps/search/?api=1&query=13.002371%2C75.3400762",
-    "source": "https://www.openstreetmap.org/node/1719092085"
+    "source": "https://www.openstreetmap.org/node/1719092085",
+    "image": "/images/places/41.webp",
+    "credit": [
+      "Daijiworld",
+      "School computer lab",
+      "https://www.daijiworld.com/index.php/news/newsDisplay?newsID=1219066"
+    ],
+    "photoCaption": "School computer lab"
   },
   {
     "id": 42,
@@ -581,7 +595,14 @@
     "category": "education",
     "description": "English-medium school following the Karnataka state syllabus.",
     "map": "https://www.google.com/maps/search/?api=1&query=SDM+English+Medium+School+%28State%29%2C+Ujire%2C+Belthangady%2C+Karnataka",
-    "source": "https://sdm.ac.in/files/docs/naac-5/CollegeCalendar/CollegeCalendar2026-2027.pdf#page=52"
+    "source": "https://sdm.ac.in/files/docs/naac-5/CollegeCalendar/CollegeCalendar2026-2027.pdf#page=52",
+    "image": "/images/places/43.webp",
+    "credit": [
+      "SDM School (State)",
+      "School entrance",
+      "https://sdmsujire.in/about/"
+    ],
+    "photoCaption": "School entrance"
   },
   {
     "id": 44,
@@ -590,7 +611,14 @@
     "category": "education",
     "description": "The Sri Dharmasthala Manjunatheshwara secondary school in Ujire.",
     "map": "https://www.google.com/maps/search/?api=1&query=SDM+Secondary+School%2C+Ujire%2C+Belthangady%2C+Karnataka",
-    "source": "https://sdm.ac.in/files/docs/naac-5/CollegeCalendar/CollegeCalendar2026-2027.pdf#page=52"
+    "source": "https://sdm.ac.in/files/docs/naac-5/CollegeCalendar/CollegeCalendar2026-2027.pdf#page=52",
+    "image": "/images/places/44.webp",
+    "credit": [
+      "Suddi Udaya",
+      "Teacher workshop in a classroom",
+      "https://suddiudaya.com/2026/05/28/%E0%B2%89%E0%B2%9C%E0%B2%BF%E0%B2%B0%E0%B3%86-%E0%B2%B6%E0%B3%8D%E0%B2%B0%E0%B3%80-%E0%B2%A7-%E0%B2%AE%E0%B2%82-%E0%B2%85%E0%B2%A8%E0%B3%81%E0%B2%A6%E0%B2%BE%E0%B2%A8%E0%B2%BF%E0%B2%A4-%E0%B2%B8-9/"
+    ],
+    "photoCaption": "Teacher workshop in a classroom"
   },
   {
     "id": 45,
@@ -599,7 +627,14 @@
     "category": "education",
     "description": "The higher primary school run by the SDM education group.",
     "map": "https://www.google.com/maps/search/?api=1&query=SDM+Higher+Primary+School%2C+Ujire%2C+Belthangady%2C+Karnataka",
-    "source": "https://sdm.ac.in/files/docs/naac-5/CollegeCalendar/CollegeCalendar2026-2027.pdf#page=52"
+    "source": "https://sdm.ac.in/files/docs/naac-5/CollegeCalendar/CollegeCalendar2026-2027.pdf#page=52",
+    "image": "/images/places/45.webp",
+    "credit": [
+      "Suddi Udaya",
+      "School clubs inauguration",
+      "https://suddiudaya.com/2025/07/07/%E0%B2%89%E0%B2%9C%E0%B2%BF%E0%B2%B0%E0%B3%86-%E0%B2%8E%E0%B2%B8%E0%B3%8D-%E0%B2%A1%E0%B2%BF-%E0%B2%8E%E0%B2%82-%E0%B2%85%E0%B2%A8%E0%B3%81%E0%B2%A6%E0%B2%BE%E0%B2%A8%E0%B2%BF%E0%B2%A4-%E0%B2%B9/"
+    ],
+    "photoCaption": "School clubs inauguration"
   },
   {
     "id": 46,
@@ -816,7 +851,14 @@
     "category": "temples",
     "description": "A neighbourhood shrine dedicated to Vyagrachamundi in Odala.",
     "map": "https://www.google.com/maps/search/?api=1&query=Vyagrachamundi+Temple%2C+Odala%2C+Ujire%2C+Belthangady%2C+Karnataka",
-    "source": "https://en.wikipedia.org/wiki/Ujire"
+    "source": "https://en.wikipedia.org/wiki/Ujire",
+    "image": "/images/places/62.webp",
+    "credit": [
+      "Suddi Udaya",
+      "Anniversary observance at Odala",
+      "https://suddiudaya.com/2023/05/02/odala-prathista-usthava/"
+    ],
+    "photoCaption": "Anniversary observance at Odala"
   },
   {
     "id": 63,
@@ -1050,7 +1092,14 @@
     "category": "temples",
     "description": "Local place of worship · Kolli. Use the mapped location to distinguish it from similarly named sites.",
     "map": "https://www.google.com/maps/search/?api=1&query=13.117882%2C75.3654155",
-    "source": "https://www.openstreetmap.org/node/12839308747"
+    "source": "https://www.openstreetmap.org/node/12839308747",
+    "image": "/images/places/86.webp",
+    "credit": [
+      "The Canara Post",
+      "Kolli Durgadevi shrine",
+      "https://thecanarapost.com/2020/10/18/kolli-shri-durgadevi-alankara-on-oct-18/"
+    ],
+    "photoCaption": "Kolli Durgadevi shrine"
   },
   {
     "id": 87,
@@ -1308,7 +1357,14 @@
     "category": "education",
     "description": "Government high school in the Ujire village education directory.",
     "map": "https://www.google.com/maps/search/?api=1&query=DKZP+Government+High+School%2C+Badanaje%2C+Badanaje%2C+Ujire%2C+Belthangady%2C+Karnataka",
-    "source": "https://karnatakainfo.com/dakshina-kannada/belthangady/ujre-belthangady-dakshina-kannada/"
+    "source": "https://karnatakainfo.com/dakshina-kannada/belthangady/ujre-belthangady-dakshina-kannada/",
+    "image": "/images/places/108.webp",
+    "credit": [
+      "Suddi Udaya",
+      "School health awareness programme",
+      "https://suddiudaya.com/2026/08/03/%E0%B2%AC%E0%B2%A6%E0%B2%A8%E0%B2%BE%E0%B2%9C%E0%B3%86-%E0%B2%B8%E0%B2%B0%E0%B2%95%E0%B2%BE%E0%B2%B0%E0%B2%BF-%E0%B2%AA%E0%B3%8D%E0%B2%B0%E0%B3%8C%E0%B2%A2-%E0%B2%B6%E0%B2%BE%E0%B2%B2%E0%B3%86-2/"
+    ],
+    "photoCaption": "School health awareness programme"
   },
   {
     "id": 109,
@@ -1326,7 +1382,14 @@
     "category": "education",
     "description": "Government higher primary school in the Ujire village education directory.",
     "map": "https://www.google.com/maps/search/?api=1&query=DKZP+Government+Higher+Primary+School%2C+Dompadapalke%2C+Dompadapalke%2C+Ujire%2C+Belthangady%2C+Karnataka",
-    "source": "https://karnatakainfo.com/dakshina-kannada/belthangady/ujre-belthangady-dakshina-kannada/"
+    "source": "https://karnatakainfo.com/dakshina-kannada/belthangady/ujre-belthangady-dakshina-kannada/",
+    "image": "/images/places/110.webp",
+    "credit": [
+      "Suddi Udaya",
+      "Pratibha Karanji at the school",
+      "https://suddiudaya.com/2024/09/17/%E0%B2%A6%E0%B3%8A%E0%B2%82%E0%B2%AA%E0%B2%A6%E0%B2%AA%E0%B2%B2%E0%B3%8D%E0%B2%95%E0%B3%86-%E0%B2%B8-%E0%B2%B9%E0%B2%BF-%E0%B2%AA%E0%B3%8D%E0%B2%B0%E0%B2%BE-%E0%B2%B6%E0%B2%BE%E0%B2%B2%E0%B3%86/"
+    ],
+    "photoCaption": "Pratibha Karanji at the school"
   },
   {
     "id": 111,
@@ -1335,7 +1398,14 @@
     "category": "education",
     "description": "Government higher primary school in the Ujire village education directory.",
     "map": "https://www.google.com/maps/search/?api=1&query=DKZP+Government+Higher+Primary+School%2C+Guripalla%2C+Guripalla%2C+Ujire%2C+Belthangady%2C+Karnataka",
-    "source": "https://karnatakainfo.com/dakshina-kannada/belthangady/ujre-belthangady-dakshina-kannada/"
+    "source": "https://karnatakainfo.com/dakshina-kannada/belthangady/ujre-belthangady-dakshina-kannada/",
+    "image": "/images/places/111.webp",
+    "credit": [
+      "V4 News",
+      "NSS camp inauguration at Guripalla school",
+      "https://v4news.com/sdm-ujire-101/"
+    ],
+    "photoCaption": "NSS camp inauguration at Guripalla school"
   },
   {
     "id": 112,
@@ -1344,7 +1414,14 @@
     "category": "education",
     "description": "Government higher primary school in the Ujire village education directory.",
     "map": "https://www.google.com/maps/search/?api=1&query=DKZP+Government+Higher+Primary+School%2C+Halepete%2C+Halepete%2C+Ujire%2C+Belthangady%2C+Karnataka",
-    "source": "https://karnatakainfo.com/dakshina-kannada/belthangady/ujre-belthangady-dakshina-kannada/"
+    "source": "https://karnatakainfo.com/dakshina-kannada/belthangady/ujre-belthangady-dakshina-kannada/",
+    "image": "/images/places/112.webp",
+    "credit": [
+      "Suddi Udaya",
+      "School courtyard during a visit",
+      "https://suddiudaya.com/2024/03/14/%E0%B2%89%E0%B2%9C%E0%B2%BF%E0%B2%B0%E0%B3%86-%E0%B2%B9%E0%B2%B3%E0%B3%87%E0%B2%AA%E0%B3%87%E0%B2%9F%E0%B3%86-%E0%B2%B8%E0%B2%B0%E0%B3%8D%E0%B2%95%E0%B2%BE%E0%B2%B0%E0%B2%BF-%E0%B2%B9%E0%B2%BF/"
+    ],
+    "photoCaption": "School courtyard during a visit"
   },
   {
     "id": 113,
@@ -1353,7 +1430,14 @@
     "category": "education",
     "description": "Government higher primary school in the Ujire village education directory.",
     "map": "https://www.google.com/maps/search/?api=1&query=DKZP+Government+Higher+Primary+School%2C+Mundathody+Perla%2C+Mundathody+Perla%2C+Ujire%2C+Belthangady%2C+Karnataka",
-    "source": "https://karnatakainfo.com/dakshina-kannada/belthangady/ujre-belthangady-dakshina-kannada/"
+    "source": "https://karnatakainfo.com/dakshina-kannada/belthangady/ujre-belthangady-dakshina-kannada/",
+    "image": "/images/places/113.webp",
+    "credit": [
+      "Suddi Belthangady",
+      "Independence Day in the school grounds",
+      "https://belthangady.suddinews.com/archives/836546"
+    ],
+    "photoCaption": "Independence Day in the school grounds"
   },
   {
     "id": 114,
@@ -1416,7 +1500,14 @@
     "category": "temples",
     "description": "Local shrine listed under PIN 574233. Check the linked directory for the village location before travelling.",
     "map": "https://www.google.com/maps/search/?api=1&query=Sri+Gopalakrishna+Temple%2C+Punjalakatte%2C+Punjalakatte%2C+Belthangady%2C+Karnataka",
-    "source": "https://hindutemplemap.com/temples/sri-gopalakrishna-temple-punjalakatte-beltangadi"
+    "source": "https://hindutemplemap.com/temples/sri-gopalakrishna-temple-punjalakatte-beltangadi",
+    "image": "/images/places/120.webp",
+    "credit": [
+      "Suddi Udaya",
+      "Puja inside the Punjalakatte temple",
+      "https://suddiudaya.com/2024/01/22/%E0%B2%AA%E0%B3%81%E0%B2%82%E0%B2%9C%E0%B2%BE%E0%B2%B2%E0%B2%95%E0%B2%9F%E0%B3%8D%E0%B2%9F%E0%B3%86-%E0%B2%B6%E0%B3%8D%E0%B2%B0%E0%B3%80-%E0%B2%97%E0%B3%8B%E0%B2%AA%E0%B2%BE%E0%B2%B2%E0%B2%95/"
+    ],
+    "photoCaption": "Puja inside the Punjalakatte temple"
   },
   {
     "id": 121,
@@ -1425,7 +1516,14 @@
     "category": "temples",
     "description": "Local shrine listed under PIN 574214. Check the linked directory for the village location before travelling.",
     "map": "https://www.google.com/maps/search/?api=1&query=Sri+Venkataramana+Temple%2C+Belthangady%2C+Belthangady%2C+Karnataka",
-    "source": "https://hindutemplemap.com/temples/sri-venkataramana-temple-beltangadi"
+    "source": "https://hindutemplemap.com/temples/sri-venkataramana-temple-beltangadi",
+    "image": "/images/places/121.webp",
+    "credit": [
+      "Suddi Udaya",
+      "Special puja at Laila",
+      "https://suddiudaya.com/2026/09/17/%E0%B2%AA%E0%B3%8D%E0%B2%B0%E0%B2%A7%E0%B2%BE%E0%B2%A8%E0%B2%BF-%E0%B2%A8%E0%B2%B0%E0%B3%87%E0%B2%82%E0%B2%A6%E0%B3%8D%E0%B2%B0-%E0%B2%AE%E0%B3%8B%E0%B2%A6%E0%B2%BF%E0%B2%9C%E0%B3%80%E0%B2%AF-2/"
+    ],
+    "photoCaption": "Special puja at Laila"
   },
   {
     "id": 122,
@@ -1443,7 +1541,14 @@
     "category": "temples",
     "description": "Local shrine listed under PIN 574326. Check the linked directory for the village location before travelling.",
     "map": "https://www.google.com/maps/search/?api=1&query=Bandaru+Chamundeswari+Temple%2C+Bandaru%2C+Belthangady%2C+Karnataka",
-    "source": "https://hindutemplemap.com/temples/bandaru-chamundeswari-temple-beltangadi-taluk"
+    "source": "https://hindutemplemap.com/temples/bandaru-chamundeswari-temple-beltangadi-taluk",
+    "image": "/images/places/123.webp",
+    "credit": [
+      "Suddi Udaya",
+      "Janmashtami celebrations at Munduru",
+      "https://suddiudaya.com/2024/08/28/%E0%B2%AC%E0%B2%82%E0%B2%A6%E0%B2%BE%E0%B2%B0%E0%B3%81-%E0%B2%B6%E0%B3%8D%E0%B2%B0%E0%B3%80-%E0%B2%95%E0%B3%83%E0%B2%B7%E0%B3%8D%E0%B2%A3-%E0%B2%9C%E0%B2%A8%E0%B3%8D%E0%B2%AE%E0%B2%BE%E0%B2%B7/"
+    ],
+    "photoCaption": "Janmashtami celebrations at Munduru"
   },
   {
     "id": 124,
@@ -1503,7 +1608,14 @@
     "category": "temples",
     "description": "Local shrine listed under PIN 574224. Check the linked directory for the village location before travelling.",
     "map": "https://www.google.com/maps/search/?api=1&query=Sri+Anantheshwara+Temple%2C+Ballamanja%2C+Ballamanja%2C+Belthangady%2C+Karnataka",
-    "source": "https://hindutemplemap.com/temples/sri-anantheshwara-temple-beltangadi"
+    "source": "https://hindutemplemap.com/temples/sri-anantheshwara-temple-beltangadi",
+    "image": "/images/places/129.webp",
+    "credit": [
+      "Suddi Udaya",
+      "Shashti festival procession at Ballamanja",
+      "https://suddiudaya.com/2023/12/18/shashti-mahotsava-maharathotsava-in-the-presence-of-vallamanja-sri-anantheshwara-swami/"
+    ],
+    "photoCaption": "Shashti festival procession at Ballamanja"
   },
   {
     "id": 130,
