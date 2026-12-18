@@ -27,6 +27,7 @@ export default {
 export class Community extends DurableObject {
   constructor(ctx,env) {
     super(ctx,env);
+    this.adminKey = env.ADMIN_KEY;
     this.sql = ctx.storage.sql;
     this.sql.exec(`
       CREATE TABLE IF NOT EXISTS posts (
@@ -44,6 +45,19 @@ export class Community extends DurableObject {
     `);
     this.salt = ctx.storage.kv.get('salt') || crypto.randomUUID();
     ctx.storage.kv.put('salt',this.salt);
+  }
+
+  remove(id) {
+    const row = this.sql.exec('SELECT parent FROM posts WHERE id=? AND hidden=0',id).toArray()[0];
+    if (!row) return json({saved:true});
+    this.sql.exec('DELETE FROM votes WHERE post=?',id);
+    // Leave an empty question only while other authors still have replies.
+    this.sql.exec("UPDATE posts SET title='', body='' WHERE id=?",id);
+    for (const target of [id,row.parent]) {
+      if (target) this.sql.exec(`DELETE FROM posts WHERE id=? AND title='' AND body=''
+        AND NOT EXISTS (SELECT 1 FROM posts WHERE parent=? AND hidden=0)`,target,target);
+    }
+    return json({saved:true});
   }
 
   async fetch(request) {
@@ -65,11 +79,31 @@ export class Community extends DurableObject {
     }
     const data = await request.json().catch(()=>null);
     if (!data || typeof data !== 'object') return error('Invalid request');
+    const admin = data.action==='admin-list' || data.action==='admin-delete';
     const now = Date.now();
     this.sql.exec('DELETE FROM limits WHERE started < ?',now-60000);
     const rate = this.sql.exec(`INSERT INTO limits VALUES(?,?,1)
-      ON CONFLICT(visitor) DO UPDATE SET count=count+1 RETURNING count`,visitor,now).one();
+      ON CONFLICT(visitor) DO UPDATE SET count=count+1 RETURNING count`,admin?'admin:'+visitor:visitor,now).one();
     if (rate.count>20) return error('Please wait a minute before trying again.',429);
+    if (admin) {
+      if (!this.adminKey || this.adminKey.length<24) return error('Admin access is not configured.',503);
+      const digest = text=>crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
+      if (typeof data.adminKey!=='string' ||
+          !crypto.subtle.timingSafeEqual(await digest(data.adminKey),await digest(this.adminKey)))
+        return error('Incorrect admin key.',403);
+      if (data.action==='admin-list') {
+        const offset=data.offset??0;
+        if (!Number.isSafeInteger(offset) || offset<0) return error('Invalid page.');
+        const rows=this.sql.exec(`
+          SELECT p.id,p.parent,p.title,p.body,p.created,q.title AS question
+          FROM posts p LEFT JOIN posts q ON p.parent=q.id
+          WHERE p.hidden=0 AND length(p.title||p.body)>0
+          ORDER BY p.created DESC,p.id DESC LIMIT 26 OFFSET ?`,offset).toArray();
+        return json({items:rows.slice(0,25),more:rows.length>25});
+      }
+      if (typeof data.id!=='string' || !/^[a-f0-9-]{36}$/.test(data.id)) return error('Invalid post.');
+      return this.remove(data.id);
+    }
     // New post IDs commit to a private random key. Legacy UUIDs have no proof of authorship.
     if (data.action==='delete') {
       if (typeof data.id!=='string' || !/^[a-f0-9]{36}$/.test(data.id) ||
@@ -77,16 +111,7 @@ export class Community extends DurableObject {
       const digest = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(data.key));
       const id = Array.from(new Uint8Array(digest).slice(0,18), b=>b.toString(16).padStart(2,'0')).join('');
       if (id!==data.id) return error('Only the author can delete this post.',403);
-      const row = this.sql.exec('SELECT parent FROM posts WHERE id=? AND hidden=0',id).toArray()[0];
-      if (!row) return json({saved:true});
-      this.sql.exec('DELETE FROM votes WHERE post=?',id);
-      // Leave an empty question only while other authors still have replies.
-      this.sql.exec("UPDATE posts SET title='', body='' WHERE id=?",id);
-      for (const target of [id,row.parent]) {
-        if (target) this.sql.exec(`DELETE FROM posts WHERE id=? AND title='' AND body=''
-          AND NOT EXISTS (SELECT 1 FROM posts WHERE parent=? AND hidden=0)`,target,target);
-      }
-      return json({saved:true});
+      return this.remove(id);
     }
     const parent = data.parent ?? null;
     if (parent !== null) {
