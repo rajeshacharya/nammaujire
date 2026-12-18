@@ -37,7 +37,8 @@ function page(path,title,description,body,id) {
   const root='.'+path;
   fs.mkdirSync(root,{recursive:true});
   const content='<main class="wrap'+(path==='/'?' home':'')+'" id="main"'+(id?' data-page-id="'+id+'"':'')+'>'+body+'</main>';
-  const template=['/','/daily/','/ask/'].includes(path)?layout.replace('/site.js?v=temple2','/site.js?v=news5'):layout.replaceAll('temple2','guide1');
+  const template=['/community/','/ask/'].includes(path)?layout.replace('/site.js?v=temple2','/site.js?v=author1'):
+    ['/','/daily/'].includes(path)?layout.replace('/site.js?v=temple2','/site.js?v=news5'):layout.replaceAll('temple2','guide1');
   fs.writeFileSync(root+'index.html',template.replace('{{HEAD}}',()=>head.join('\n')).replace('{{MAIN}}',()=>content));
 }
 const stories=JSON.parse(read('news.json'));

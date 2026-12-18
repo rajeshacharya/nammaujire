@@ -265,14 +265,18 @@ function directory(places) {
 }
 
 const endpoint = 'https://nammaujire-board.rajeshacharya65.workers.dev/board';
+const keyFor = id=>'ujire:delete:'+id;
+const hex = bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+const nameField = `<label>Display name (optional)<input name="author" maxlength="40" placeholder="Guest" autocomplete="nickname"></label>`;
 function askForm() {
   const topic = params.get('topic');
   const prompt = topic ? 'Can anyone recommend a '+topic.toLowerCase()+' in Ujire?' : query;
   return `<form class="panel tint" id="ask"><h2>Ask your neighbours</h2>
-  <p>Post publicly as a guest. Share business numbers only with permission and leave out personal details.</p>
+  <p>Your name and post will be public. Leave the name blank to post as Guest.</p>
+  ${nameField}
   <label>Question<input required maxlength="175" name="title" value="${escapeText(prompt)}" placeholder="Can anyone recommend a plumber?"></label>
-  <label>Details (optional)<textarea maxlength="800" name="details" placeholder="Which area? What do you need?"></textarea></label>
-  <button>Post</button><p role="status"></p></form>`;
+  <label>Details (optional)<textarea maxlength="750" name="details" placeholder="Which area? What do you need?"></textarea></label>
+  <small>Keep this browser’s site data to delete your post later. Avoid sharing personal details.</small><button>Post</button><p role="status"></p></form>`;
 }
 
 async function send(payload) {
@@ -288,13 +292,18 @@ function reportError(error) {
     ? 'Could not reach the board. Please retry.' : error.message;
 }
 function bindForm(form,parent,refresh) {
-  let previous, id;
+  let previous, id, secret;
   form.onsubmit = async event=>{
     event.preventDefault();
     const button = form.querySelector('button');
     if (button.disabled) return;
     const status = form.querySelector('[role=status]');
     const values = new FormData(form);
+    const author = values.get('author').trim().replace(/\s+/g,' ') || 'Guest';
+    if (/[\[\]\u0000-\u001f\u202a-\u202e\u2066-\u2069]/u.test(author)) {
+      status.textContent='Please use a name without brackets or control characters.';
+      return;
+    }
     const title = String(values.get('title') || '').trim();
     const body = values.get('details').trim();
     if (parent ? !body : !title) {
@@ -304,14 +313,20 @@ function bindForm(form,parent,refresh) {
     button.disabled = true;
     status.textContent = 'Posting…';
     try {
-      const content = JSON.stringify([title,body]);
+      const content = JSON.stringify([author,title,body]);
       if (content!==previous) {
-        id = crypto.randomUUID();
+        secret=hex(crypto.getRandomValues(new Uint8Array(32)));
+        const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(secret));
+        id=hex(new Uint8Array(digest).slice(0,18));
         previous = content;
       }
-      await send({action:'post',parent,id,title,body});
+      try {
+        localStorage.setItem(keyFor(id),secret);
+        if(localStorage.getItem(keyFor(id))!==secret) throw Error();
+      } catch { throw Error('Enable site storage so this browser can save your deletion key.'); }
+      await send({action:'post',parent,id,title,body:'[By '+author+']\n'+body});
       previous = null;
-      for (const field of form.querySelectorAll('input,textarea')) field.value = '';
+      for (const field of form.querySelectorAll('[name=title],textarea')) field.value = '';
       status.textContent = parent ? 'Reply posted.' : 'Question posted.';
       await refresh();
     } catch (error) { status.textContent = reportError(error); }
@@ -319,15 +334,20 @@ function bindForm(form,parent,refresh) {
   };
 }
 
-function entry(item,isReply=false) {
+function entry(item,isReply=false,reload) {
+  const signed=/^[a-f0-9]{36}$/.test(item.id);
+  const label=signed && item.body.match(/^\[By ([^\]\r\n]{1,40})\](?:\n|$)/);
+  const removed=!item.title && !item.body;
+  const author=removed?'Question deleted':label?label[1]:'Guest';
+  const body=label?item.body.slice(label[0].length):item.body;
   const article = document.createElement('article');
   article.className = isReply ? 'reply' : 'thread';
-  article.innerHTML = `<small>Guest · ${date(item.created)}</small>
-    <h3>${escapeText(item.title)}</h3><p>${escapeText(item.body)}</p>
+  article.innerHTML = `<small><bdi>${escapeText(author)}</bdi> · ${date(item.created)}</small>
+    <h3>${escapeText(item.title)}</h3><p>${escapeText(body)}</p>
     <div class="actions"></div><small role="status"></small>`;
   const actions = article.querySelector('.actions');
   const status = article.querySelector('[role=status]');
-  for (const [score,label,icon,key] of [[1,'Like','👍','likes'],[-1,'Dislike','👎','dislikes']]) {
+  if(!removed) for (const [score,label,icon,key] of [[1,'Like','👍','likes'],[-1,'Dislike','👎','dislikes']]) {
     const button = document.createElement('button');
     button.dataset.score = score;
     button.setAttribute('aria-label',label);
@@ -353,13 +373,31 @@ function entry(item,isReply=false) {
     };
     actions.append(button);
   }
+  let key;
+  try { if(signed && !removed) key=localStorage.getItem(keyFor(item.id)); } catch {}
+  if(key && item.canDelete) {
+    const del=document.createElement('button');
+    del.type='button';
+    del.textContent='Delete';
+    del.style.cssText='background:white;color:#982e22;border:1px solid #e0b8b2';
+    del.onclick=async()=>{
+      if(!confirm(isReply?'Delete this reply permanently?':'Delete your question and name? Existing replies will remain.')) return;
+      del.disabled=true;
+      try {
+        await send({action:'delete',id:item.id,key});
+        localStorage.removeItem(keyFor(item.id));
+        await reload();
+      } catch(error){status.textContent=reportError(error);del.disabled=false;}
+    };
+    actions.append(del);
+  }
   if (isReply) return article;
   const toggle = document.createElement('button');
   toggle.textContent = 'Reply ('+item.replies+')';
   actions.prepend(toggle);
   const thread = document.createElement('div');
   thread.hidden = true;
-  thread.innerHTML = '<form><label>Your reply<textarea name="details" required maxlength="800"></textarea></label><button>Post reply</button><p role="status"></p></form><div class="answers"></div>';
+  thread.innerHTML = '<form>'+nameField+'<label>Your reply<textarea name="details" required maxlength="750"></textarea></label><button>Post reply</button><p role="status"></p></form><div class="answers"></div>';
   article.append(thread);
   const answers = thread.querySelector('.answers');
   let version = 0;
@@ -368,11 +406,14 @@ function entry(item,isReply=false) {
     try {
       const replies = await json(endpoint+'?parent='+encode(item.id));
       if (current!==version) return;
-      toggle.textContent = 'Reply ('+replies.length+')';
-      answers.replaceChildren(...replies.map(reply=>entry(reply,true)));
+      toggle.textContent = (removed?'View replies (':'Reply (')+replies.length+')';
+      answers.replaceChildren(...replies.map(reply=>entry(reply,true,removed?reload:refresh)));
     } catch { if (current===version) answers.textContent='Close and reopen replies to retry.'; }
   }
-  bindForm(thread.querySelector('form'),item.id,refresh);
+  if(removed) {
+    thread.querySelector('form').remove();
+    toggle.textContent='View replies ('+item.replies+')';
+  } else bindForm(thread.querySelector('form'),item.id,refresh);
   toggle.onclick = ()=>{
     thread.hidden = !thread.hidden;
     if (!thread.hidden) refresh();
@@ -389,7 +430,7 @@ function board(limit=100) {
       const items = await json(endpoint);
       if (version!==current) return;
       const visible = items.filter(q=>showAll || matches(q.title+' '+q.body)).slice(0,limit);
-      target.replaceChildren(...visible.map(q=>entry(q)));
+      target.replaceChildren(...visible.map(q=>entry(q,false,()=>refresh(true))));
       if (!visible.length) target.textContent = query ? 'No matching questions.' : 'Be the first to ask a question about Ujire.';
     } catch { if (version===current) target.textContent='Unable to load questions. Refresh to try again.'; }
   }
