@@ -242,7 +242,7 @@ footer .brand-logo{width:44px}
 .hero{position:relative;isolation:isolate;overflow:hidden}
 .hero::before{
  content:"";position:absolute;z-index:-1;pointer-events:none;
- top:1%;left:clamp(7%,calc(50% - 620px),18%);
+ top:1%;left:max(148px,10%,min(18%,50% - 580px));
  height:94%;aspect-ratio:1;transform:translateX(-53%);
  background:url('/images/ujire-tower.webp') center/contain no-repeat;
  mask-image:radial-gradient(ellipse closest-side,#000 68%,transparent 100%);
