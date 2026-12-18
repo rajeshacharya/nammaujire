@@ -2036,7 +2036,8 @@
       "Google Maps",
       "Listing photo",
       "https://www.google.com/maps/place/Arippady+Mutt+Lodge/data=!4m10!3m9!1s0x3ba4b62fe62dca4b:0x5a3087a1fd16514a!5m2!4m1!1i2!8m2!3d12.9925901!4d75.3307555!16s%2Fg%2F1ptz2p7_k!19sChIJS8ot5i-2pDsRSlEW_aGHMFo"
-    ]
+    ],
+    "lodging": true
   },
   {
     "id": 183,
@@ -2270,7 +2271,8 @@
       "Google Maps",
       "Listing photo",
       "https://www.google.com/maps/place/FANATEER+MALL+BOARDING+and+LODGE,+UJIRE/data=!4m10!3m9!1s0x3ba4b7c91a9cc01f:0x4d96785a6eb88aef!5m2!4m1!1i2!8m2!3d12.9951956!4d75.3319992!16s%2Fg%2F11x0dxpl29!19sChIJH8CcGsm3pDsR74q4blp4lk0"
-    ]
+    ],
+    "lodging": true
   },
   {
     "id": 167,
@@ -2319,7 +2321,8 @@
       "Google Maps",
       "Listing photo",
       "https://www.google.com/maps/place/George+Homestay+Ujire+-+Dharmasthala/data=!4m10!3m9!1s0x3ba4b7003dcdc18f:0x2bd12ad42ce78699!5m2!4m1!1i2!8m2!3d12.9974323!4d75.3237621!16s%2Fg%2F11zkg3yfqd!19sChIJj8HNPQC3pDsRmYbnLNQq0Ss"
-    ]
+    ],
+    "lodging": true
   },
   {
     "id": 163,
@@ -2335,7 +2338,8 @@
       "Google Maps",
       "Listing photo",
       "https://www.google.com/maps/place/Hallimane+Resort,+Ujire/data=!4m10!3m9!1s0x3ba4b7ce1ad82747:0xf4104a1758d5b3f0!5m2!4m1!1i2!8m2!3d12.9978804!4d75.3381555!16s%2Fg%2F11fkyxm26r!19sChIJRyfYGs63pDsR8LPVWBdKEPQ"
-    ]
+    ],
+    "lodging": true
   },
   {
     "id": 208,
@@ -2498,7 +2502,8 @@
       "Google Maps",
       "Listing photo",
       "https://www.google.com/maps/place/Hotel+Panchami+Residency+Ujire/data=!4m10!3m9!1s0x3ba4b62ea2fb5fa9:0xf2daf64a6b6fb4ab!5m2!4m1!1i2!8m2!3d12.9886341!4d75.3343658!16s%2Fg%2F11g_ms72n!19sChIJqV_7oi62pDsRq7Rva0r22vI"
-    ]
+    ],
+    "lodging": true
   },
   {
     "id": 157,
@@ -2538,7 +2543,8 @@
       "Google Maps",
       "Listing photo",
       "https://www.google.com/maps/place/Hotel+SHEETHAL+GARDEN+Ujire/data=!4m10!3m9!1s0x3ba4b73ffe9540a3:0xd028977884c1a035!5m2!4m1!1i2!8m2!3d12.9948093!4d75.3288042!16s%2Fg%2F11rsv32rjg!19sChIJo0CV_j-3pDsRNaDBhHiXKNA"
-    ]
+    ],
+    "lodging": true
   },
   {
     "id": 171,
@@ -2863,7 +2869,8 @@
       "Google Maps",
       "Listing photo",
       "https://www.google.com/maps/place/Prathik+Lodge/data=!4m10!3m9!1s0x3ba4b7e3ba2e98c3:0xa02413a5eba0abdb!5m2!4m1!1i2!8m2!3d12.9951298!4d75.3296645!16s%2Fg%2F11nr3d41fx!19sChIJw5guuuO3pDsR26ug66UTJKA"
-    ]
+    ],
+    "lodging": true
   },
   {
     "id": 212,
@@ -2958,7 +2965,8 @@
       "Google Maps",
       "Listing photo",
       "https://www.google.com/maps/place/Seshadri+Lodge/data=!4m10!3m9!1s0x3ba4b7da405a318d:0x53922580763fa20!5m2!4m1!1i2!8m2!3d12.9962272!4d75.3188103!16s%2Fg%2F11tnvtrmwv!19sChIJjTFaQNq3pDsRIPpjB1giOQU"
-    ]
+    ],
+    "lodging": true
   },
   {
     "id": 181,
@@ -3023,7 +3031,8 @@
       "Google Maps",
       "Listing photo",
       "https://www.google.com/maps/place/Supreme+Lodge+%28+Supreme+Center+%29/data=!4m10!3m9!1s0x3ba4b62fde86ab2f:0xfaf9f306bae8f735!5m2!4m1!1i2!8m2!3d12.9924577!4d75.3297826!16s%2Fg%2F11f2wdj5qj!19sChIJL6uG3i-2pDsRNffougbz-fo"
-    ]
+    ],
+    "lodging": true
   },
   {
     "id": 196,
@@ -3083,7 +3092,8 @@
       "Google Maps",
       "Listing photo",
       "https://www.google.com/maps/place/The+Ocean+Pearl,+Ujire/data=!4m10!3m9!1s0x3ba4b73daf26abf9:0xb81c8133ebe21963!5m2!4m1!1i2!8m2!3d12.9887483!4d75.3357999!16s%2Fg%2F11s3xhfk3z!19sChIJ-asmrz23pDsRYxni6zOBHLg"
-    ]
+    ],
+    "lodging": true
   },
   {
     "id": 203,
@@ -3218,6 +3228,172 @@
       "Google Maps",
       "Listing photo",
       "https://www.google.com/maps/place/Sri+Sai+juice+%26+fresh+hot+Chips/data=!4m7!3m6!1s0x3ba4b72bff058c79:0xa70975d5125d77b2!8m2!3d12.9882336!4d75.3351209!16s%2Fg%2F11s1sqb32j!19sChIJeYwF_yu3pDsRsnddEtV1Cac"
+    ]
+  },
+  {
+    "id": 218,
+    "category": "food",
+    "name": "Aishwarya Lodge",
+    "area": "Ujire",
+    "landmark": "Halepete, near Benaka Health Centre",
+    "description": "Opposite Sri Ram Bhajana Mandir on the Ujire side of Halepete.",
+    "diet": "stay",
+    "lodging": true,
+    "map": "https://www.google.com/maps/place/Aishwarya+Lodge/data=!4m7!3m6!1s0x3ba4b7e79638eecd:0xe1b58f8c2857e765!8m2!3d12.9967412!4d75.3173297!16s%2Fg%2F11l_dj8j52!19sChIJze44lue3pDsRZedXKIyPteE",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WjNzLcVZKqWA3H57e__Npr-61MJ_8IATaklVlsz_dTd3OhHCfnAcB8cfcM9hB3mA_YAFV3stvKYYqa3GfSbehsWJRyKAfHM4i3QmQZYg659DFOIMPaarDRpIzm0RFdgg9MQzVRnjeFRuhs=w408-h307-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Aishwarya+Lodge/data=!4m7!3m6!1s0x3ba4b7e79638eecd:0xe1b58f8c2857e765!8m2!3d12.9967412!4d75.3173297!16s%2Fg%2F11l_dj8j52!19sChIJze44lue3pDsRZedXKIyPteE"
+    ]
+  },
+  {
+    "id": 219,
+    "category": "food",
+    "name": "Deo Gratia Homestay",
+    "area": "Ujire",
+    "landmark": "Ujire · X8XM+37",
+    "description": "Homestay in Ujire, east of the main junction.",
+    "diet": "stay",
+    "lodging": true,
+    "map": "https://www.google.com/maps/place/Deo+Gratia+Homestay/data=!4m10!3m9!1s0x3ba4b70014d76e83:0xd35d86a29044cc!5m2!4m1!1i2!8m2!3d12.9976805!4d75.3331297!16s%2Fg%2F11y51yb2br!19sChIJg27XFAC3pDsRzESQooZd0wA",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgP_4w7XPCKpqXEJa9nBuAdPV30N1IV__jgsR36y5efvsx1d60QfDtzMcfjMsZ3wu0XK01QjjLHi0ms8Z3iRUsyHSt1bQ4N6Nig9nvK07yzYtJ7dGa7cd4bpOz0ON5PY7WSX9QluWroArEQ=w408-h462-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Deo+Gratia+Homestay/data=!4m10!3m9!1s0x3ba4b70014d76e83:0xd35d86a29044cc!5m2!4m1!1i2!8m2!3d12.9976805!4d75.3331297!16s%2Fg%2F11y51yb2br!19sChIJg27XFAC3pDsRzESQooZd0wA"
+    ]
+  },
+  {
+    "id": 220,
+    "category": "food",
+    "name": "Farmstay near Dharmasthala",
+    "area": "Ujire",
+    "landmark": "Mundathody, Ujire",
+    "description": "Two-bedroom farm stay in Mundathody.",
+    "diet": "stay",
+    "lodging": true,
+    "map": "https://www.google.com/maps/place/Farmstay+near+Dharmasthala+-+Two-Bedroom+House/data=!4m11!3m10!1s0x3ba4b7cb9d14ce55:0x2aa97c9525fc4ee5!5m2!4m1!1i2!8m2!3d12.9796896!4d75.3228913!16s%2Fg%2F11yn22tczd!17BQ0FF!19sChIJVc4Uncu3pDsR5U78JZV8qSo",
+    "image": "https://lh3.googleusercontent.com/grass-proxy/AJKnRACwYH6W9F1zpV237U-JGxz_wlA81-I6gnS2oDSarD9pcT-KbvGJ3hufiV2iUPLB6Po3_ImcMms8hhr1XIOP6hwYUNosb5lbiz9UHzE7PuxOrhKmIQXiSWir4GtOcyLgwv8JG0AULUqy5v9_NBeXRUQD_o7uJ_y5q-T2YyC75uikOkq3VnXfdrZVoQ=w427-h240-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Farmstay+near+Dharmasthala+-+Two-Bedroom+House/data=!4m11!3m10!1s0x3ba4b7cb9d14ce55:0x2aa97c9525fc4ee5!5m2!4m1!1i2!8m2!3d12.9796896!4d75.3228913!16s%2Fg%2F11yn22tczd!17BQ0FF!19sChIJVc4Uncu3pDsR5U78JZV8qSo"
+    ]
+  },
+  {
+    "id": 221,
+    "category": "food",
+    "name": "Hrishikesha Guesthouse",
+    "area": "Ujire",
+    "landmark": "Halepete, Ujire",
+    "description": "Holiday home in the Halepete area. Confirm the number of bedrooms when booking.",
+    "diet": "stay",
+    "lodging": true,
+    "map": "https://www.google.com/maps/place/HRISHIKESHA-+3BHK+2500sqft+VIP+Guesthouse+-+Four-Bedroom+House/data=!4m11!3m10!1s0x3ba4b6398146d9db:0x75e3f23817df2b01!5m2!4m1!1i2!8m2!3d12.9963503!4d75.3234406!16s%2Fg%2F11ylq9vcdp!17BQ0FF!19sChIJ29lGgTm2pDsRASvfFzjy43U",
+    "image": "https://lh3.googleusercontent.com/grass-proxy/AJKnRADBxYrfu9Bto8lnfLfmrKomdISs3zsfBLr8f0EVNk7vYW_I386M9u1qu53WRhBOuh1y4KJFcCpg9un4RDcSThSNtR-Z0PnCa1hW4erstGvU-qam26TfR1qyAYKfstH1SaUNCryP0qUcvKi7HZg9bqLb8NcOif5o6dpW-zKXX7qoEsyV6E_4ap3vRA=w408-h545-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/HRISHIKESHA-+3BHK+2500sqft+VIP+Guesthouse+-+Four-Bedroom+House/data=!4m11!3m10!1s0x3ba4b6398146d9db:0x75e3f23817df2b01!5m2!4m1!1i2!8m2!3d12.9963503!4d75.3234406!16s%2Fg%2F11ylq9vcdp!17BQ0FF!19sChIJ29lGgTm2pDsRASvfFzjy43U"
+    ]
+  },
+  {
+    "id": 222,
+    "category": "food",
+    "name": "Ishra Service Apartments",
+    "area": "Ujire",
+    "landmark": "Ujire–Dharmasthala Road",
+    "description": "Furnished apartments with a two-bedroom option.",
+    "diet": "stay",
+    "lodging": true,
+    "map": "https://www.google.com/maps/place/ISHRA+SERVICE+APARTMENTS+-+Two-Bedroom+Apartment/data=!4m11!3m10!1s0x3ba4c9d677e4dd6f:0x3de0280fe24b4ce8!5m2!4m1!1i2!8m2!3d12.9893903!4d75.3433532!16s%2Fg%2F11p19qmj17!17BQ0FF!19sChIJb93kd9bJpDsR6ExL4g8o4D0",
+    "image": "https://lh3.googleusercontent.com/grass-proxy/AJKnRABmDZLOvcu15BdlUd-9W0--1YVls3OiIx4ZwL5Rhws3-oesyzctr71fKbiDlQC5RM0I6wAQ2xkuViTEsKm4V3r7BGH3Y-Wi0SB65cxiyLbxJHFfq8o2FK_tO_MQlHZLBEtYL5TLgbp3GgMzB4ZWdm1jcLYOTQT9B9QagsgSqKEcC5OdlfHQWro=w156-h114-p-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/ISHRA+SERVICE+APARTMENTS+-+Two-Bedroom+Apartment/data=!4m11!3m10!1s0x3ba4c9d677e4dd6f:0x3de0280fe24b4ce8!5m2!4m1!1i2!8m2!3d12.9893903!4d75.3433532!16s%2Fg%2F11p19qmj17!17BQ0FF!19sChIJb93kd9bJpDsR6ExL4g8o4D0"
+    ]
+  },
+  {
+    "id": 223,
+    "category": "food",
+    "name": "Palguni Lodge",
+    "area": "Ujire",
+    "landmark": "Ujire · X8QW+3G",
+    "description": "Lodge to the east of the SDM Naturopathy College area.",
+    "diet": "stay",
+    "lodging": true,
+    "map": "https://www.google.com/maps/place/Palguni+Lodge/data=!4m10!3m9!1s0x3ba4c90045698deb:0x9a7919e0b6dab8d9!5m2!4m1!1i2!8m2!3d12.9877272!4d75.34628!16s%2Fg%2F11vwv59qds!19sChIJ641pRQDJpDsR2bjatuAZeZo",
+    "image": "https://lh3.googleusercontent.com/grass-proxy/AJKnRABfWozD0oe2jyOPSPRWRuWtY8f-xsqBqepl9HndRU_hAI1Z5JYV5LCXNHqTGcQ08aWubgjfiBXKCQSxCXl2640R0flga9ukPNffGtJNRXbsr18-gWlw0wMALI0_a-bFyEJyw6pl9PSxM84AcZ9XNBmMDw6JyzBZjEX34Rxtm5FUZK2XW1VgDRgq=w156-h114-p-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Palguni+Lodge/data=!4m10!3m9!1s0x3ba4c90045698deb:0x9a7919e0b6dab8d9!5m2!4m1!1i2!8m2!3d12.9877272!4d75.34628!16s%2Fg%2F11vwv59qds!19sChIJ641pRQDJpDsR2bjatuAZeZo"
+    ]
+  },
+  {
+    "id": 224,
+    "category": "food",
+    "name": "Rajleela Residency",
+    "area": "Ujire",
+    "landmark": "NH 73, near Siddarth Super Fuels",
+    "description": "Lodge on the highway west of Ujire Gate.",
+    "diet": "stay",
+    "lodging": true,
+    "map": "https://www.google.com/maps/place/RAJLEELA+RESIDENCY/data=!4m10!3m9!1s0x3ba4b799e3ca5d57:0x16c7a44d893a3bb2!5m2!4m1!1i2!8m2!3d12.9962992!4d75.3259892!16s%2Fg%2F11fn4fpxtj!19sChIJV13K45m3pDsRsjs6iU2kxxY",
+    "image": "https://lh3.googleusercontent.com/grass-proxy/AJKnRACsyHvyQkSDiFrmy1Qy1KD29z0Wb2Rcory_fKUq7t2JiI5Mwtaupfqt0G8eUbV5vQIYWHl9ko8j-Du6jLrmUHexFsJKNJJy3pvH_2Z2VEwykNbxsIjf3Bn1EmMnKQuMwsMOHhQ1MytsZ-tQmLqO4E62GX9q9zWagLyXd3VAiP7YTalgotZlEIJX=w156-h114-p-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/RAJLEELA+RESIDENCY/data=!4m10!3m9!1s0x3ba4b799e3ca5d57:0x16c7a44d893a3bb2!5m2!4m1!1i2!8m2!3d12.9962992!4d75.3259892!16s%2Fg%2F11fn4fpxtj!19sChIJV13K45m3pDsRsjs6iU2kxxY"
+    ]
+  },
+  {
+    "id": 225,
+    "category": "food",
+    "name": "Sri Durga Lodge",
+    "area": "Ujire",
+    "landmark": "Ujire · X8WH+FC2",
+    "description": "Lodge near the main junction in Ujire.",
+    "diet": "stay",
+    "lodging": true,
+    "map": "https://www.google.com/maps/place/Sri+Durga+Lodge/data=!4m10!3m9!1s0x3ba4b63ac3f66881:0x32a19b4a67609561!5m2!4m1!1i2!8m2!3d12.9961787!4d75.3284404!16s%2Fg%2F11gdznt5yr!19sChIJgWj2wzq2pDsRYZVgZ0qboTI"
+  },
+  {
+    "id": 226,
+    "category": "food",
+    "name": "Mavantoor Residency",
+    "area": "Ujire",
+    "landmark": "NH 234, Ujire",
+    "description": "Check reopening with the property before travelling.",
+    "diet": "stay",
+    "lodging": true,
+    "map": "https://www.google.com/maps/place/mavantoor+residency/data=!4m10!3m9!1s0x3ba4b63ac016a1e7:0x9d486c1ccdffd9f6!5m2!4m1!1i2!8m2!3d12.99564!4d75.3282724!16s%2Fg%2F124yh2l2b!19sChIJ56EWwDq2pDsR9tn_zRxsSJ0",
+    "temporaryClosure": true,
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WjsZNMmWpYbw_6CKIa_5iYRHB0CVmlfVQp5d6VhNdAy2ZlfYX9KlIOJj_9npX04Jy8cGCOKTaADro7PHssaU_ER8c_loTfYAJ0T3Up0IgNc_3BEOsJLyXk8rdDhwFOqs7VBACve=w156-h114-p-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/mavantoor+residency/data=!4m10!3m9!1s0x3ba4b63ac016a1e7:0x9d486c1ccdffd9f6!5m2!4m1!1i2!8m2!3d12.99564!4d75.3282724!16s%2Fg%2F124yh2l2b!19sChIJ56EWwDq2pDsR9tn_zRxsSJ0"
+    ]
+  },
+  {
+    "id": 227,
+    "category": "food",
+    "name": "MSS Lodge",
+    "area": "Ujire",
+    "landmark": "Viswas City Center Mall",
+    "description": "Next to SDM Hospital on the Mangaluru–Chikkamagaluru road.",
+    "diet": "stay",
+    "lodging": true,
+    "map": "https://www.google.com/maps/place/MSS+Lodge/data=!4m10!3m9!1s0x3ba4b62571083255:0xdc0bec6a5b26e07b!5m2!4m1!1i2!8m2!3d12.9952805!4d75.331917!16s%2Fg%2F11b7l3gwmb!19sChIJVTIIcSW2pDsRe-AmW2rsC9w",
+    "temporaryClosure": true,
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WjoSoZpTCGoqackUEc6LymTMVK9qH8VDi5vnmlZciy8R7yBuhye_ww5A_XPtHKhiE0B8oHLCQKkHh2qJ_gYxTzkFlY8pST8X3DslBYRxadIuRiS1jFfbJW_LBmRyRtlgmTLfTIa=w426-h240-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/MSS+Lodge/data=!4m10!3m9!1s0x3ba4b62571083255:0xdc0bec6a5b26e07b!5m2!4m1!1i2!8m2!3d12.9952805!4d75.331917!16s%2Fg%2F11b7l3gwmb!19sChIJVTIIcSW2pDsRe-AmW2rsC9w"
     ]
   }
 ]
