@@ -1,0 +1,116 @@
+import { DurableObject } from 'cloudflare:workers';
+
+const origin = 'https://nammaujire.com';
+const headers = {
+  'Access-Control-Allow-Origin': origin,
+  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type',
+  'Cache-Control': 'no-store'
+};
+const json = (body, status=200) => Response.json(body, {status, headers});
+const error = (message, status=400) => json({error:message},status);
+
+export default {
+  async fetch(request, env) {
+    if (new URL(request.url).pathname !== '/board') return error('Not found',404);
+    if (request.method === 'OPTIONS') return new Response(null,{headers});
+    if (request.method === 'POST') {
+      if (request.headers.get('Origin') !== origin) return error('Open the secure Namma Ujire site.',403);
+      if (!request.headers.get('Content-Type')?.startsWith('application/json')) return error('Expected JSON');
+      if (Number(request.headers.get('Content-Length') || Infinity) > 8192) return error('Post is too long.',413);
+    } else if (request.method !== 'GET') return error('Method not allowed',405);
+    const board = env.BOARD.get(env.BOARD.idFromName('ujire'));
+    return board.fetch(request);
+  }
+};
+
+export class Community extends DurableObject {
+  constructor(ctx,env) {
+    super(ctx,env);
+    this.sql = ctx.storage.sql;
+    this.sql.exec(`
+      CREATE TABLE IF NOT EXISTS posts (
+        id TEXT PRIMARY KEY, parent TEXT, title TEXT, body TEXT, created INTEGER,
+        hidden INTEGER DEFAULT 0
+      );
+      CREATE INDEX IF NOT EXISTS by_thread ON posts(parent,created);
+      CREATE TABLE IF NOT EXISTS votes (
+        post TEXT, visitor TEXT, score INTEGER, PRIMARY KEY(post,visitor)
+      );
+      CREATE TABLE IF NOT EXISTS limits (
+        visitor TEXT PRIMARY KEY, started INTEGER, count INTEGER
+      );
+      CREATE INDEX IF NOT EXISTS by_age ON limits(started);
+    `);
+    this.salt = ctx.storage.kv.get('salt') || crypto.randomUUID();
+    ctx.storage.kv.put('salt',this.salt);
+  }
+
+  async fetch(request) {
+    const address = request.headers.get('CF-Connecting-IP') || 'local';
+    const hash = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(this.salt + address));
+    const visitor = Array.from(new Uint8Array(hash)).join('.');
+    if (request.method === 'GET') {
+      const parent = new URL(request.url).searchParams.get('parent');
+      const rows = this.sql.exec(`
+        SELECT p.id,p.title,p.body,p.created, 1 AS canDelete,
+          (SELECT COUNT(*) FROM posts WHERE parent=p.id AND hidden=0) replies,
+          (SELECT COUNT(*) FROM votes WHERE post=p.id AND score=1) likes,
+          (SELECT COUNT(*) FROM votes WHERE post=p.id AND score=-1) dislikes,
+          (SELECT score FROM votes WHERE post=p.id AND visitor=?) mine
+        FROM posts p WHERE p.hidden=0 AND p.parent IS ?
+          AND (p.parent IS NULL OR EXISTS (SELECT 1 FROM posts WHERE id=p.parent AND hidden=0))
+        ORDER BY p.created DESC LIMIT 100`,visitor,parent);
+      return json(rows.toArray());
+    }
+    const data = await request.json().catch(()=>null);
+    if (!data || typeof data !== 'object') return error('Invalid request');
+    const now = Date.now();
+    this.sql.exec('DELETE FROM limits WHERE started < ?',now-60000);
+    const rate = this.sql.exec(`INSERT INTO limits VALUES(?,?,1)
+      ON CONFLICT(visitor) DO UPDATE SET count=count+1 RETURNING count`,visitor,now).one();
+    if (rate.count>20) return error('Please wait a minute before trying again.',429);
+    // New post IDs commit to a private random key. Legacy UUIDs have no proof of authorship.
+    if (data.action==='delete') {
+      if (typeof data.id!=='string' || !/^[a-f0-9]{36}$/.test(data.id) ||
+          typeof data.key!=='string' || !/^[a-f0-9]{64}$/.test(data.key)) return error('Invalid proof.',403);
+      const digest = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(data.key));
+      const id = Array.from(new Uint8Array(digest).slice(0,18), b=>b.toString(16).padStart(2,'0')).join('');
+      if (id!==data.id) return error('Only the author can delete this post.',403);
+      const row = this.sql.exec('SELECT parent FROM posts WHERE id=? AND hidden=0',id).toArray()[0];
+      if (!row) return json({saved:true});
+      this.sql.exec('DELETE FROM votes WHERE post=?',id);
+      // Leave an empty question only while other authors still have replies.
+      this.sql.exec("UPDATE posts SET title='', body='' WHERE id=?",id);
+      for (const target of [id,row.parent]) {
+        if (target) this.sql.exec(`DELETE FROM posts WHERE id=? AND title='' AND body=''
+          AND NOT EXISTS (SELECT 1 FROM posts WHERE parent=? AND hidden=0)`,target,target);
+      }
+      return json({saved:true});
+    }
+    const parent = data.parent ?? null;
+    if (parent !== null) {
+      if (typeof parent !== 'string') return error('Invalid thread');
+      const row = this.sql.exec('SELECT parent FROM posts WHERE id=? AND hidden=0 AND length(title||body)>0',parent).toArray()[0];
+      if (!row) return error('Post unavailable.',404);
+      if (data.action==='vote' && [-1,0,1].includes(data.score)) {
+        this.sql.exec('INSERT OR REPLACE INTO votes VALUES(?,?,?)',parent,visitor,data.score);
+        return json({saved:true});
+      }
+      if (row.parent !== null) return error('Reply to the question.');
+    }
+    if (data.action!=='post' || typeof data.id!=='string' || !/^[a-f0-9-]{36}$/.test(data.id)) return error('Invalid post.');
+    const title = typeof data.title==='string' ? data.title.trim() : '';
+    const body = typeof data.body==='string' ? data.body.trim() : '';
+    if ((!parent && !title) || (parent && !body) || title.length>175 || body.length>800) return error('Check the length of your post.');
+    if (/https?:\/\/|www\./i.test(title+' '+body)) return error('Please remove web links to help prevent spam.');
+    if (/^[a-f0-9]{36}$/.test(data.id) && body.startsWith('[By ')) {
+      const match=body.match(/^\[By ([^\]\r\n]{1,40})\](?:\n|$)/);
+      if (!match || (parent && !body.slice(match[0].length).trim())) return error('Check the display name or reply.');
+    }
+    if (rate.count>8) return error('Please wait a minute before posting again.',429);
+    this.sql.exec('INSERT OR IGNORE INTO posts(id,parent,title,body,created) VALUES(?,?,?,?,?)',data.id,parent,title,body,now);
+    return json({saved:true,id:data.id});
+  }
+}
+
