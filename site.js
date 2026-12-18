@@ -12,7 +12,7 @@ const escapeText = value => String(value ?? '').replaceAll('&','&amp;').replaceA
 const date = value => new Date(value).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'});
 const matches = text => !query || query.toLowerCase().split(/\s+/).some(word => text.toLowerCase().includes(word));
 const encode = encodeURIComponent;
-const localNews = '/news.json?v=ujire1';
+const localNews = '/news.json?v=ujire5';
 const liveNews = 'https://raw.githubusercontent.com/' + repo + '/main/community/news.json';
 const paths = {
   home:'M3 10 12 3l9 7v11h-6v-7H9v7H3z',
@@ -54,7 +54,7 @@ async function json(url) {
   return response.json();
 }
 function renderNews(data,limit) {
-  const publishers = {'Suddi Udaya':'suddiudaya.com','Suddi Bidugade':'belthangady.suddinews.com'};
+  const publishers = {'Udayavani':'udayavani.com','Vijaya Karnataka':'vijaykarnataka.com','Vijayavani':'www.vijayavani.net','Suddi Udaya':'suddiudaya.com','Suddi Bidugade':'belthangady.suddinews.com'};
   const stories = [];
   for (const [source,host] of Object.entries(publishers)) {
     for (const item of data[source]?.items || []) {
@@ -62,12 +62,16 @@ function renderNews(data,limit) {
     }
   }
   stories.sort((a,b)=>b.date.localeCompare(a.date));
-  const selected = params.get('source');
-  const visible = stories.filter(item=>!selected || selected===item.source).slice(0,limit);
+  const seen=new Set();
+  const visible=stories.filter(item=>{
+    const key=item.title.normalize('NFC').replace(/[^\p{L}\p{M}\p{N}]/gu,'').toLowerCase();
+    if(seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  }).slice(0,limit);
   document.querySelector('#news').innerHTML = visible.map(item=>
     `<a class="story" target="_blank" rel="noopener noreferrer" href="${escapeText(item.url)}"><small><span class="source">${item.source}</span>${date(item.date)} <span class="out">↗</span></small><strong lang="kn">${escapeText(item.title)}</strong></a>`).join('') || 'No matching stories.';
-  const stamp = document.querySelector('#checked');
-  if (stamp) stamp.textContent = Object.entries(data).map(([name,value])=>name+' checked '+date(value.checked)).join(' · ');
+
 }
 async function news(limit=20) {
   try { renderNews(await json(localNews),limit); } catch {}
@@ -454,12 +458,8 @@ async function start() {
     }
   }
   if (area==='daily') {
-    const links = ['All','Suddi Bidugade','Suddi Udaya'].map(name=>{
-      const source = params.get('source') || 'All';
-      return `<a class="${name===source?'selected':''}" href="/daily/${name==='All'?'':'?source='+encode(name)}">${name}</a>`;
-    });
-    main.innerHTML = `<h1>Ujire news</h1><p>Ujire headlines in Kannada, refreshed every Monday. </p><small id="checked"></small><div class="chips">${links.join('')}</div>${newsPanel}`;
-    news();
+    main.innerHTML = `<h1>Ujire news</h1><p>Ujire headlines in Kannada, refreshed every Monday.</p>${newsPanel}`;
+    news(50);
   } else if (area==='community') {
     main.innerHTML = `<h1>Community questions</h1><p>Ask a question, reply to a neighbour or vote on a helpful answer.</p><div class="split"><div class="panel">${questions}</div>${askForm()}</div>`;
     board();

@@ -37,7 +37,8 @@ function page(path,title,description,body,id) {
   const root='.'+path;
   fs.mkdirSync(root,{recursive:true});
   const content='<main class="wrap'+(path==='/'?' home':'')+'" id="main"'+(id?' data-page-id="'+id+'"':'')+'>'+body+'</main>';
-  fs.writeFileSync(root+'index.html',layout.replace('{{HEAD}}',()=>head.join('\n')).replace('{{MAIN}}',()=>content));
+  const template=['/','/daily/','/ask/'].includes(path)?layout.replace('/site.js?v=temple2','/site.js?v=news5'):layout.replaceAll('temple2','guide1');
+  fs.writeFileSync(root+'index.html',template.replace('{{HEAD}}',()=>head.join('\n')).replace('{{MAIN}}',()=>content));
 }
 const stories=JSON.parse(read('news.json'));
 renderNews(stories,4);
@@ -45,8 +46,8 @@ const featured=[3,6,2,4,15,27].map(id=>places.find(p=>p.id===id));
 page('/','Namma Ujire (ನಮ್ಮ ಉಜಿರೆ) | Ujire news and local guide',
   'Explore Ujire in Dakshina Kannada, Karnataka. Read Kannada news, find hotels, restaurants, schools and local services, and discover places to visit around Belthangady.',
   home().replace('Loading headlines…',()=>newsBox.innerHTML).replace('aria-label="Featured places">',tag=>tag+placeCards(featured)));
-renderNews(stories,20);
-page('/daily/','Ujire news in Kannada | ಉಜಿರೆ ಸುದ್ದಿ | Namma Ujire','Read Ujire headlines in Kannada from Suddi Udaya and Suddi Bidugade. Follow links to the original local reporting.',
+renderNews(stories,50);
+page('/daily/','Ujire news in Kannada | ಉಜಿರೆ ಸುದ್ದಿ | Namma Ujire','Read Ujire headlines in Kannada from local and regional newspapers. Follow links to the original local reporting.',
   '<h1>Ujire news</h1><p lang="kn">ಉಜಿರೆ ಸುದ್ದಿ</p><div class="panel" id="news">'+newsBox.innerHTML+'</div>');
 page('/services/','Local services in Ujire | Namma Ujire','Find plumbers, electricians, pharmacies, transport and shops in Ujire, or ask neighbours for a recommendation.',
   '<h1>Local services in Ujire</h1><div class="grid">'+serviceCards(services)+'</div>');
