@@ -80,7 +80,7 @@ const types = {
   historical:'Heritage & museums', temples:'Temples', jain:'Jain sites', churches:'Churches',
   mosques:'Mosques & dargahs', education:'Schools & colleges'
 };
-const directoryUrl = '/explore.json';
+const directoryUrl = '/explore.json?v=exteriors1';
 function placeText(place) {
   const aliases = {mosques:'masjid',churches:'church',jain:'basadi',education:'school college',falls:'falls arbi'};
   return [place.name,place.area,place.description,types[place.category],aliases[place.category]].join(' ').toLowerCase();
@@ -88,12 +88,36 @@ function placeText(place) {
 function placeUrl(id) {
   return id<=5 ? '/locations/'+id+'/' : '/locations/?place='+id;
 }
+// External previews can expire. Keep the original listing and map usable.
+document.addEventListener('error', event => {
+  const img=event.target;
+  if (!(img instanceof HTMLImageElement) || !img.matches('img[data-preview]')) return;
+  img.removeAttribute('data-preview');
+  img.alt='Namma Ujire';
+  img.classList.add('preview-missing');
+  img.src='/images/seal-180.png';
+  const card=img.closest('.place-card, .guide-detail');
+  const caption=card?.querySelector('.scene');
+  if (caption) caption.textContent='View on Google Maps';
+  const link=card?.querySelector('small a');
+  if (link) link.parentElement.replaceChildren(link);
+},true);
 function placeImage(place,large=false) {
+  if (place.panorama) {
+    const view = `<iframe class="street-view" src="${escapeText(place.panorama)}" title="Street View near ${escapeText(place.name)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`;
+    if (large) return view + '<small>Google Street View · Nearby street, drag to look around</small>';
+    return `<div class="street-preview">${view}</div>`;
+  }
   if (!place.image) return `<span class="guide-logo"><img loading="lazy" src="/images/seal-${large?384:180}.png" alt="Namma Ujire"></span>`;
-  return `<img class="${large?'cover':'photo'}" loading="${large?'eager':'lazy'}" src="${escapeText(place.image)}" alt="${escapeText(place.photoCaption ? place.name + ' · ' + place.photoCaption : place.name)}">`;
+  const preview=place.image.startsWith('https://')?'data-preview referrerpolicy="no-referrer" ':'';
+  return `<img ${preview}class="${large?'cover':'photo'}" loading="${large?'eager':'lazy'}" src="${escapeText(place.image)}" alt="${escapeText(place.photoCaption ? place.name + ' · ' + place.photoCaption : place.name)}">`;
 }
 function placeCards(list) {
-  return list.map(place=>`<a class="card place-card${place.image?'':' compact'}" href="${placeUrl(place.id)}">
+  return list.map(place=>place.panorama ? `<article class="card place-card">
+    ${placeImage(place)}
+    <a class="pad" href="${placeUrl(place.id)}"><span class="source">${types[place.category]}</span>
+    <h3>${escapeText(place.name)} →</h3><small>${escapeText(place.photoCaption)}</small></a>
+  </article>` : `<a class="card place-card${place.image?'':' compact'}" href="${placeUrl(place.id)}">
     ${placeImage(place)}
     <div class="pad"><span class="source">${types[place.category]}</span>
     <h3>${escapeText(place.name)}</h3><span class="muted">${escapeText(place.area)}</span>${place.photoCaption ? `<small class="scene">${escapeText(place.photoCaption)}</small>` : ''}</div>

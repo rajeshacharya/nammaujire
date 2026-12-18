@@ -264,3 +264,12 @@ footer .brand-logo{width:44px}
 
 .place-card .scene{margin-top:8px;font-size:14px;color:#536077}
 .place-card img.photo:is([src$="/43.webp"],[src$="/86.webp"],[src$="/62.webp"]){object-fit:contain;background:#12294a}
+
+.card img.preview-missing,.guide-detail img.preview-missing{object-fit:contain;padding:32px;background:#fffaf1}
+.card img[data-preview]{object-position:center}
+.card img[data-preview][alt*="minaret"],.card img[data-preview][alt*="shrine" i]{object-fit:contain;background:#12294a}
+
+.street-view{border:0;width:100%;height:340px;display:block}
+.street-preview .street-view{height:230px}
+.street-preview{display:block}
+.guide-detail>div{min-width:0}

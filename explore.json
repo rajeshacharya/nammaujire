@@ -124,7 +124,14 @@
     "category": "mosques",
     "description": "Neighbourhood mosque serving the Atthaje area.",
     "map": "https://www.google.com/maps/search/?api=1&query=13.0048246%2C75.3183023",
-    "source": "https://www.openstreetmap.org/node/8196836553"
+    "source": "https://www.openstreetmap.org/node/8196836553",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WitxB12pkaPDfH329_OcApOFUCfLlu8Z4F6AwT7aLH-16ZfLGx7qhR0FOolge7dkoSuj6M3yRC0y3IhRWHcdbD6TjcsRmL5EZXOgJT2BFmETFxtS4wKyezuTQ65uChz6voNIvEWxA=w408-h306-k-no",
+    "credit": [
+      "Google Maps",
+      "Mosque exterior",
+      "https://www.google.com/maps/place/ARAFA+JAMIA+MASJID+ATTHAJE/@13.0048288,75.3182761,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba4b7b9fc73fcdd:0xbe99549a7869210!8m2!3d13.0048288!4d75.3182761!16s%2Fg%2F11fjv26by_"
+    ],
+    "photoCaption": "Mosque exterior"
   },
   {
     "id": 11,
@@ -547,15 +554,15 @@
     "area": "Ujire",
     "category": "education",
     "description": "Pre-university education for classes 11 and 12.",
-    "map": "https://www.google.com/maps/search/?api=1&query=13.0030191%2C75.3411705",
+    "map": "https://www.google.com/maps/search/Anugraha%20Pre-University%20College%20Ujire/",
     "source": "https://www.openstreetmap.org/node/1719092084",
-    "image": "/images/places/40.webp",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhLpaUK9v05n75_OBu50Nai-jsHMa--hf59yQo7MuIakz2b2_1BI63P-9IN8mpuE5Z46x3lUc_ZDpr8hMqXWbZidKLc-68w9nsR7jaxfppu15tnIeSjDYF5Rg2mda-8UzS1AfSc7w=w408-h270-k-no",
     "credit": [
-      "Daijiworld",
-      "Student council inauguration",
-      "https://www.daijiworld.com/news/newsDisplay?newsID=1204360"
+      "Anugraha PU College · Google Maps",
+      "PU college building and courtyard",
+      "https://www.google.com/maps/@13.0030664,75.3410946,3a,75y,90t/data=!3m8!1e2!3m6!1sCIHM0ogKEICAgIDe4eL-2gE!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgrass-cs%2FAL4_8WhLpaUK9v05n75_OBu50Nai-jsHMa--hf59yQo7MuIakz2b2_1BI63P-9IN8mpuE5Z46x3lUc_ZDpr8hMqXWbZidKLc-68w9nsR7jaxfppu15tnIeSjDYF5Rg2mda-8UzS1AfSc7w%3Dw129-h86-k-no!7i1429!8i949"
     ],
-    "photoCaption": "Student council inauguration"
+    "photoCaption": "PU college building and courtyard"
   },
   {
     "id": 41,
@@ -563,15 +570,15 @@
     "area": "Ujire",
     "category": "education",
     "description": "English-medium schooling from primary through secondary classes.",
-    "map": "https://www.google.com/maps/search/?api=1&query=13.002371%2C75.3400762",
+    "map": "https://www.google.com/maps/search/Anugraha%20English%20Medium%20School%20Ujire/",
     "source": "https://www.openstreetmap.org/node/1719092085",
-    "image": "/images/places/41.webp",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WiuLUs9Ho9XHWH6tDij9xvMCTnVIErNjkJhrgruA7yGvNHk4nzOXYkg31PnUMieCia2jtVIu0Kwq_FgaaXJuZhAm-mXlDH03w12dhVXGeHCY4JEKeAb8JpxabO9mQFkgwIg5-kz=w408-h306-k-no",
     "credit": [
-      "Daijiworld",
-      "School computer lab",
-      "https://www.daijiworld.com/index.php/news/newsDisplay?newsID=1219066"
+      "Ashley Vinith Monis · Google Maps",
+      "School building and playground",
+      "https://www.google.com/maps/@13.0023746,75.3398534,3a,75y,90t/data=!3m8!1e2!3m6!1sCIHM0ogKEICAgIDN0oyItwE!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgrass-cs%2FAL4_8WiuLUs9Ho9XHWH6tDij9xvMCTnVIErNjkJhrgruA7yGvNHk4nzOXYkg31PnUMieCia2jtVIu0Kwq_FgaaXJuZhAm-mXlDH03w12dhVXGeHCY4JEKeAb8JpxabO9mQFkgwIg5-kz%3Dw114-h86-k-no!7i4000!8i3000"
     ],
-    "photoCaption": "School computer lab"
+    "photoCaption": "School building and playground"
   },
   {
     "id": 42,
@@ -612,13 +619,13 @@
     "description": "The Sri Dharmasthala Manjunatheshwara secondary school in Ujire.",
     "map": "https://www.google.com/maps/search/?api=1&query=SDM+Secondary+School%2C+Ujire%2C+Belthangady%2C+Karnataka",
     "source": "https://sdm.ac.in/files/docs/naac-5/CollegeCalendar/CollegeCalendar2026-2027.pdf#page=52",
-    "image": "/images/places/44.webp",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhBw7zXbim6EbS-y0aRLupJOin5dfPCVsRjUJEUh4oa84I_fuO8LEAGRhsfF5N2Lxs__HOcphSTMGyZNF5aHnOY0Ic58jB6Gy1z1RplswgCE-OrCd57pSECweNCiw27HpnagSBwjA=w426-h240-k-no",
     "credit": [
-      "Suddi Udaya",
-      "Teacher workshop in a classroom",
-      "https://suddiudaya.com/2026/05/28/%E0%B2%89%E0%B2%9C%E0%B2%BF%E0%B2%B0%E0%B3%86-%E0%B2%B6%E0%B3%8D%E0%B2%B0%E0%B3%80-%E0%B2%A7-%E0%B2%AE%E0%B2%82-%E0%B2%85%E0%B2%A8%E0%B3%81%E0%B2%A6%E0%B2%BE%E0%B2%A8%E0%B2%BF%E0%B2%A4-%E0%B2%B8-9/"
+      "Google Maps",
+      "School courtyard on Belal Road",
+      "https://www.google.com/maps/place/SDM+Secondary+High+School,+Ujire/data=!4m7!3m6!1s0x3ba4b7003461112f:0xe288eeb75359f58c!8m2!3d12.9890417!4d75.3303387!16s%2Fg%2F11w1wxw5zx!19sChIJLxFhNAC3pDsRjPVZU7fuiOI"
     ],
-    "photoCaption": "Teacher workshop in a classroom"
+    "photoCaption": "School courtyard on Belal Road"
   },
   {
     "id": 45,
@@ -627,14 +634,7 @@
     "category": "education",
     "description": "The higher primary school run by the SDM education group.",
     "map": "https://www.google.com/maps/search/?api=1&query=SDM+Higher+Primary+School%2C+Ujire%2C+Belthangady%2C+Karnataka",
-    "source": "https://sdm.ac.in/files/docs/naac-5/CollegeCalendar/CollegeCalendar2026-2027.pdf#page=52",
-    "image": "/images/places/45.webp",
-    "credit": [
-      "Suddi Udaya",
-      "School clubs inauguration",
-      "https://suddiudaya.com/2025/07/07/%E0%B2%89%E0%B2%9C%E0%B2%BF%E0%B2%B0%E0%B3%86-%E0%B2%8E%E0%B2%B8%E0%B3%8D-%E0%B2%A1%E0%B2%BF-%E0%B2%8E%E0%B2%82-%E0%B2%85%E0%B2%A8%E0%B3%81%E0%B2%A6%E0%B2%BE%E0%B2%A8%E0%B2%BF%E0%B2%A4-%E0%B2%B9/"
-    ],
-    "photoCaption": "School clubs inauguration"
+    "source": "https://sdm.ac.in/files/docs/naac-5/CollegeCalendar/CollegeCalendar2026-2027.pdf#page=52"
   },
   {
     "id": 46,
@@ -753,7 +753,14 @@
     "category": "rivers",
     "description": "The lake that gives Guruvayanakere its name, west of Belthangady town.",
     "map": "https://www.google.com/maps/search/?api=1&query=12.9868545%2C75.2505844",
-    "source": "https://www.openstreetmap.org/way/245986071"
+    "source": "https://www.openstreetmap.org/way/245986071",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wh3IRehrtXJGCPwIvapWfgQ5L8uFGVvo8A_QIpo5EYHDnvHTX577L35KlImIdw3T72DZvkALNE9IhghY6cFh6WvZAa9xWk5ifvAceaSHC3rzWW0dLgygAWZ57WceQEUkA8zDVaPXg=w408-h306-k-no",
+    "credit": [
+      "Google Maps",
+      "Lake at dusk",
+      "https://www.google.com/maps/search/Guruvayana%20Kere%20Guruvayanakere%2C%20Karnataka/"
+    ],
+    "photoCaption": "Lake at dusk"
   },
   {
     "id": 55,
@@ -762,7 +769,14 @@
     "category": "rivers",
     "description": "The Phalguni flows past Venur’s Jain heritage sites. Also known downstream as the Gurupura River.",
     "map": "https://www.google.com/maps/search/?api=1&query=Phalguni+River%2C+Venur%2C+Belthangady%2C+Karnataka",
-    "source": "https://www.jainheritagecentres.com/news/news-updates/venur-mahamasthakabhisheka/"
+    "source": "https://www.jainheritagecentres.com/news/news-updates/venur-mahamasthakabhisheka/",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wj8umfzR1m8RAswrY7hLmp94b_pMY6iJ4oiNy1Ti68dQkm9hyz-0cbmZFU3MDLrUlXim7-in9MfSBcsjgauNHMwntNiXuG86P8VdizZJ4Vm3gNsQO-NFIpwz7sNYstNCgcuOlo=w408-h544-k-no",
+    "credit": [
+      "Google Maps",
+      "River at Venur",
+      "https://www.google.com/maps/search/Phalguni%20River%20%20Venur%2C%20Karnataka/"
+    ],
+    "photoCaption": "River at Venur"
   },
   {
     "id": 56,
@@ -877,7 +891,14 @@
     "category": "jain",
     "description": "Also called Eda Basadi. Look for the image of Chandranatha carved in stone.",
     "map": "https://www.google.com/maps/search/?api=1&query=Akkangala+Basadi%2C+Venur%2C+Belthangady%2C+Karnataka",
-    "source": "https://www.jainheritagecentres.com/news/news-updates/venur-mahamasthakabhisheka/"
+    "source": "https://www.jainheritagecentres.com/news/news-updates/venur-mahamasthakabhisheka/",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wi-NkdPRZ7-3QnQ6Hq6oHwx_pbevpYuf_HC2lxEkDB1-8_8xYA0Rhpban5rDRI2HGdhXacr3LiI3ZnXemg6WBUT5v6g2JyeMouCXTyxAkzdFcy4lhALaVhbBvZwMc4bgID41I2UXA=w408-h306-k-no",
+    "credit": [
+      "Google Maps",
+      "Basadi entrance",
+      "https://www.google.com/maps/@13.0138173,75.1440398,3a,75y,90t/data=!3m8!1e2!3m6!1sCIHM0ogKEICAgIDd8NP73QE!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgrass-cs%2FAL4_8Wi-NkdPRZ7-3QnQ6Hq6oHwx_pbevpYuf_HC2lxEkDB1-8_8xYA0Rhpban5rDRI2HGdhXacr3LiI3ZnXemg6WBUT5v6g2JyeMouCXTyxAkzdFcy4lhALaVhbBvZwMc4bgID41I2UXA%3Dw114-h86-k-no!7i2048!8i1536"
+    ],
+    "photoCaption": "Basadi entrance"
   },
   {
     "id": 65,
@@ -886,7 +907,14 @@
     "category": "jain",
     "description": "A Jain shrine known for its bronze image of Shantinatha.",
     "map": "https://www.google.com/maps/search/?api=1&query=Binnani+Basadi%2C+Venur%2C+Belthangady%2C+Karnataka",
-    "source": "https://www.jainheritagecentres.com/news/news-updates/venur-mahamasthakabhisheka/"
+    "source": "https://www.jainheritagecentres.com/news/news-updates/venur-mahamasthakabhisheka/",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgOGrpN5ueGv3TCdeDrAGOl7-rgWt1ue1iniZA96uWPvCLz8RUcZQb7z6bu2KGltyMquSHcItPsgiVJg9bm27spPHpNj-khAwmob2eoJF_p05dOkRy_xtqpWHNo9-YweNOYg52enfyJakmf=w408-h912-k-no",
+    "credit": [
+      "Google Maps",
+      "View into the shrine",
+      "https://www.google.com/maps/@13.0138096,75.1442222,3a,75y,90t/data=!3m8!1e2!3m6!1sCIABIhCmQBVTuO6xoxQi5NUbs7lH!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgrass-cs%2FAL4_8WgOGrpN5ueGv3TCdeDrAGOl7-rgWt1ue1iniZA96uWPvCLz8RUcZQb7z6bu2KGltyMquSHcItPsgiVJg9bm27spPHpNj-khAwmob2eoJF_p05dOkRy_xtqpWHNo9-YweNOYg52enfyJakmf%3Dw86-h192-k-no!7i1832!8i4096"
+    ],
+    "photoCaption": "View into the shrine"
   },
   {
     "id": 66,
@@ -895,7 +923,14 @@
     "category": "mosques",
     "description": "A local mosque in the Gandhinagar neighbourhood.",
     "map": "https://www.google.com/maps/search/?api=1&query=Khalifa+Jumma+Masjid%2C+Gandhinagar%2C+Ujire%2C+Belthangady%2C+Karnataka",
-    "source": "https://kla.kar.nic.in/council/Replies/unstarred/15092022/usq379%2815092022%29.pdf#page=545"
+    "source": "https://kla.kar.nic.in/council/Replies/unstarred/15092022/usq379%2815092022%29.pdf#page=545",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wi_q9tVHxzkFrQ0jNpTZUgNgtgZMCxJauTMBnIWDdwxSUCv_v-6ywB1nikdgJXEPCEQlf_KSFOW2H9kOzFY2DNZO9waa2yYZTOpY9wcAbr7tBD3q5HJWlOwyRx75QoOs8GBHYet=w426-h240-k-no",
+    "credit": [
+      "Google Maps",
+      "Mosque exterior",
+      "https://www.google.com/maps/search/Khalifa%20Jumma%20Masjid%20Gandhinagar%2C%20Ujire%2C%20Karnataka/"
+    ],
+    "photoCaption": "Mosque exterior"
   },
   {
     "id": 67,
@@ -919,7 +954,9 @@
     "category": "mosques",
     "description": "A congregational mosque serving the Punjalakatte area of Kukkala.",
     "map": "https://www.google.com/maps/search/?api=1&query=Badriya+Jumma+Masjid%2C+Kukkala%2C+Punjalakatte%2C+Belthangady%2C+Karnataka",
-    "source": "https://kla.kar.nic.in/council/Replies/unstarred/15092022/usq379%2815092022%29.pdf#page=545"
+    "source": "https://kla.kar.nic.in/council/Replies/unstarred/15092022/usq379%2815092022%29.pdf#page=545",
+    "panorama": "https://www.google.com/maps/embed?pb=!4v1797579438646!6m8!1m7!1s0z3vlaJrMarSXv2vUb47tw!2m2!1d12.950363754375394!2d75.17086303433013!3f344.0524!4f0!5f0.7820865974627469",
+    "photoCaption": "Street View · Kukkala, Punjalakatte"
   },
   {
     "id": 69,
@@ -928,7 +965,14 @@
     "category": "mosques",
     "description": "A neighbourhood mosque in Mallige Majalu.",
     "map": "https://www.google.com/maps/search/?api=1&query=Fazal+Jumma+Masjid%2C+Mallige+Majalu%2C+Kokkada%2C+Belthangady%2C+Karnataka",
-    "source": "https://kla.kar.nic.in/council/Replies/unstarred/15092022/usq379%2815092022%29.pdf#page=545"
+    "source": "https://kla.kar.nic.in/council/Replies/unstarred/15092022/usq379%2815092022%29.pdf#page=545",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgPlV-UwZQ_x2Xu8ciD_dteWHssHZ13L061P8-VxiPH_W2MtwLsEOyBszaMem0jceDru8HZgQXdzccAZzN42LUJBYuCGcWXBCwAbohqt8_7x532u5MIhw8ICkqbdSdAFh36Dits_g=w426-h240-k-no",
+    "credit": [
+      "Google Maps",
+      "Mosque exterior",
+      "https://www.google.com/maps/search/Fazal%20Jumma%20Masjid%20Mallige%20Majalu%2C%20Kokkada%2C%20Karnataka/"
+    ],
+    "photoCaption": "Mosque exterior"
   },
   {
     "id": 70,
@@ -937,7 +981,14 @@
     "category": "mosques",
     "description": "A congregational mosque in Kokkada village.",
     "map": "https://www.google.com/maps/search/?api=1&query=Badriya+Juma+Masjid%2C+Kokkada%2C+Belthangady%2C+Karnataka",
-    "source": "https://kla.kar.nic.in/council/Replies/unstarred/15092022/usq379%2815092022%29.pdf#page=545"
+    "source": "https://kla.kar.nic.in/council/Replies/unstarred/15092022/usq379%2815092022%29.pdf#page=545",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wh-JjWGkIv8h6tL9gSx3y4wF0mvcTyunFhOsJ1hZTpuJqqDe4saLQR6eI5HUyAq9GM9DkqnOd2RwmPwBz7HbgfumOij15hSetnfjED2xXR1AMf8DeA1-weNkk1_LNOr2g62Npjkqg=w408-h306-k-no",
+    "credit": [
+      "Google Maps",
+      "Mosque exterior",
+      "https://www.google.com/maps/search/Badriya%20Juma%20Masjid%20Kokkada%2C%20Karnataka/"
+    ],
+    "photoCaption": "Mosque exterior"
   },
   {
     "id": 71,
@@ -946,7 +997,14 @@
     "category": "mosques",
     "description": "A local mosque in the Kolpadabailu area of Malady village.",
     "map": "https://www.google.com/maps/search/?api=1&query=Mohiyuddin+Jamiya+Masjid%2C+Kolpadabailu%2C+Malady%2C+Belthangady%2C+Karnataka",
-    "source": "https://kla.kar.nic.in/council/Replies/unstarred/15092022/usq379%2815092022%29.pdf#page=545"
+    "source": "https://kla.kar.nic.in/council/Replies/unstarred/15092022/usq379%2815092022%29.pdf#page=545",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WjOJFhPdGzYhCBXDgCGE9B1mDxjbphNTGRFRq8Y3iD84DUH6yoBcJa4DqqlzPL7rSAqFs7c-7qpWRqkrlU23S5EJqQB3PABBCY4WKclmhde-rR6Hhe8z2Bvc56oIy_TkcPiaR1P=w408-h306-k-no",
+    "credit": [
+      "Google Maps",
+      "Mosque at night, Maladi",
+      "https://www.google.com/maps/place/Masjid+Kul+fatah+bail/@12.9573125,75.1933125,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba4b05c6e7ae515:0x60ca03a86e8f591f!8m2!3d12.9573125!4d75.1933125!16s%2Fg%2F11ff0wdbnd"
+    ],
+    "photoCaption": "Mosque at night, Maladi"
   },
   {
     "id": 72,
@@ -954,7 +1012,14 @@
     "area": "Manjotti",
     "category": "mosques",
     "description": "A neighbourhood mosque on the Laila side of Belthangady.",
-    "map": "https://www.google.com/maps/search/?api=1&query=Madeena+Masjid%2C+Manjotti%2C+Belthangady%2C+Karnataka"
+    "map": "https://www.google.com/maps/search/?api=1&query=Madeena+Masjid%2C+Manjotti%2C+Belthangady%2C+Karnataka",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhSUT7kuUDkC5p7kqfTnf1dYMhIUpL9fpVbs4jSRtvZuLpYCya255M20L9m2br-QpijHz6-0F_YNB6HQN1TCiCv4eeAh_-ptT8IGVCNbbOuzZ4o2KS0_UCgxXSkCyGQLJK6__S4=w408-h306-k-no",
+    "credit": [
+      "Google Maps",
+      "Mosque at night",
+      "https://www.google.com/maps/place/Madeena+Masjid,+Manjotty/data=!4m7!3m6!1s0x3ba4b676aaaaaaab:0x1b698fd2b3530366!8m2!3d13.0264533!4d75.3107087!16s%2Fg%2F11hbpyh1qw!19sChIJq6qqqna2pDsRZgNTs9KPaRs"
+    ],
+    "photoCaption": "Mosque at night"
   },
   {
     "id": 73,
@@ -978,7 +1043,14 @@
     "category": "temples",
     "description": "Local place of worship · Aladangady. Use the mapped location to distinguish it from similarly named sites.",
     "map": "https://www.google.com/maps/search/?api=1&query=13.0477211%2C75.2143666",
-    "source": "https://www.openstreetmap.org/node/3871348216"
+    "source": "https://www.openstreetmap.org/node/3871348216",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WieaQf-B3KB8llC6SZYRlMcoVoVYjOX9cSGBUCwXCgI0wjik9FRcrTD2_2oNUa6XXGtXei0iMevL5jI-qFnyuTmA3Rp7FrdcMEKsprRqE8AA-4QgCKHV_-l4sXF7f4lsB7uHrRr=w408-h306-k-no",
+    "credit": [
+      "Google Maps",
+      "Temple roof and grounds",
+      "https://www.google.com/maps/search/Mahaganapathy%20Temple%20Aladangady%20Aladangady%2C%20Karnataka/"
+    ],
+    "photoCaption": "Temple roof and grounds"
   },
   {
     "id": 75,
@@ -1002,7 +1074,14 @@
     "category": "mosques",
     "description": "Community mosque · Pattur. Use the mapped location to distinguish it from similarly named sites.",
     "map": "https://www.google.com/maps/search/?api=1&query=12.8737628%2C75.3746071",
-    "source": "https://www.openstreetmap.org/node/8196831403"
+    "source": "https://www.openstreetmap.org/node/8196831403",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wh7sOxvSsQlEo0BAK1XV3feoNMaMUCuujeRwlYuRJyYe9FgciPONk0mZVkoVnPzR6TbfP2qf0yeriS1wlCfDOsJFI4gzxnYuBhtyPM20cjuuf8PQTj0Tog1WhNCLyR3P9UAEr6p=w408-h306-k-no",
+    "credit": [
+      "Google Maps",
+      "Mosque exterior",
+      "https://www.google.com/maps/search/Jumma%20Masjid%20Pattur%20Pattur%2C%20Karnataka/"
+    ],
+    "photoCaption": "Mosque exterior"
   },
   {
     "id": 77,
@@ -1011,7 +1090,14 @@
     "category": "mosques",
     "description": "Community mosque · Near Kokkada. Use the mapped location to distinguish it from similarly named sites.",
     "map": "https://www.google.com/maps/search/?api=1&query=12.8501223%2C75.4107386",
-    "source": "https://www.openstreetmap.org/node/8196831462"
+    "source": "https://www.openstreetmap.org/node/8196831462",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WjTXJXS1dfoF2eHxt57I1oNasWPBGB1UCbrbC52Mn_TSJkoy8m3sskfQwJIdOPM_CyKUJ9_K8qILNOE7cmHrs5eKebOdbbF56VwHGKymiF4ZdxXkkjnDG4IEHV19FPJUptVgcNa2g=w408-h306-k-no",
+    "credit": [
+      "Google Maps",
+      "Mosque exterior",
+      "https://www.google.com/maps/search/Rifhayiyya%20Sunni%20Juma%20Masjid%20Kokkada%2C%20Karnataka/"
+    ],
+    "photoCaption": "Mosque exterior"
   },
   {
     "id": 78,
@@ -1020,7 +1106,14 @@
     "category": "mosques",
     "description": "Community mosque · Near Bangadi. Use the mapped location to distinguish it from similarly named sites.",
     "map": "https://www.google.com/maps/search/?api=1&query=13.097744%2C75.362107",
-    "source": "https://www.openstreetmap.org/node/8196836385"
+    "source": "https://www.openstreetmap.org/node/8196836385",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgJQ8vywT5ghDoWthaTWJ4ABZG6jv7hx0SAq1eQb0LF5toyXxGGqM_0f9uqYZYf1FGCPmIj9PU3RUAZOQ_hUwPCxRMjlnJNB0Yku52sAMWoqeZMHAZo9riZDoX4GUduw_kjwkE=w408-h306-k-no",
+    "credit": [
+      "Google Maps",
+      "Mosque on Killur Road",
+      "https://www.google.com/maps/place/Muhiyuddeen+Juma+Masjid,+Killur/@13.097744,75.362107,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba4cabfd1db0da5:0x3d6db66e75f20f40!8m2!3d13.097744!4d75.362107!16s%2Fg%2F11c30sssv_"
+    ],
+    "photoCaption": "Mosque on Killur Road"
   },
   {
     "id": 79,
@@ -1038,7 +1131,14 @@
     "category": "mosques",
     "description": "Community mosque · Near Charmadi. Use the mapped location to distinguish it from similarly named sites.",
     "map": "https://www.google.com/maps/search/?api=1&query=13.0581272%2C75.4293743",
-    "source": "https://www.openstreetmap.org/node/8196836470"
+    "source": "https://www.openstreetmap.org/node/8196836470",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgGqX2D-BbPKEG5wM4rOiwCT3YjJyz5jBYKPXOaifPebTxyjHpCPKF6qNn6hBZxN1DM0Dm1lYJihwWnTejY_b6IQ5yE6DireTW-D1kgTFjsntotBwV79ZjfoOUpr5Tovkp5eKge=w426-h240-k-no",
+    "credit": [
+      "Google Maps",
+      "Mosque exterior",
+      "https://www.google.com/maps/place/Charmadi+mohiyaddin+juma+masjid/@13.0486915,75.4173127,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba4cb0b9276df85:0x8c9e487ff836b4c8!8m2!3d13.0486915!4d75.4173127!16s%2Fg%2F11h0kz5f_v"
+    ],
+    "photoCaption": "Mosque exterior"
   },
   {
     "id": 81,
@@ -1047,7 +1147,9 @@
     "category": "mosques",
     "description": "Community mosque · Near Kanalu. Use the mapped location to distinguish it from similarly named sites.",
     "map": "https://www.google.com/maps/search/?api=1&query=13.0567213%2C75.3236389",
-    "source": "https://www.openstreetmap.org/node/8196836474"
+    "source": "https://www.openstreetmap.org/node/8196836474",
+    "panorama": "https://www.google.com/maps/embed?pb=!4v1797579801240!6m8!1m7!1syHhy-Nl-GPK9U5Ri3BD5aA!2m2!1d13.056548218255632!2d75.32383613850178!3f310.2547!4f0!5f0.7820865974627469",
+    "photoCaption": "Street View · Near Kanalu"
   },
   {
     "id": 82,
@@ -1056,7 +1158,14 @@
     "category": "mosques",
     "description": "Community mosque · Venur. Use the mapped location to distinguish it from similarly named sites.",
     "map": "https://www.google.com/maps/search/?api=1&query=13.0147806%2C75.1403133",
-    "source": "https://www.openstreetmap.org/node/8196836527"
+    "source": "https://www.openstreetmap.org/node/8196836527",
+    "image": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5teAGxsyBaUpICyD_24uyywE1OtU82k72r1yln2qA30yjxYroVEyEUglu6nezil3J01ha2N9KMGZpTHDXxct7Tznx7OxwAAWemDvkib3SfAUkJTSGWpWF2iYJ8DofSJJQxyICI8w=w529-h298-k-no",
+    "credit": [
+      "Google Maps",
+      "Mosque illuminated at night",
+      "https://www.google.com/maps/place/Venuru+jumma+masjid+%D8%AC%D9%85%D8%B9+%D9%85%D8%B3%D8%AC%D8%AF%E2%80%AD/@13.0147515,75.1402998,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba4ae0851ff718f:0xcce1ff3748769d97!8m2!3d13.0147515!4d75.1402998!16s%2Fg%2F11d_2zm898"
+    ],
+    "photoCaption": "Mosque illuminated at night"
   },
   {
     "id": 83,
@@ -1065,7 +1174,14 @@
     "category": "mosques",
     "description": "Community mosque · Halepete, Ujire. Use the mapped location to distinguish it from similarly named sites.",
     "map": "https://www.google.com/maps/search/?api=1&query=12.9963887%2C75.3164995",
-    "source": "https://www.openstreetmap.org/node/8196836588"
+    "source": "https://www.openstreetmap.org/node/8196836588",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wie9bsq-Qdmb88mmfqSKWVZ_59sWHMDQYhhrSgQjLDa_v1zcXJ1ZlOQTLraBOfIkFvxbUFNpt8tLjEwdm2OfwYhiuzIiBCNxGXCr1fmPsR7_W32zG_RYzl_PglzLxqfh7_Wb7tL=w408-h306-k-no",
+    "credit": [
+      "Google Maps",
+      "Mosque exterior",
+      "https://www.google.com/maps/search/Muhiyuddeen%20Juma%20Masjid%20Halepete%2C%20Ujire%2C%20Karnataka/"
+    ],
+    "photoCaption": "Mosque exterior"
   },
   {
     "id": 84,
@@ -1074,7 +1190,14 @@
     "category": "temples",
     "description": "Local place of worship · Baraya. Use the mapped location to distinguish it from similarly named sites.",
     "map": "https://www.google.com/maps/search/?api=1&query=13.0430976%2C75.1899011",
-    "source": "https://www.openstreetmap.org/node/11393875973"
+    "source": "https://www.openstreetmap.org/node/11393875973",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wi2MfJDUQHIlwlatt40f9nta1oD4_f6iljBCR4SPdqLxZSNCG1ZrijsgCjHgfrHeO-VHvrzcnWZinM6KdPDfzmCOE1xKcqcIlSdwbqRhtdDtgE1laxzkUo3Esk0elLoMfYh4GY=w408-h272-k-no",
+    "credit": [
+      "Google Maps",
+      "Temple approach",
+      "https://www.google.com/maps/search/Baraya%20Shree%20Gopalakrishna%20Temple%20Baraya%2C%20Karnataka/"
+    ],
+    "photoCaption": "Temple approach"
   },
   {
     "id": 85,
@@ -1083,7 +1206,14 @@
     "category": "temples",
     "description": "Local place of worship · Near Guruvayanakere. Use the mapped location to distinguish it from similarly named sites.",
     "map": "https://www.google.com/maps/search/?api=1&query=13.0192889%2C75.2487131",
-    "source": "https://www.openstreetmap.org/node/12737119087"
+    "source": "https://www.openstreetmap.org/node/12737119087",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgjT5ExB8e2vSpgxdxzkBK65QK6GTpv21nLUDexM8q4PHGQ9SK9esc-5xfdEYYZUG30ymGHu2KTWF1m1Y6msVCErqCCHtCk0wZK2vbADvWgNrDdY0rgouiCkFU-Phj0rzg7WFsXhA=w408-h544-k-no",
+    "credit": [
+      "Google Maps",
+      "Shrine at Guruvayanakere",
+      "https://www.google.com/maps/place/%E0%B2%B6%E0%B3%8D%E0%B2%B0%E0%B3%80+%E0%B2%A8%E0%B2%BE%E0%B2%97%E0%B2%95%E0%B2%B2%E0%B3%8D%E0%B2%B2%E0%B3%81%E0%B2%B0%E0%B3%8D%E0%B2%9F%E0%B2%BF+%E0%B2%A6%E0%B3%88%E0%B2%B5%E0%B2%B8%E0%B3%8D%E0%B2%A5%E0%B2%BE%E0%B2%A8/@13.019111,75.2490694,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba4b769c85d4b51:0x6e25056592da534d!8m2!3d13.019111!4d75.2490694!16s%2Fg%2F11hdvkfftt"
+    ],
+    "photoCaption": "Shrine at Guruvayanakere"
   },
   {
     "id": 86,
@@ -1093,13 +1223,13 @@
     "description": "Local place of worship · Kolli. Use the mapped location to distinguish it from similarly named sites.",
     "map": "https://www.google.com/maps/search/?api=1&query=13.117882%2C75.3654155",
     "source": "https://www.openstreetmap.org/node/12839308747",
-    "image": "/images/places/86.webp",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WiPLKLT1dhKHXun1KoAmtSKaWh1NngYAJVgufiLSCLVne_JFB8iuWsSnnzCQIBFqLSNv1y7Lo9gvuobWOQLtSrD33ueuHitwSjr50caOX9h67Zfh21ISBNnFAcAtwz8dfXunbKHQbBXSU0=w408-h544-k-no",
     "credit": [
-      "The Canara Post",
-      "Kolli Durgadevi shrine",
-      "https://thecanarapost.com/2020/10/18/kolli-shri-durgadevi-alankara-on-oct-18/"
+      "Google Maps",
+      "Temple courtyard",
+      "https://www.google.com/maps/@13.117905,75.365531,3a,75y,90t/data=!3m8!1e2!3m6!1sCIABIhA6iVF3PWZrCa8bw5MND4fz!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgrass-cs%2FAL4_8WiPLKLT1dhKHXun1KoAmtSKaWh1NngYAJVgufiLSCLVne_JFB8iuWsSnnzCQIBFqLSNv1y7Lo9gvuobWOQLtSrD33ueuHitwSjr50caOX9h67Zfh21ISBNnFAcAtwz8dfXunbKHQbBXSU0%3Dw86-h114-k-no!7i3072!8i4096"
     ],
-    "photoCaption": "Kolli Durgadevi shrine"
+    "photoCaption": "Temple courtyard"
   },
   {
     "id": 87,
@@ -1147,7 +1277,14 @@
     "category": "rivers",
     "description": "A tributary of the Netravati along the southern edge of the taluk.",
     "map": "https://www.google.com/maps/search/?api=1&query=Kumaradhara+River%2C+Mogru%2C+Belthangady%2C+Karnataka",
-    "source": "https://www.openstreetmap.org/way/159970578"
+    "source": "https://www.openstreetmap.org/way/159970578",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WjlGM48YMl5N_VHWyle-tovvc6zTNX744w6w_jPOogPOW6VfqFzCKzHQp0bJg11EPEGCS0n_-16GP5RALJi5V0Pk-hyi_svWih205IUx13ADOG85PTtciSRFx7Gr7hEbyvdj9Qk=w408-h306-k-no",
+    "credit": [
+      "Google Maps",
+      "Kumaradhara River",
+      "https://www.google.com/maps/search/Kumaradhara%20River%20Mogru%2C%20Karnataka/"
+    ],
+    "photoCaption": "Kumaradhara River"
   },
   {
     "id": 91,
@@ -1156,7 +1293,14 @@
     "category": "rivers",
     "description": "A river impoundment near the southern taluk boundary.",
     "map": "https://www.google.com/maps/search/?api=1&query=Neerakatte+Dam%2C+Neerakatte%2C+Belthangady%2C+Karnataka",
-    "source": "https://www.openstreetmap.org/way/199356079"
+    "source": "https://www.openstreetmap.org/way/199356079",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhMMY2V9AIogngOmepzxF4PXEEWSZpfPUpnPOzt_8cJBvHIIcjN3gbq_Ov236eAnZ4WCcysljAfoQfyQ_DyuSJcwNkJOrs_Z59TA48tKDY-XgA1I3v-pepOM0IDG48923-05RMg=w436-h240-k-no",
+    "credit": [
+      "Google Maps",
+      "Neerakatte spillway",
+      "https://www.google.com/maps/place/Sagar+Power+Project,+Neerakatte/@12.8546192,75.3243128,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba4b8b14f07cf07:0x368ceedcf50e77cf!8m2!3d12.8546192!4d75.3243128!16s%2Fg%2F1yhbjs_kx"
+    ],
+    "photoCaption": "Neerakatte spillway"
   },
   {
     "id": 92,
@@ -1165,7 +1309,14 @@
     "category": "rivers",
     "description": "The Belthangady river corridor below the Western Ghats.",
     "map": "https://www.google.com/maps/search/?api=1&query=Beltangadi+River%2C+Navoor%2C+Belthangady%2C+Karnataka",
-    "source": "https://www.openstreetmap.org/way/236867880"
+    "source": "https://www.openstreetmap.org/way/236867880",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wjcr2JBjdHu8dMyFEYpia-tRd1JTobHjwStiOqIU8eN7FQzqSmXseVUxB2d1s4YpnPPXUEYU0mE0lHg3rpgYv1TKME2SCZQrnz1C9e84mMJXeU9XCCJ3gQM_IPQPvLRcKpTVQVN=w408-h306-k-no",
+    "credit": [
+      "Google Maps",
+      "River view from Belthangady Bridge",
+      "https://www.google.com/maps/place/Belthangady+Bridge/@12.9926125,75.2858362,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba4b6f089d930c7:0x7d25125f8060d1dc!8m2!3d12.9926125!4d75.2858362!16s%2Fg%2F11f0l2733m"
+    ],
+    "photoCaption": "River view from Belthangady Bridge"
   },
   {
     "id": 93,
@@ -1174,7 +1325,14 @@
     "category": "rivers",
     "description": "A stream in the wooded Aniyuru valley.",
     "map": "https://www.google.com/maps/search/?api=1&query=Aniyuru+Hole%2C+Aniyuru%2C+Belthangady%2C+Karnataka",
-    "source": "https://www.openstreetmap.org/way/404459664"
+    "source": "https://www.openstreetmap.org/way/404459664",
+    "image": "https://media.assettype.com/vijayavani-media%2Fimport%2Fcdn.vvimgs.com%2Fwp-content%2Fuploads%2F2025%2F07%2FNew-Project-10-4.webp?w=480&auto=format%2Ccompress&fit=max",
+    "credit": [
+      "Vijayavani",
+      "Aniyuru stream at the Parpala check dam",
+      "https://www.vijayavani.net/district/parpala-kindi-dam-in-danger"
+    ],
+    "photoCaption": "Aniyuru stream at the Parpala check dam"
   },
   {
     "id": 94,
@@ -1183,7 +1341,15 @@
     "category": "rivers",
     "description": "The stream feeding Bandaje Arbi Falls.",
     "map": "https://www.google.com/maps/search/?api=1&query=Bandaje+Hole%2C+Bandaje%2C+Belthangady%2C+Karnataka",
-    "source": "https://www.openstreetmap.org/way/404535984"
+    "source": "https://www.openstreetmap.org/way/404535984",
+    "image": "/images/bandaje.jpg",
+    "credit": [
+      "Sumesh Always",
+      "Public domain",
+      "https://commons.wikimedia.org/wiki/File:Bandaje_falls.jpg",
+      ""
+    ],
+    "photoCaption": "Bandaje stream at the waterfall"
   },
   {
     "id": 95,
@@ -1192,7 +1358,14 @@
     "category": "rivers",
     "description": "A forest watercourse on the Shiradi side of the taluk.",
     "map": "https://www.google.com/maps/search/?api=1&query=Kempuhole%2C+Shiradi+foothills%2C+Belthangady%2C+Karnataka",
-    "source": "https://www.openstreetmap.org/way/404535985"
+    "source": "https://www.openstreetmap.org/way/404535985",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WiW5IQzHh4_cxFnWF1V7Ab7SmGyqqa8-Zev7SoSkCRZVXQM3vSAiy-lr7zGahZmvL6VmTrq2AYPY-jPM0cpX3tqYCeQygiKAQcYQ0R37hFPKheE9hR3ZU3zW3IiHLxIXW5Emit4=w408-h725-k-no",
+    "credit": [
+      "Google Maps",
+      "River valley at Kempuhole Dam",
+      "https://www.google.com/maps/place/Kempuhole+Dam/@12.8417799,75.6777284,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba4dfeb77619091:0xe51dbc1d30433b73!8m2!3d12.8417799!4d75.6777284!16s%2Fg%2F11j03zpx_5"
+    ],
+    "photoCaption": "River valley at Kempuhole Dam"
   },
   {
     "id": 96,
@@ -1201,7 +1374,14 @@
     "category": "rivers",
     "description": "Also spelled Mrityunjaya, this river runs through the Mundaje area.",
     "map": "https://www.google.com/maps/search/?api=1&query=Mrutyunjaya+River%2C+Kalamanja%2C+Belthangady%2C+Karnataka",
-    "source": "https://www.openstreetmap.org/way/404535987"
+    "source": "https://www.openstreetmap.org/way/404535987",
+    "image": "https://headlinekarnataka.com/img/news/news_display_image_1621961909.jpeg",
+    "credit": [
+      "Headline Karnataka",
+      "Mrityunjaya River in flood",
+      "https://headlinekarnataka.com/news/mangalore/5269/Belthangady-Mrityunjaya-river-overflows-Pickup-pan-submerged-in-water"
+    ],
+    "photoCaption": "Mrityunjaya River in flood"
   },
   {
     "id": 97,
@@ -1358,13 +1538,13 @@
     "description": "Government high school in the Ujire village education directory.",
     "map": "https://www.google.com/maps/search/?api=1&query=DKZP+Government+High+School%2C+Badanaje%2C+Badanaje%2C+Ujire%2C+Belthangady%2C+Karnataka",
     "source": "https://karnatakainfo.com/dakshina-kannada/belthangady/ujre-belthangady-dakshina-kannada/",
-    "image": "/images/places/108.webp",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wi8BZjGLe5Xi2b0yttXceqFYS_3IpmcAK9rpQ4PlR2ATRDx0sWrpSUVk0uLIp4Dvl_abcsH2t_PewuFC7QOfh7gIkoFMnBGkkbUmLWfgsc16-p1uJs2nYq3yWq0CUre5L8F3Gw=w493-h240-k-no",
     "credit": [
-      "Suddi Udaya",
-      "School health awareness programme",
-      "https://suddiudaya.com/2026/08/03/%E0%B2%AC%E0%B2%A6%E0%B2%A8%E0%B2%BE%E0%B2%9C%E0%B3%86-%E0%B2%B8%E0%B2%B0%E0%B2%95%E0%B2%BE%E0%B2%B0%E0%B2%BF-%E0%B2%AA%E0%B3%8D%E0%B2%B0%E0%B3%8C%E0%B2%A2-%E0%B2%B6%E0%B2%BE%E0%B2%B2%E0%B3%86-2/"
+      "Google Maps",
+      "High school building",
+      "https://www.google.com/maps/search/Goverment%20High%20School%20Badanaje%20Ujire/"
     ],
-    "photoCaption": "School health awareness programme"
+    "photoCaption": "High school building"
   },
   {
     "id": 109,
@@ -1373,7 +1553,9 @@
     "category": "education",
     "description": "Government high school in the Ujire village education directory.",
     "map": "https://www.google.com/maps/search/?api=1&query=DKZP+Government+High+School%2C+Halepete%2C+Halepete%2C+Ujire%2C+Belthangady%2C+Karnataka",
-    "source": "https://karnatakainfo.com/dakshina-kannada/belthangady/ujre-belthangady-dakshina-kannada/"
+    "source": "https://karnatakainfo.com/dakshina-kannada/belthangady/ujre-belthangady-dakshina-kannada/",
+    "panorama": "https://www.google.com/maps/embed?pb=!4v1797579411954!6m8!1m7!1sDJ4HiHw5u0fy1bg6_y_8Ew!2m2!1d12.997994031503062!2d75.31946193852107!3f207.6025!4f0!5f0.7820865974627469",
+    "photoCaption": "Street View · Halepete, Ujire"
   },
   {
     "id": 110,
@@ -1382,14 +1564,7 @@
     "category": "education",
     "description": "Government higher primary school in the Ujire village education directory.",
     "map": "https://www.google.com/maps/search/?api=1&query=DKZP+Government+Higher+Primary+School%2C+Dompadapalke%2C+Dompadapalke%2C+Ujire%2C+Belthangady%2C+Karnataka",
-    "source": "https://karnatakainfo.com/dakshina-kannada/belthangady/ujre-belthangady-dakshina-kannada/",
-    "image": "/images/places/110.webp",
-    "credit": [
-      "Suddi Udaya",
-      "Pratibha Karanji at the school",
-      "https://suddiudaya.com/2024/09/17/%E0%B2%A6%E0%B3%8A%E0%B2%82%E0%B2%AA%E0%B2%A6%E0%B2%AA%E0%B2%B2%E0%B3%8D%E0%B2%95%E0%B3%86-%E0%B2%B8-%E0%B2%B9%E0%B2%BF-%E0%B2%AA%E0%B3%8D%E0%B2%B0%E0%B2%BE-%E0%B2%B6%E0%B2%BE%E0%B2%B2%E0%B3%86/"
-    ],
-    "photoCaption": "Pratibha Karanji at the school"
+    "source": "https://karnatakainfo.com/dakshina-kannada/belthangady/ujre-belthangady-dakshina-kannada/"
   },
   {
     "id": 111,
@@ -1399,13 +1574,8 @@
     "description": "Government higher primary school in the Ujire village education directory.",
     "map": "https://www.google.com/maps/search/?api=1&query=DKZP+Government+Higher+Primary+School%2C+Guripalla%2C+Guripalla%2C+Ujire%2C+Belthangady%2C+Karnataka",
     "source": "https://karnatakainfo.com/dakshina-kannada/belthangady/ujre-belthangady-dakshina-kannada/",
-    "image": "/images/places/111.webp",
-    "credit": [
-      "V4 News",
-      "NSS camp inauguration at Guripalla school",
-      "https://v4news.com/sdm-ujire-101/"
-    ],
-    "photoCaption": "NSS camp inauguration at Guripalla school"
+    "panorama": "https://www.google.com/maps/embed?pb=!4v1797579410629!6m8!1m7!1sqv2dY6Q_6P-MY2MD5zo6SQ!2m2!1d13.02132163305677!2d75.34552885773648!3f276.4034!4f0!5f0.7820865974627469",
+    "photoCaption": "Street View · Guripalla, Ujire"
   },
   {
     "id": 112,
@@ -1415,13 +1585,13 @@
     "description": "Government higher primary school in the Ujire village education directory.",
     "map": "https://www.google.com/maps/search/?api=1&query=DKZP+Government+Higher+Primary+School%2C+Halepete%2C+Halepete%2C+Ujire%2C+Belthangady%2C+Karnataka",
     "source": "https://karnatakainfo.com/dakshina-kannada/belthangady/ujre-belthangady-dakshina-kannada/",
-    "image": "/images/places/112.webp",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhSH3Tbjn28CiwXZIKEUyhzzUDJqGS_BO9CSl0ZP2Ynkvc9UgNmW6oJ1a9J5C24NC6KbTbq_ul3hAuys-gkxjN19gx7do30oDkSZ4YLWih7mFV-urTDWKAmkgkYjyx4BO5yuSPNZg=w408-h306-k-no",
     "credit": [
-      "Suddi Udaya",
-      "School courtyard during a visit",
-      "https://suddiudaya.com/2024/03/14/%E0%B2%89%E0%B2%9C%E0%B2%BF%E0%B2%B0%E0%B3%86-%E0%B2%B9%E0%B2%B3%E0%B3%87%E0%B2%AA%E0%B3%87%E0%B2%9F%E0%B3%86-%E0%B2%B8%E0%B2%B0%E0%B3%8D%E0%B2%95%E0%B2%BE%E0%B2%B0%E0%B2%BF-%E0%B2%B9%E0%B2%BF/"
+      "Google Maps",
+      "Primary school courtyard",
+      "https://www.google.com/maps/place/Government+Primary+School,+Halepete/@12.9975955,75.317266,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba4b64767bfcfff:0x15608d680f40e495!8m2!3d12.9975955!4d75.317266!16s%2Fg%2F1hhgtrzcv"
     ],
-    "photoCaption": "School courtyard during a visit"
+    "photoCaption": "Primary school courtyard"
   },
   {
     "id": 113,
@@ -1431,13 +1601,13 @@
     "description": "Government higher primary school in the Ujire village education directory.",
     "map": "https://www.google.com/maps/search/?api=1&query=DKZP+Government+Higher+Primary+School%2C+Mundathody+Perla%2C+Mundathody+Perla%2C+Ujire%2C+Belthangady%2C+Karnataka",
     "source": "https://karnatakainfo.com/dakshina-kannada/belthangady/ujre-belthangady-dakshina-kannada/",
-    "image": "/images/places/113.webp",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wi-_7LshXOcsXOIKql4FJ7541oSJszW9RHX7G15xHdhBUg2CqJJ5r-8E4ykq6pgu5NWKHqhRdJ39tLXx6YRrtE2Hsak5OON4CxgnXLYxGvJqnujSj_FguWxNfGp5iRJ6_yABA8t=w426-h240-k-no",
     "credit": [
-      "Suddi Belthangady",
-      "Independence Day in the school grounds",
-      "https://belthangady.suddinews.com/archives/836546"
+      "Google Maps",
+      "School grounds",
+      "https://www.google.com/maps/place/Government+Primary+School,+Sarkari+Prathamika+Shale+Mundathodi/@12.9797772,75.3341343,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba4b70954720241:0x4660ca0173ee171!8m2!3d12.9797772!4d75.3341343!16s%2Fg%2F11k5r3n580"
     ],
-    "photoCaption": "Independence Day in the school grounds"
+    "photoCaption": "School grounds"
   },
   {
     "id": 114,
@@ -1446,7 +1616,9 @@
     "category": "education",
     "description": "Government lower primary school in the Ujire village education directory.",
     "map": "https://www.google.com/maps/search/?api=1&query=DKZP+Government+Lower+Primary+School%2C+Atthaje%2C+Atthaje%2C+Ujire%2C+Belthangady%2C+Karnataka",
-    "source": "https://karnatakainfo.com/dakshina-kannada/belthangady/ujre-belthangady-dakshina-kannada/"
+    "source": "https://karnatakainfo.com/dakshina-kannada/belthangady/ujre-belthangady-dakshina-kannada/",
+    "panorama": "https://www.google.com/maps/embed?pb=!4v1797579424083!6m8!1m7!1sGau0GG_n1-HUCXidOgmj0w!2m2!1d13.005478035309928!2d75.31782933336254!3f96.50049!4f0!5f0.7820865974627469",
+    "photoCaption": "Street View · Atthaje, Ujire"
   },
   {
     "id": 115,
@@ -1455,7 +1627,14 @@
     "category": "education",
     "description": "Government lower primary school in the Ujire village education directory.",
     "map": "https://www.google.com/maps/search/?api=1&query=DKZP+Government+Lower+Primary+School%2C+Gandhinagara%2C+Gandhinagara%2C+Ujire%2C+Belthangady%2C+Karnataka",
-    "source": "https://karnatakainfo.com/dakshina-kannada/belthangady/ujre-belthangady-dakshina-kannada/"
+    "source": "https://karnatakainfo.com/dakshina-kannada/belthangady/ujre-belthangady-dakshina-kannada/",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Whyfp_jnV8t_TP6x0hUzjUT2s0ucvp3dRWkbymr8YXQ3nMZayJ6NpMS7GcpkKxZIlAmEqvwBKjsT9tA9sxBXjgCMAzNG_uv6S8G9SA70ZoADVDWF6Om9gTL1gVMUJ78y3wTAye4=w535-h240-k-no",
+    "credit": [
+      "Google Maps",
+      "School building",
+      "https://www.google.com/maps/place/GANDINAGARA+SCHOOL/@12.9900625,75.3133125,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba4b7b7a039298b:0xaa1a521d7efdba28!8m2!3d12.9900625!4d75.3133125!16s%2Fg%2F11rz3sy_nb"
+    ],
+    "photoCaption": "School building"
   },
   {
     "id": 116,
@@ -1464,7 +1643,14 @@
     "category": "temples",
     "description": "Local shrine listed under PIN 574228. Check the linked directory for the village location before travelling.",
     "map": "https://www.google.com/maps/search/?api=1&query=Nidigal+Sri+Mahaganapati+Temple%2C+Nidigal%2C+Belthangady%2C+Karnataka",
-    "source": "https://hindutemplemap.com/temples/nidigal-sri-mahaganapati-temple-beltangadi"
+    "source": "https://hindutemplemap.com/temples/nidigal-sri-mahaganapati-temple-beltangadi",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WiTLHG2xBcNyGOuaYtcq2t3Bm35fpA6sGNbqUl6LDMheOeHyxSHfJnmuYMQOPt-Hi-5y7PUYyE7ecgqO9_pk5c0yPT9C6I3EvDoB-zmrZh1-7mWtCrdKqO_DTiSobDpYpFEOdbj=w435-h240-k-no",
+    "credit": [
+      "Google Maps",
+      "Temple exterior",
+      "https://www.google.com/maps/place/Sri+Mahaganapati+Temple,+Nidigal/@13.011047,75.3529418,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba4c9e8a0647c45:0x16d93f1ece94d5a3!8m2!3d13.011047!4d75.3529418!16s%2Fg%2F11byl0sytj"
+    ],
+    "photoCaption": "Temple exterior"
   },
   {
     "id": 117,
@@ -1473,7 +1659,14 @@
     "category": "temples",
     "description": "Local shrine listed under PIN 574214. Check the linked directory for the village location before travelling.",
     "map": "https://www.google.com/maps/search/?api=1&query=Shree+Gopalakrishna+Temple%2C+Belthangady%2C+Belthangady%2C+Karnataka",
-    "source": "https://hindutemplemap.com/temples/shree-gopalakrishna-temple-beltangadi"
+    "source": "https://hindutemplemap.com/temples/shree-gopalakrishna-temple-beltangadi",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wj7UEv7oCgjMMKLFVxWfTcvT0aSZ4FSCwmKZ3_i7ZIcOVHg5fWCEHcKV9_521tdRJlrDKkbOBZTPVRUwB3TnLlwjGuwrk6SGh1Bw3hUBjjPRhmeKTmz-Wmn6RCgbfjY6DdNgKkx=w360-h202-k-no",
+    "credit": [
+      "Google Maps",
+      "Temple exterior in Navooru",
+      "https://www.google.com/maps/place/Shree+Gopalakrishna+Temple+Navooru/@13.0611902,75.3273528,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba4b5907c021cc7:0xd4bbfaaf4a5fa55a!8m2!3d13.0611902!4d75.3273528!16s%2Fg%2F11cjp7y1vg"
+    ],
+    "photoCaption": "Temple exterior in Navooru"
   },
   {
     "id": 118,
@@ -1482,7 +1675,14 @@
     "category": "temples",
     "description": "Local shrine listed under PIN 574214. Check the linked directory for the village location before travelling.",
     "map": "https://www.google.com/maps/search/?api=1&query=Shri+Durga+Kalikamba+Temple%2C+Belthangady%2C+Belthangady%2C+Karnataka",
-    "source": "https://hindutemplemap.com/temples/shri-durga-kalikamba-temple-beltangadi-taluk"
+    "source": "https://hindutemplemap.com/temples/shri-durga-kalikamba-temple-beltangadi-taluk",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgNVSAMqJSV0uik26JpMq-wVZ_sNfWPKMXO_VICZ1VvNT220g1eiY1Mr65EEa1kb-U_ChMcM22HnJdPg1M5vHdEWN6oiwfFgpz1K9qpIYLKx9RUPXXD_GaXZkOOE4EZmbUS-Es=w408-h725-k-no",
+    "credit": [
+      "Google Maps",
+      "Shrine at Kalibetta",
+      "https://www.google.com/maps/@13.0427107,75.2675056,3a,75y,90t/data=!3m8!1e5!3m6!1sCIHM0ogKEICAgICCoIuMBQ!2e10!3e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgrass-cs%2FAL4_8WgNVSAMqJSV0uik26JpMq-wVZ_sNfWPKMXO_VICZ1VvNT220g1eiY1Mr65EEa1kb-U_ChMcM22HnJdPg1M5vHdEWN6oiwfFgpz1K9qpIYLKx9RUPXXD_GaXZkOOE4EZmbUS-Es%3Dw86-h153-k-no!7i480!8i854"
+    ],
+    "photoCaption": "Shrine at Kalibetta"
   },
   {
     "id": 119,
@@ -1491,7 +1691,14 @@
     "category": "temples",
     "description": "Local shrine listed under PIN 574224. Check the linked directory for the village location before travelling.",
     "map": "https://www.google.com/maps/search/?api=1&query=Shri+Krishna+Bhajana+Mandir%2C+Madanthyar+area%2C+Belthangady%2C+Karnataka",
-    "source": "https://hindutemplemap.com/temples/shri-krishna-bhajana-mandir-beltangadi"
+    "source": "https://hindutemplemap.com/temples/shri-krishna-bhajana-mandir-beltangadi",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wj3Cx_03EI0-VLYcgT2rLUleHfiu36SU6BSNwU9d6x6rnng2keDQPeHsOJ_Pxaxs1rLjxhRly93NR4Ub4hNLsyYZf-WkGrmVrrHq8ikcEeHRqEedjIQ2JMEb5JGFQ4t2GXErckUmw=w408-h906-k-no",
+    "credit": [
+      "Google Maps",
+      "Bhajana Mandira, Panakaje",
+      "https://www.google.com/maps/place/Shri+Krishna+Bhajana,+Mandira+,+Krishna+Nagara,+Panakaje/data=!4m7!3m6!1s0x3ba4b0eddc917cdf:0x431c3b3db9a58344!8m2!3d12.9589262!4d75.2148884!16s%2Fg%2F1q2whbc4s!19sChIJ33yR3O2wpDsRRIOluT07HEM"
+    ],
+    "photoCaption": "Bhajana Mandira, Panakaje"
   },
   {
     "id": 120,
@@ -1501,13 +1708,13 @@
     "description": "Local shrine listed under PIN 574233. Check the linked directory for the village location before travelling.",
     "map": "https://www.google.com/maps/search/?api=1&query=Sri+Gopalakrishna+Temple%2C+Punjalakatte%2C+Punjalakatte%2C+Belthangady%2C+Karnataka",
     "source": "https://hindutemplemap.com/temples/sri-gopalakrishna-temple-punjalakatte-beltangadi",
-    "image": "/images/places/120.webp",
+    "image": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4GK6Tf1x9CyreiL34QlUY4WBZOmYp3kOAy06oHOLqBFBX9ipFa0sXeA3ufDSyj0XvtdJ06Wd_nUM_YRGeINdCWt5_EmrRX5hm93QswCVqYzIuDuSlahjpHlp71FzDInM1EsTU=w224-h398-k-no",
     "credit": [
-      "Suddi Udaya",
-      "Puja inside the Punjalakatte temple",
-      "https://suddiudaya.com/2024/01/22/%E0%B2%AA%E0%B3%81%E0%B2%82%E0%B2%9C%E0%B2%BE%E0%B2%B2%E0%B2%95%E0%B2%9F%E0%B3%8D%E0%B2%9F%E0%B3%86-%E0%B2%B6%E0%B3%8D%E0%B2%B0%E0%B3%80-%E0%B2%97%E0%B3%8B%E0%B2%AA%E0%B2%BE%E0%B2%B2%E0%B2%95/"
+      "Google Maps",
+      "Temple entrance",
+      "https://www.google.com/maps/place/Shree+Gopalakrishna+Temple,+Punjalakatte/@12.9501209,75.1692493,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba4b01634e5c6cf:0x181725cbc400d868!8m2!3d12.9501209!4d75.1692493!16s%2Fg%2F11dybj9d5y"
     ],
-    "photoCaption": "Puja inside the Punjalakatte temple"
+    "photoCaption": "Temple entrance"
   },
   {
     "id": 121,
@@ -1517,13 +1724,13 @@
     "description": "Local shrine listed under PIN 574214. Check the linked directory for the village location before travelling.",
     "map": "https://www.google.com/maps/search/?api=1&query=Sri+Venkataramana+Temple%2C+Belthangady%2C+Belthangady%2C+Karnataka",
     "source": "https://hindutemplemap.com/temples/sri-venkataramana-temple-beltangadi",
-    "image": "/images/places/121.webp",
+    "image": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7OxI70coif9AlPIW53m990j2ZtHFGxJJvbCkDTLKCdLXEOrLCTMn3obs6XszCe8dlsooXHbhzykYcguawwpL9Y05bhoBRSWWKYgNaOAXZ4tgQHiUQ4UtYTCLUmMYsYhrbOcOU=w397-h298-k-no",
     "credit": [
-      "Suddi Udaya",
-      "Special puja at Laila",
-      "https://suddiudaya.com/2026/09/17/%E0%B2%AA%E0%B3%8D%E0%B2%B0%E0%B2%A7%E0%B2%BE%E0%B2%A8%E0%B2%BF-%E0%B2%A8%E0%B2%B0%E0%B3%87%E0%B2%82%E0%B2%A6%E0%B3%8D%E0%B2%B0-%E0%B2%AE%E0%B3%8B%E0%B2%A6%E0%B2%BF%E0%B2%9C%E0%B3%80%E0%B2%AF-2/"
+      "Google Maps",
+      "Temple façade at Laila",
+      "https://www.google.com/maps/place/Sri+Venkataramana+Temple/@12.9934125,75.2891406,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba4b6f735eedfd3:0x990a05e4f3aabdfb!8m2!3d12.9934125!4d75.2891406!16s%2Fg%2F1hf332bsj"
     ],
-    "photoCaption": "Special puja at Laila"
+    "photoCaption": "Temple façade at Laila"
   },
   {
     "id": 122,
@@ -1542,13 +1749,13 @@
     "description": "Local shrine listed under PIN 574326. Check the linked directory for the village location before travelling.",
     "map": "https://www.google.com/maps/search/?api=1&query=Bandaru+Chamundeswari+Temple%2C+Bandaru%2C+Belthangady%2C+Karnataka",
     "source": "https://hindutemplemap.com/temples/bandaru-chamundeswari-temple-beltangadi-taluk",
-    "image": "/images/places/123.webp",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgC2kEck2ql-2pTCGW7vLDh8SmppTXRIqboYUuSVk6IOULCYVG4VTju05WwIQ9ARe0_SMWoN7wBJ78DaMm356s2zHj0kqnAp32hemn_fV4b4DOeF8Ihdq4RUIIZXy-AF61QAvc=w408-h306-k-no",
     "credit": [
-      "Suddi Udaya",
-      "Janmashtami celebrations at Munduru",
-      "https://suddiudaya.com/2024/08/28/%E0%B2%AC%E0%B2%82%E0%B2%A6%E0%B2%BE%E0%B2%B0%E0%B3%81-%E0%B2%B6%E0%B3%8D%E0%B2%B0%E0%B3%80-%E0%B2%95%E0%B3%83%E0%B2%B7%E0%B3%8D%E0%B2%A3-%E0%B2%9C%E0%B2%A8%E0%B3%8D%E0%B2%AE%E0%B2%BE%E0%B2%B7/"
+      "Google Maps",
+      "Mundoor temple entrance",
+      "https://www.google.com/maps/place/Chaamundeshwari+Temple,+Mundoor/data=!4m7!3m6!1s0x3ba4b851f98007a3:0x11326f59d0e1112e!8m2!3d12.9021466!4d75.301041!16s%2Fg%2F11c563wyz3!19sChIJoweA-VG4pDsRLhHh0FlvMhE"
     ],
-    "photoCaption": "Janmashtami celebrations at Munduru"
+    "photoCaption": "Mundoor temple entrance"
   },
   {
     "id": 124,
@@ -1557,7 +1764,14 @@
     "category": "temples",
     "description": "Local shrine listed under PIN 574217. Check the linked directory for the village location before travelling.",
     "map": "https://www.google.com/maps/search/?api=1&query=Durgaparameshwari+Temple%2C+Belthangady+taluk%2C+Belthangady%2C+Karnataka",
-    "source": "https://hindutemplemap.com/temples/durgaparameshwari-temple-beltangadi"
+    "source": "https://hindutemplemap.com/temples/durgaparameshwari-temple-beltangadi",
+    "image": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb60Ll3NGsMX0XkXnCIkdYpMiZj6cnNEoadSjXwdSmCBA9uQLURfbxslaClZGZTi2HPq-sRyMYKJsaHfIjaW5SaRSA1t6lwxgdvU3zyXJdHuuDtGtMCAQnRcza2c9Lxi8kz6-bM=w441-h298-k-no",
+    "credit": [
+      "Google Maps",
+      "Nala temple exterior",
+      "https://www.google.com/maps/place/%E0%B2%A8%E0%B2%BE%E0%B2%B3+%E0%B2%B6%E0%B3%8D%E0%B2%B0%E0%B3%80+%E0%B2%A6%E0%B3%81%E0%B2%B0%E0%B3%8D%E0%B2%97%E0%B2%BE+%E0%B2%AA%E0%B2%B0%E0%B2%AE%E0%B3%87%E0%B2%B6%E0%B3%8D%E0%B2%B5%E0%B2%B0%E0%B2%BF+%E0%B2%A6%E0%B3%87%E0%B2%B5%E0%B2%B8%E0%B3%8D%E0%B2%A5%E0%B2%BE%E0%B2%A8/data=!4m7!3m6!1s0x3ba4b759daf590ad:0x8ddcfb57ad021654!8m2!3d12.9376446!4d75.2603743!16s%2Fg%2F1hhgx6pxp!19sChIJrZD12lm3pDsRVBYCrVf73I0"
+    ],
+    "photoCaption": "Nala temple exterior"
   },
   {
     "id": 125,
@@ -1581,7 +1795,14 @@
     "category": "temples",
     "description": "Local shrine listed under PIN 574214. Check the linked directory for the village location before travelling.",
     "map": "https://www.google.com/maps/search/?api=1&query=Mahadeva+Deveshwara+Temple%2C+Belthangady%2C+Belthangady%2C+Karnataka",
-    "source": "https://hindutemplemap.com/temples/mahadeva-deveshwara-temple-beltangadi"
+    "source": "https://hindutemplemap.com/temples/mahadeva-deveshwara-temple-beltangadi",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgWVMVNQKH-5fDHof_s5WlqiJ9Rosk1_w1H8yy_Waxq9jOxtP0L5DYzvhjgmm9kvEdNUq52uE6cVgadhpskhsCp3JH4JyqGsKge2vD4lMGEj8wUmeDwdqIjrsVDa2D5xKZy0Ob2=w408-h306-k-no",
+    "credit": [
+      "Google Maps",
+      "Temple courtyard, Kajekaru",
+      "https://www.google.com/maps/place/Kajekaru+Shree+Mahadeva+Deveshwara+Temple,+Badaga+Kajekaru/@12.9095873,75.1735573,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba4babee010311d:0xa0cc24f71bf337fe!8m2!3d12.9095873!4d75.1735573!16s%2Fg%2F11ddxgplzm"
+    ],
+    "photoCaption": "Temple courtyard, Kajekaru"
   },
   {
     "id": 127,
@@ -1590,7 +1811,14 @@
     "category": "temples",
     "description": "Local shrine listed under PIN 574236. Check the linked directory for the village location before travelling.",
     "map": "https://www.google.com/maps/search/?api=1&query=Panchalingeshwara+Temple%2C+Belthangady+taluk%2C+Belthangady%2C+Karnataka",
-    "source": "https://hindutemplemap.com/temples/panchalingeshwara-temple-beltangadi"
+    "source": "https://hindutemplemap.com/temples/panchalingeshwara-temple-beltangadi",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgOdrZPGHtBI_XTXB9kgRVPqVPC3oFx_FM_sBxoQS-tmADCbE6RCr7gBrbrW3hkEPZyQY6nshc4f1bEcrqWnlcL-y6CGrbi4DXyYkXlqpSvkh1mjAc5c3bLg0ahM1oSsxf78meAuQ=w408-h306-k-no",
+    "credit": [
+      "Google Maps",
+      "Temple portico, Kashipatna",
+      "https://www.google.com/maps/place/Kela+Shri+Panchalingeshwara+Temple+-+%28Kashipatna%29/data=!4m7!3m6!1s0x3ba4ad076ace5975:0x5fde0111d5c9ecde!8m2!3d13.0617263!4d75.1152525!16s%2Fg%2F11fz9jbkr2!19sChIJdVnOagetpDsR3uzJ1REB3l8"
+    ],
+    "photoCaption": "Temple portico, Kashipatna"
   },
   {
     "id": 128,
@@ -1599,7 +1827,14 @@
     "category": "temples",
     "description": "Local shrine listed under PIN 574229. Check the linked directory for the village location before travelling.",
     "map": "https://www.google.com/maps/search/?api=1&query=Rakteshwari+and+Parivaara+Daivagala+Daivasthana%2C+Belthangady+taluk%2C+Belthangady%2C+Karnataka",
-    "source": "https://hindutemplemap.com/temples/rakteshwari-and-parivaara-daivagala-daivasthana-beltangadi"
+    "source": "https://hindutemplemap.com/temples/rakteshwari-and-parivaara-daivagala-daivasthana-beltangadi",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WjBeynmsncMSsYT-kTNi8f4gswWKdqDJUAwDMttlQeTwW4vV3gz_Sta3SMtokf1_pvGOBfi_4AHfYsPmdJ2EkLcZXHHS8-cSzYannFZISeLsk8V3cjgebd8OMmqUSQaoR2aEVQ3=w408-h272-k-no",
+    "credit": [
+      "Google Maps",
+      "Maavinakatte shrine",
+      "https://www.google.com/maps/search/Rakteshwari%20and%20Parivaara%20Daivagala%20Daivasthana%20Belthangady%20taluk%2C%20Karnataka/"
+    ],
+    "photoCaption": "Maavinakatte shrine"
   },
   {
     "id": 129,
@@ -1609,13 +1844,13 @@
     "description": "Local shrine listed under PIN 574224. Check the linked directory for the village location before travelling.",
     "map": "https://www.google.com/maps/search/?api=1&query=Sri+Anantheshwara+Temple%2C+Ballamanja%2C+Ballamanja%2C+Belthangady%2C+Karnataka",
     "source": "https://hindutemplemap.com/temples/sri-anantheshwara-temple-beltangadi",
-    "image": "/images/places/129.webp",
+    "image": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6Rd8KZiM-kobBW6AwNByfnmyvENquWWxGqMHN0DW6Uw_LCxJjyHBUZlaGUbCYkdKiqr25UcBanFDpS9hom3AkjDnUc8HGp6NjtZCbIGidJKhVIOrwSsI8us-dVyZR9NDRC-r1i=w529-h298-k-no",
     "credit": [
-      "Suddi Udaya",
-      "Shashti festival procession at Ballamanja",
-      "https://suddiudaya.com/2023/12/18/shashti-mahotsava-maharathotsava-in-the-presence-of-vallamanja-sri-anantheshwara-swami/"
+      "Google Maps",
+      "Temple hall at Ballamanja",
+      "https://www.google.com/maps/place/Mahathobhara+Shri+Anantheshwara+Swamy+Temple/@12.9350453,75.2121219,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba4b0833cb5a0e1:0x388e8b6b60aa646e!8m2!3d12.9350453!4d75.2121219!16s%2Fg%2F1thl3vzx"
     ],
-    "photoCaption": "Shashti festival procession at Ballamanja"
+    "photoCaption": "Temple hall at Ballamanja"
   },
   {
     "id": 130,
@@ -1624,7 +1859,14 @@
     "category": "temples",
     "description": "Local shrine listed under PIN 574228. Check the linked directory for the village location before travelling.",
     "map": "https://www.google.com/maps/search/?api=1&query=Sri+Raktheswari+Devasthana%2C+Belthangady+taluk%2C+Belthangady%2C+Karnataka",
-    "source": "https://hindutemplemap.com/temples/sri-raktheswari-devasthana-beltangadi"
+    "source": "https://hindutemplemap.com/temples/sri-raktheswari-devasthana-beltangadi",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WixBFBb8Z1vbO7ya9-HWrbeafjJ67KXKIKvszUUKs7mb01fJSxDMbO7jWpDNZ0eAiWYwMzyqSHfOsgt_-w58Q8N1CI2S8m4_Z1fLpUGJKLMBsKWP2n0PGQ__iMrF-_akQQ5duM=w408-h306-k-no",
+    "credit": [
+      "Google Maps",
+      "Temple at Dhombettu",
+      "https://www.google.com/maps/place/Sri+Raktheswari+Devasthana/data=!4m7!3m6!1s0x3ba4ca2914816781:0xba4d9c1e7bd582b1!8m2!3d13.0343908!4d75.3802047!16s%2Fg%2F11c30qhtyn!19sChIJgWeBFCnKpDsRsYLVex6cTbo"
+    ],
+    "photoCaption": "Temple at Dhombettu"
   },
   {
     "id": 131,
@@ -1633,7 +1875,14 @@
     "category": "temples",
     "description": "Local shrine listed under PIN 574228. Check the linked directory for the village location before travelling.",
     "map": "https://www.google.com/maps/search/?api=1&query=Sri+Sanyasikatte+Parashurama+Temple%2C+Sanyasikatte%2C+Belthangady%2C+Karnataka",
-    "source": "https://hindutemplemap.com/temples/sri-sanyasikatte-parashurama-temple-beltangadi"
+    "source": "https://hindutemplemap.com/temples/sri-sanyasikatte-parashurama-temple-beltangadi",
+    "image": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6KK_MHBCa1F8CyneYH7wSVpfcE2aVoN52UQX9bIDsMZtdlYsWWXCK6WqIZeTDESeR7EJJhWSLR-M5zUuKVlMV9PTqmGKIIlMN_ttffdnDlY1L7ehMCb5IMwbvCpk59GXqoHeZI0oHUQXc=w530-h298-k-no",
+    "credit": [
+      "Google Maps",
+      "Temple gateway",
+      "https://www.google.com/maps/place/Sri+Sanyasikatte+Parashurama+temple/@13.0310128,75.3807987,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba4ca2a000e0d4d:0xd90cafb651fb82fd!8m2!3d13.0310128!4d75.3807987!16s%2Fg%2F1pzsjnx5h"
+    ],
+    "photoCaption": "Temple gateway"
   },
   {
     "id": 132,
@@ -1674,7 +1923,14 @@
     "category": "historical",
     "description": "The Kshetra’s traditional storehouse, included on its visitor circuit.",
     "source": "https://www.shridharmasthala.org/history/place-to-visit",
-    "map": "https://www.google.com/maps/search/?api=1&query=Jama+Ugrana+Dharmasthala"
+    "map": "https://www.google.com/maps/search/?api=1&query=Jama+Ugrana+Dharmasthala",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WiPeV4dEM2gPftFbI3eojaSvyC98dMAJsMDXeoMqUjsRLMrN_927OGCEiT0EgLrImHz6eD4s31DYpAMhkVMyfgBG5KOWilOB7PNOViHZG3KGtt6o7GDft7lgeYDgHfvFRXZNYHBj9O0Gro=w408-h408-k-no",
+    "credit": [
+      "Google Maps",
+      "Ugrana building",
+      "https://www.google.com/maps/search/Jama%20Ugrana%20Dharmasthala%2C%20Karnataka/"
+    ],
+    "photoCaption": "Ugrana building"
   },
   {
     "id": 135,
