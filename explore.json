@@ -1978,5 +1978,1246 @@
       "September 2024",
       "https://www.google.com/maps/@13.0090854,75.3173486,3a,75y,90t/data=!3m8!1e2!3m6!1sCIHM0ogKEICAgICngvWpCw!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgrass-cs%2FAL4_8WjjDi0xPzcya-mpQ8swu12vNKl3S6PJOip0FL0Ush4ujW7z1knKyY89aNhLx486IDGO0OCpf1ype5R5dVepBRIBJ1PtsVkWzRIsL69rBYUxu90x96RFR3tdljY8wq5SiyBBuL7b%3Dw86-h152-k-no!7i2268!8i4032"
     ]
+  },
+  {
+    "id": 185,
+    "category": "food",
+    "name": "7th Heaven Cake Shop",
+    "area": "Ujire",
+    "landmark": "College Road",
+    "description": "Cakes and desserts.",
+    "diet": "veg",
+    "map": "https://www.google.com/maps/place/7th+heaven+cake+shop+Ujire/data=!4m7!3m6!1s0x3ba4b7d574f4dd5d:0xf4f81c67530f640!8m2!3d12.9881139!4d75.3343739!16s%2Fg%2F11y34jp390!19sChIJXd30dNW3pDsRQPYwdcaBTw8",
+    "source": "https://indiarestros.com/r/7th-heaven-cake-shop-ujire-ujire-locality-sbk4s4ah9g",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WiG_zidm82mGdirSdRfw6N0LBmWQdcWfzq_r4mOl30nG-AorWV8AxLIgQStoFtAK8xg34P8pb5xcsMFR_3mRhQrOF17ffpe_S49IZdFdc30aLDw8MdHvyV2IQFhGnGDH4c7UUm1AMqWxXh6=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/7th+heaven+cake+shop+Ujire/data=!4m7!3m6!1s0x3ba4b7d574f4dd5d:0xf4f81c67530f640!8m2!3d12.9881139!4d75.3343739!16s%2Fg%2F11y34jp390!19sChIJXd30dNW3pDsRQPYwdcaBTw8"
+    ]
+  },
+  {
+    "id": 160,
+    "category": "food",
+    "name": "Akka Cafe",
+    "area": "Ujire",
+    "landmark": "Ujire town",
+    "description": "Small Indian eatery.",
+    "diet": "unknown",
+    "map": "https://www.google.com/maps/place/AKKA+CAFE/data=!4m7!3m6!1s0x3ba4b7006b183573:0x9423e46fd14a294f!8m2!3d12.995587!4d75.3330335!16s%2Fg%2F11xlm3z88x!19sChIJczUYawC3pDsRTylK0W_kI5Q"
+  },
+  {
+    "id": 206,
+    "category": "food",
+    "name": "Amma Canteen",
+    "area": "Ujire",
+    "landmark": "Ujire town centre",
+    "description": "Small vegetarian canteen.",
+    "diet": "veg",
+    "map": "https://www.google.com/maps/place/Amma+canteen+%E0%B2%85%E0%B2%AE%E0%B3%8D%E0%B2%AE+%E0%B2%95%E0%B3%8D%E0%B2%AF%E0%B2%BE%E0%B2%82%E0%B2%9F%E0%B2%BF%E0%B2%A8%E0%B3%8D/data=!4m7!3m6!1s0x3ba4b70027b91699:0x927d2825123816f4!8m2!3d12.9954743!4d75.3302786!16s%2Fg%2F11xgdd8y74!19sChIJmRa5JwC3pDsR9BY4EiUofZI",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wh0sBK6KckzrgoalR2-NjCTVQxxrDPg5ZnMWal0m7KpKrZ0w-2kJ5QhJ_Nz85ZOboh2GOLs8jBBFwy20vhxQKP1jvbD6n2qB_ObT7Qvke4MnqfDFxcbJyyqspoUtLH1dIee7YRn=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Amma+canteen+%E0%B2%85%E0%B2%AE%E0%B3%8D%E0%B2%AE+%E0%B2%95%E0%B3%8D%E0%B2%AF%E0%B2%BE%E0%B2%82%E0%B2%9F%E0%B2%BF%E0%B2%A8%E0%B3%8D/data=!4m7!3m6!1s0x3ba4b70027b91699:0x927d2825123816f4!8m2!3d12.9954743!4d75.3302786!16s%2Fg%2F11xgdd8y74!19sChIJmRa5JwC3pDsR9BY4EiUofZI"
+    ]
+  },
+  {
+    "id": 202,
+    "category": "food",
+    "name": "Arippady Mutt Lodge",
+    "area": "Ujire",
+    "landmark": "Ujire–Dharmasthala Road",
+    "description": "Lodging at Arippady Mutt.",
+    "diet": "stay",
+    "map": "https://www.google.com/maps/place/Arippady+Mutt+Lodge/data=!4m10!3m9!1s0x3ba4b62fe62dca4b:0x5a3087a1fd16514a!5m2!4m1!1i2!8m2!3d12.9925901!4d75.3307555!16s%2Fg%2F1ptz2p7_k!19sChIJS8ot5i-2pDsRSlEW_aGHMFo",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WiSCFuGKU1nP_S4AnFU23inGvT5RK-ZoCJsmpfK641L40Bn9bDnOGYn-aQqXMAXkdpm-ebwWdSHdI_OO4aFP5gU0C1hXM5rzoWFzee26Mq7ENiBS5E2p4jj5im7HhAhnrO0Ez2y=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Arippady+Mutt+Lodge/data=!4m10!3m9!1s0x3ba4b62fe62dca4b:0x5a3087a1fd16514a!5m2!4m1!1i2!8m2!3d12.9925901!4d75.3307555!16s%2Fg%2F1ptz2p7_k!19sChIJS8ot5i-2pDsRSlEW_aGHMFo"
+    ]
+  },
+  {
+    "id": 183,
+    "category": "food",
+    "name": "Bharathi Cold House",
+    "area": "Ujire",
+    "landmark": "Sudharshana Complex, Main Road",
+    "description": "Ice cream and cold drinks on the ground floor.",
+    "diet": "unknown",
+    "map": "https://www.google.com/maps/place/Bharathi+Cold+House/data=!4m7!3m6!1s0x3ba4b7000dd996c3:0xdcd13d6762700fd9!8m2!3d12.9954312!4d75.3299588!16s%2Fg%2F11xt8x_7_d!19sChIJw5bZDQC3pDsR2Q9wYmc90dw",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WjZT8hCAB_IZ4GVFHyiyA_ejuzPooPQNPbeS0h9WTFnQKr3poS0fHDzqt_fDmZzr43XwFd2YMgNRpnADnwRENTEPPAvWTPZ0OXI8L732yhFkuiST_ugktaPfAjZhStFaAMPavOySkbF0UwX=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Bharathi+Cold+House/data=!4m7!3m6!1s0x3ba4b7000dd996c3:0xdcd13d6762700fd9!8m2!3d12.9954312!4d75.3299588!16s%2Fg%2F11xt8x_7_d!19sChIJw5bZDQC3pDsR2Q9wYmc90dw"
+    ]
+  },
+  {
+    "id": 215,
+    "category": "food",
+    "name": "Biriyani Hut and Ice Cream Parlor",
+    "area": "Ujire",
+    "landmark": "Near Anugraha PU College, Charmadi Road",
+    "description": "Chicken biryani and ice cream.",
+    "diet": "nonveg",
+    "map": "https://www.google.com/maps/search/?api=1&query=Biriyani+Hut+and+Ice+Cream+Parlor%2C+Near+Anugraha+PU+College%2C+Charmadi+Road%2C+Ujire%2C+Karnataka+574240",
+    "listingOnly": true,
+    "source": "https://indiarestros.com/r/biriyani-hut-and-ice-cream-parlor-ujire-locality-mdts5y0aw2"
+  },
+  {
+    "id": 214,
+    "category": "food",
+    "name": "Biryani Adda",
+    "area": "Ujire",
+    "landmark": "Sourabha Arcade, College Road",
+    "description": "Biryani outlet.",
+    "diet": "unknown",
+    "map": "https://www.google.com/maps/search/?api=1&query=Biryani+Adda%2C+Sourabha+Arcade%2C+College+Road%2C+Ujire%2C+Karnataka+574240",
+    "listingOnly": true,
+    "source": "https://indiarestros.com/r/biryani-adda-ujire-locality-13fem38b98"
+  },
+  {
+    "id": 144,
+    "category": "food",
+    "name": "Bombay Dine",
+    "area": "Ujire",
+    "landmark": "Near SDM College",
+    "description": "Fast food, chicken dishes and milkshakes.",
+    "diet": "nonveg",
+    "map": "https://www.google.com/maps/place/Bombay+Dine/data=!4m7!3m6!1s0x3ba4b62c1d2f8dc7:0x8c408b03889407cd!8m2!3d12.9887269!4d75.3345914!16s%2Fg%2F11gfc0kh6l!19sChIJx40vHSy2pDsRzQeUiAOLQIw",
+    "source": "https://restaurant-guru.in/Bombay-Dine-India",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WisXngu9rqcoZ5hyTHt_I3s1qPdM6AFJW8w5cjQX9HJzgV74KKxqsc39zuP023y2hAUTMcJNZYRkUpCFhtkMtRPMh4ScWmuNRY6bhi0Q3YKHvHRnKxut1wnV1QqZJkAHSv4E0ru=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Bombay+Dine/data=!4m7!3m6!1s0x3ba4b62c1d2f8dc7:0x8c408b03889407cd!8m2!3d12.9887269!4d75.3345914!16s%2Fg%2F11gfc0kh6l!19sChIJx40vHSy2pDsRzQeUiAOLQIw"
+    ]
+  },
+  {
+    "id": 180,
+    "category": "food",
+    "name": "Café Coffee Day",
+    "area": "Ujire",
+    "landmark": "Near Siddavana, SDM PG Centre",
+    "description": "Coffee and snacks on the SDM campus.",
+    "diet": "veg",
+    "map": "https://www.google.com/maps/place/Cafe+Coffee+Day+%7C+Ujire/data=!4m7!3m6!1s0x3ba4b7cc69dafc8f:0x12de253e4ba5f307!8m2!3d12.9887537!4d75.3360451!16s%2Fg%2F11ry9x8_n6!19sChIJj_zaacy3pDsRB_OlSz4l3hI",
+    "source": "https://indiarestros.com/r/cafe-coffee-day-ujire-locality-ek45xr95za",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wj4LhtA_GSzLYeN_vHYe0DjBwFeoUlz8zA6aMMRNKm42j9Y4YS6ISarBcmZ-tpJgbYAnrureiUsJ8rx7oDyUE3cNste9qpRH2kIKZCKrea9id3HXfT0Ys9DyLw10wrs39aliw=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Cafe+Coffee+Day+%7C+Ujire/data=!4m7!3m6!1s0x3ba4b7cc69dafc8f:0x12de253e4ba5f307!8m2!3d12.9887537!4d75.3360451!16s%2Fg%2F11ry9x8_n6!19sChIJj_zaacy3pDsRB_OlSz4l3hI"
+    ]
+  },
+  {
+    "id": 187,
+    "category": "food",
+    "name": "Chammu’s Tuck Shop",
+    "area": "Ujire",
+    "landmark": "Indian Complex, SDM College Road",
+    "description": "Sandwiches and burgers including chicken.",
+    "diet": "nonveg",
+    "map": "https://www.google.com/maps/place/CHAMMU%27S+TUCK+SHOP/data=!4m7!3m6!1s0x3ba4b763c87a3b05:0xdc4cb6f803e0e362!8m2!3d12.9883502!4d75.3338486!16s%2Fg%2F11ltxj4ckp!19sChIJBTt6yGO3pDsRYuPgA_i2TNw",
+    "source": "https://indiarestros.com/r/chammu-s-tuck-shop-ujire-locality-gvt3hkpy4k",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhcE6veQwJDR3mLlV0_n2IZWWhgIRB4Et7Z4URvsb0y2k90qmh49ou4dD_dKaHwa589hwfnIHVyEbjGlxmpKO5mxqQWuF8DcCgH28tbMlJ1cYYLEAAlPfFTcG5-w-axz7-Zvp93BQ=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/CHAMMU%27S+TUCK+SHOP/data=!4m7!3m6!1s0x3ba4b763c87a3b05:0xdc4cb6f803e0e362!8m2!3d12.9883502!4d75.3338486!16s%2Fg%2F11ltxj4ckp!19sChIJBTt6yGO3pDsRYuPgA_i2TNw"
+    ]
+  },
+  {
+    "id": 143,
+    "category": "food",
+    "name": "Chef’s Village Family Restaurant",
+    "area": "Ujire",
+    "landmark": "Near the Maruti showroom",
+    "description": "Biryani, fish curry and chicken dishes.",
+    "diet": "nonveg",
+    "map": "https://www.google.com/maps/place/Chef%27s+Village+Multi+Cuisine+Family+Restaurant/data=!4m7!3m6!1s0x3ba4b739bdb4b7ad:0xa3107e555e457099!8m2!3d12.9978115!4d75.3368725!16s%2Fg%2F11rqd25kf9!19sChIJrbe0vTm3pDsRmXBFXlV-EKM",
+    "source": "https://indiarestros.com/r/chef-s-village-multi-cuisine-family-restaurant-ujire-localit-k75yv9zxtt",
+    "image": "https://lh3.googleusercontent.com/grass-proxy/AJKnRAAUL544DeitLduqdfgX1uDdMJC4JqFhFYLdejDuaRoLVzCkq4XeVE--kV4jvnPv1FSuD2jRXULHLm6hW2d0281utK0hyyNPv0I_iNYe3qe4zcpAlfZCw8fI1lOUaiZWHWBhB8-_x2Q6fttCOXigOQ7C-acG9EvOf16a5c5l5vpTNpdULf3sWTSx=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Chef%27s+Village+Multi+Cuisine+Family+Restaurant/data=!4m7!3m6!1s0x3ba4b739bdb4b7ad:0xa3107e555e457099!8m2!3d12.9978115!4d75.3368725!16s%2Fg%2F11rqd25kf9!19sChIJrbe0vTm3pDsRmXBFXlV-EKM"
+    ]
+  },
+  {
+    "id": 146,
+    "category": "food",
+    "name": "Chicken Magic Fast Food",
+    "area": "Ujire",
+    "landmark": "NH 73",
+    "description": "Chicken snacks near the town centre.",
+    "diet": "nonveg",
+    "map": "https://www.google.com/maps/place/Chicken+Magic+Fast+Food/data=!4m7!3m6!1s0x3ba4b62540bfeab5:0xf27ac1a0fe85a6e3!8m2!3d12.9955227!4d75.3307162!16s%2Fg%2F11c2ntrxz9!19sChIJteq_QCW2pDsR46aF_qDBevI",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wi5iWDpzNWzwtayqsu0XyfbyRFRXs6ezUL5aUN6-z4-f3wMYIj5wrC_C5LXf0I36zXqkl-fWJI0IqVFFLekkEhW5mOGHhYIa1d6bPjKxJYNn6WYcSVP-wgeoZZEuiWfl5hiNm2UBdkAIVk=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Chicken+Magic+Fast+Food/data=!4m7!3m6!1s0x3ba4b62540bfeab5:0xf27ac1a0fe85a6e3!8m2!3d12.9955227!4d75.3307162!16s%2Fg%2F11c2ntrxz9!19sChIJteq_QCW2pDsR46aF_qDBevI"
+    ]
+  },
+  {
+    "id": 168,
+    "category": "food",
+    "name": "Cloudcastle Cafe",
+    "area": "Ujire",
+    "landmark": "Shree Ganesh Complex, College Road",
+    "description": "Pizza and sandwiches.",
+    "diet": "unknown",
+    "map": "https://www.google.com/maps/place/Cloudcastle+Cafe/data=!4m7!3m6!1s0x3ba4b7002ea06811:0x4be7d9a4ed0df1e1!8m2!3d12.9936246!4d75.3297185!16s%2Fg%2F11m5lmftg3!19sChIJEWigLgC3pDsR4fEN7aTZ50s",
+    "source": "https://indiarestros.com/r/cloudcastle-cafe-ujire-locality-xdqt32253f",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhGWcaCN7e6YsBS5t20fy1Yz1s-Iq3zk9jx-q5yGf3lWNa-Lp1RjYxNEaCIX_n-AnhpqmRMt42IO9q-v42gAH62Y2C4bzJ5Uq04Eo-4CpQ4bgWpIxV-djWB-J6GVfmN_aHMan0LIiVzmyw=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Cloudcastle+Cafe/data=!4m7!3m6!1s0x3ba4b7002ea06811:0x4be7d9a4ed0df1e1!8m2!3d12.9936246!4d75.3297185!16s%2Fg%2F11m5lmftg3!19sChIJEWigLgC3pDsR4fEN7aTZ50s"
+    ]
+  },
+  {
+    "id": 178,
+    "category": "food",
+    "name": "CM Chats 4 U",
+    "area": "Ujire",
+    "landmark": "Perla Road, near Mythree Hostel",
+    "description": "Chaat and pizza near Ratna Manasa.",
+    "diet": "unknown",
+    "map": "https://www.google.com/maps/place/CM+CHATS+4+U/data=!4m7!3m6!1s0x3ba4b7b71ed2d09f:0xf5fafeeae1dd5b51!8m2!3d12.9870239!4d75.332658!16s%2Fg%2F11x66fz7h9!19sChIJn9DSHre3pDsRUVvd4er--vU",
+    "source": "https://indiarestros.com/r/cm-chats-4-u-ujire-locality-mrjbk03hsb",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WjqCHnkhSBUQw4dFNiMgnu4nTEtFQqx4lrUKT19S9Cl1Kad_lp7fBcUUIsGp5FRJXZ2ReFu7pVt93EeT_W1jvYWhR-GpUWCCRt312eG6FZUB-5FDEewD271M5OWUDjsa0xRm9PyhFi-DOo=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/CM+CHATS+4+U/data=!4m7!3m6!1s0x3ba4b7b71ed2d09f:0xf5fafeeae1dd5b51!8m2!3d12.9870239!4d75.332658!16s%2Fg%2F11x66fz7h9!19sChIJn9DSHre3pDsRUVvd4er--vU"
+    ]
+  },
+  {
+    "id": 140,
+    "category": "food",
+    "name": "Coral Multi Cuisine",
+    "area": "Ujire",
+    "landmark": "The Ocean Pearl, first floor",
+    "description": "Multi-cuisine dining near SDM Naturopathy College.",
+    "diet": "nonveg",
+    "map": "https://www.google.com/maps/place/Coral+Multi+Cuisine-Ocean+Pearl/data=!4m7!3m6!1s0x3ba4b70b0ca984b9:0x86d8fed4d7e90611!8m2!3d12.9887408!4d75.3358195!16s%2Fg%2F11l29w_7jf!19sChIJuYSpDAu3pDsREQbp19T-2IY",
+    "source": "https://www.mangaloretoday.com/mainnewsprint/The-Ocean-Pearl-Ujire-inaugurated.html",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WiBzS8wZvBj7g3YT7SBSbmi0VI3t9he2H1nweKDMExt_O42EYsHZ32I13hqO0LXdyw9KW0l4gsG5Hl7wgRIIqDh4nYogOKijHnlQ7DIYISfbhXHcsOtinZBPUgBB0ZysZVnDOS0=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Coral+Multi+Cuisine-Ocean+Pearl/data=!4m7!3m6!1s0x3ba4b70b0ca984b9:0x86d8fed4d7e90611!8m2!3d12.9887408!4d75.3358195!16s%2Fg%2F11l29w_7jf!19sChIJuYSpDAu3pDsREQbp19T-2IY"
+    ]
+  },
+  {
+    "id": 197,
+    "category": "food",
+    "name": "Disha Bakery – Arippady",
+    "area": "Ujire",
+    "landmark": "B Block, Arippady Mutt Complex",
+    "description": "College Road bakery.",
+    "diet": "unknown",
+    "map": "https://www.google.com/maps/place/Disha+Bakery/data=!4m7!3m6!1s0x3ba4b7e1a36e8957:0xb88e095ed8a0f3fa!8m2!3d12.9919596!4d75.3309009!16s%2Fg%2F11yv2520hn!19sChIJV4luo-G3pDsR-vOg2F4Jjrg",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wha6sFTjgNb7011MM7ZN1H2V-zxXOdI5Qrl1y6NXO59na1nUtXGZhkLlzabUbq25U0NUO-qM1HKJIc1oOUaDYsMbO6ow21TetFnsqIbNFrh-QIvbBDaNgES6gPZlVQds6-rhtlQ8xBml67f=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Disha+Bakery/data=!4m7!3m6!1s0x3ba4b7e1a36e8957:0xb88e095ed8a0f3fa!8m2!3d12.9919596!4d75.3309009!16s%2Fg%2F11yv2520hn!19sChIJV4luo-G3pDsR-vOg2F4Jjrg"
+    ]
+  },
+  {
+    "id": 188,
+    "category": "food",
+    "name": "Disha Bakery – Gateway",
+    "area": "Ujire",
+    "landmark": "Near Ujire Gate",
+    "description": "Bakery close to the town gateway.",
+    "diet": "unknown",
+    "map": "https://www.google.com/maps/place/Disha+Bakery/data=!4m7!3m6!1s0x3ba4b6254d62a5b9:0x3d7b41ba82e11dd3!8m2!3d12.9950058!4d75.32972!16s%2Fg%2F11fy1dv3rs!19sChIJuaViTSW2pDsR0x3hgrpBez0",
+    "source": "https://indiarestros.com/r/disha-bakery-ujire-yk407sn77a",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgMsriN9rJvk2HGQD0dNvqOC_9XupP68GwlAZG6-PMfGcIae6QiVZZ_UeqCskZ-Cw0_z6Cg27e6DDN4hhl-XM_rK11uWwdAjE7w0QH0Q7LpxcZoKNbCqy1WPAlqO9PCB9Yp_bBq=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Disha+Bakery/data=!4m7!3m6!1s0x3ba4b6254d62a5b9:0x3d7b41ba82e11dd3!8m2!3d12.9950058!4d75.32972!16s%2Fg%2F11fy1dv3rs!19sChIJuaViTSW2pDsR0x3hgrpBez0"
+    ]
+  },
+  {
+    "id": 162,
+    "category": "food",
+    "name": "Durga Canteen",
+    "area": "Ujire",
+    "landmark": "Rathabeedi",
+    "description": "Local canteen near Laxmi Janardhana Garage.",
+    "diet": "unknown",
+    "map": "https://www.google.com/maps/place/Durga+Canteen/data=!4m7!3m6!1s0x3ba4b76807f6f745:0xacc0fa2f19b20be3!8m2!3d12.9959087!4d75.3324649!16s%2Fg%2F11k3hlw3j2!19sChIJRff2B2i3pDsR4wuyGS_6wKw"
+  },
+  {
+    "id": 199,
+    "category": "food",
+    "name": "Fanateer Mall Boarding and Lodge",
+    "area": "Ujire",
+    "landmark": "Opposite the post office",
+    "description": "Lodging near SDM Hospital.",
+    "diet": "stay",
+    "map": "https://www.google.com/maps/place/FANATEER+MALL+BOARDING+and+LODGE,+UJIRE/data=!4m10!3m9!1s0x3ba4b7c91a9cc01f:0x4d96785a6eb88aef!5m2!4m1!1i2!8m2!3d12.9951956!4d75.3319992!16s%2Fg%2F11x0dxpl29!19sChIJH8CcGsm3pDsR74q4blp4lk0",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wh_vM3K5XOMxVUVB6nN-PZPm3U5WMp8cW-YYTqW6pddMAyzlv7WoygUGNZHb5Pa6_Pzl_Lgvvpu_BmSpreANrnPfu2-hb-gYjuHASh2D_UFwd8jYIGdY-HfSePIC2UJwHwsNWFl=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/FANATEER+MALL+BOARDING+and+LODGE,+UJIRE/data=!4m10!3m9!1s0x3ba4b7c91a9cc01f:0x4d96785a6eb88aef!5m2!4m1!1i2!8m2!3d12.9951956!4d75.3319992!16s%2Fg%2F11x0dxpl29!19sChIJH8CcGsm3pDsR74q4blp4lk0"
+    ]
+  },
+  {
+    "id": 167,
+    "category": "food",
+    "name": "Flake n Plate",
+    "area": "Ujire",
+    "landmark": "Sairam Central, Belal Cross",
+    "description": "Pizza, pasta and chicken snacks.",
+    "diet": "nonveg",
+    "map": "https://www.google.com/maps/place/Flake+n+Plate/data=!4m7!3m6!1s0x3ba4b72ca1876dd5:0x3238ea8fdc323dd9!8m2!3d12.9920039!4d75.3297271!16s%2Fg%2F11vwz2xsbv!19sChIJ1W2HoSy3pDsR2T0y3I_qODI",
+    "source": "https://indiarestros.com/r/flake-n-plate-ujire-locality-0v3tm0nxq2",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgYJ1jWM0JL4HaEVPrwvz5diCkXccb4DGM7ximQIU2sHPgU3PYljC9E3da6i7z1EfGIqS8ZhoXmCOA2a5PXO8zBNF2F6q3Zlda1raDP6o0tpw7RblU55-gRHjzcW9qDS8X9QcS4=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Flake+n+Plate/data=!4m7!3m6!1s0x3ba4b72ca1876dd5:0x3238ea8fdc323dd9!8m2!3d12.9920039!4d75.3297271!16s%2Fg%2F11vwz2xsbv!19sChIJ1W2HoSy3pDsR2T0y3I_qODI"
+    ]
+  },
+  {
+    "id": 207,
+    "category": "food",
+    "name": "Flavoury",
+    "area": "Ujire",
+    "landmark": "Sourabha Arcade, SDM College Road",
+    "description": "Café near the college.",
+    "diet": "unknown",
+    "map": "https://www.google.com/maps/place/Flavoury+%28Flavour%27s+That+inspire%29/data=!4m7!3m6!1s0x3ba4b70070180f57:0x89d8c2435d6a26da!8m2!3d12.9880447!4d75.3345773!16s%2Fg%2F11xnmm8fnx!19sChIJVw8YcAC3pDsR2iZqXUPC2Ik",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhW7Y_8Apka4mNH1GgXwc9pFk3eqPajwFhc5v0eO1PWDNqJFdKGUGQ37wMpHQqXLluB1S9KAmhb1KSuupSBPRyV-FWZjlMPWm-L8O0MMS-ptB5B_dlwmNaH-sRzTZJGg2qG2xbb2-B9izQW=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Flavoury+%28Flavour%27s+That+inspire%29/data=!4m7!3m6!1s0x3ba4b70070180f57:0x89d8c2435d6a26da!8m2!3d12.9880447!4d75.3345773!16s%2Fg%2F11xnmm8fnx!19sChIJVw8YcAC3pDsR2iZqXUPC2Ik"
+    ]
+  },
+  {
+    "id": 182,
+    "category": "food",
+    "name": "George Homestay",
+    "area": "Ujire",
+    "landmark": "Near SDM Higher Primary School",
+    "description": "Homestay in Ujire.",
+    "diet": "stay",
+    "map": "https://www.google.com/maps/place/George+Homestay+Ujire+-+Dharmasthala/data=!4m10!3m9!1s0x3ba4b7003dcdc18f:0x2bd12ad42ce78699!5m2!4m1!1i2!8m2!3d12.9974323!4d75.3237621!16s%2Fg%2F11zkg3yfqd!19sChIJj8HNPQC3pDsRmYbnLNQq0Ss",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WisOhF8W-2xirL68-br-FVpLU7ufG9i-i2SV2VC5H2lDxdBit0p8Fbov_I0hG6AExOnzfFO1q03OQRXnKtZyQvgw4w1P4usytdOhHkrjxz07_HbEXQFiAwbK3wtlR7mY3snlswt70o0i-3g=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/George+Homestay+Ujire+-+Dharmasthala/data=!4m10!3m9!1s0x3ba4b7003dcdc18f:0x2bd12ad42ce78699!5m2!4m1!1i2!8m2!3d12.9974323!4d75.3237621!16s%2Fg%2F11zkg3yfqd!19sChIJj8HNPQC3pDsRmYbnLNQq0Ss"
+    ]
+  },
+  {
+    "id": 163,
+    "category": "food",
+    "name": "Hallimane Resort",
+    "area": "Ujire",
+    "landmark": "NH 234",
+    "description": "Resort near SA Hallimane Family Restaurant.",
+    "diet": "stay",
+    "map": "https://www.google.com/maps/place/Hallimane+Resort,+Ujire/data=!4m10!3m9!1s0x3ba4b7ce1ad82747:0xf4104a1758d5b3f0!5m2!4m1!1i2!8m2!3d12.9978804!4d75.3381555!16s%2Fg%2F11fkyxm26r!19sChIJRyfYGs63pDsR8LPVWBdKEPQ",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhRGRT2Y84zQaxSqd4DgA8O1ZmaV7kxu4KGhQnN8jmw9IJRjMrJ0uR214BywkwFHXiRMXgsBXXjyl-3eN4qm-PIMwfsB48s9mjpGgkNZzW7D4m7dN6o3sWUmsXXxqUbnzgr5SlBwA=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Hallimane+Resort,+Ujire/data=!4m10!3m9!1s0x3ba4b7ce1ad82747:0xf4104a1758d5b3f0!5m2!4m1!1i2!8m2!3d12.9978804!4d75.3381555!16s%2Fg%2F11fkyxm26r!19sChIJRyfYGs63pDsR8LPVWBdKEPQ"
+    ]
+  },
+  {
+    "id": 208,
+    "category": "food",
+    "name": "Happy Tummy",
+    "area": "Ujire",
+    "landmark": "Sampige Complex, College Main Road",
+    "description": "Bakery and snacks.",
+    "diet": "veg",
+    "map": "https://www.google.com/maps/search/?api=1&query=Happy+Tummy%2C+Sampige+Complex%2C+College+Main+Road%2C+Ujire%2C+Karnataka+574240",
+    "source": "https://indiarestros.com/r/happy-tummy-ujire-locality-034pdry2qt",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhA5Zut2VaRhbcLKYE7vdWu4BuZhAG5Cbqw-dyOnlWb9MTTD76ZsFQnOXuKRFxrFyrlX2EAc-m2E_AbsgcbBJMcBTSU1F9jazY0xL9nGkwiqXE_DRK8RiDhF7lDRFMnEWHXeMQv=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/search/?api=1&query=Happy+Tummy%2C+Sampige+Complex%2C+College+Main+Road%2C+Ujire%2C+Karnataka+574240"
+    ]
+  },
+  {
+    "id": 217,
+    "category": "food",
+    "name": "Hot & Crispy Corner",
+    "area": "Ujire",
+    "landmark": "Perla Road, near Mythri Hostel",
+    "description": "Chicken burgers and snacks.",
+    "diet": "nonveg",
+    "map": "https://www.google.com/maps/search/?api=1&query=Hot+%26+Crispy+Corner%2C+Perla+Road%2C+near+Mythri+Hostel%2C+Ujire%2C+Karnataka+574240",
+    "listingOnly": true,
+    "source": "https://indiarestros.com/r/hot-and-crispy-ujire-locality-jh8b3drbd7"
+  },
+  {
+    "id": 148,
+    "category": "food",
+    "name": "Hot and Spicy Fast Food",
+    "area": "Ujire",
+    "landmark": "Sameera, High Road",
+    "description": "Small fast-food counter.",
+    "diet": "unknown",
+    "map": "https://www.google.com/maps/place/HOT+AND+SPICY+FAST+FOOD/data=!4m7!3m6!1s0x3ba4b7582c8e2529:0x9457d970cb2085a!8m2!3d12.992685!4d75.3300269!16s%2Fg%2F11mk9qnlz3!19sChIJKSWOLFi3pDsRWgiyDJd9RQk"
+  },
+  {
+    "id": 209,
+    "category": "food",
+    "name": "Hotel Annapoorna",
+    "area": "Ujire",
+    "landmark": "Opposite HP petrol pump",
+    "description": "Fish, chicken and mutton dishes.",
+    "diet": "nonveg",
+    "map": "https://www.google.com/maps/search/?api=1&query=Hotel+Annapoorna%2C+Opposite+HP+petrol+pump%2C+Ujire%2C+Karnataka+574240",
+    "listingOnly": true,
+    "source": "https://indiarestros.com/r/hotel-annapoorna-ujire-locality-w11c0rcgnp"
+  },
+  {
+    "id": 141,
+    "category": "food",
+    "name": "Hotel Disha Food Corner",
+    "area": "Ujire",
+    "landmark": "Ujire–Dharmasthala Road",
+    "description": "South Indian meals and snacks near SDM College.",
+    "diet": "veg",
+    "map": "https://www.google.com/maps/place/Hotel+Disha+Food+Corner/data=!4m7!3m6!1s0x3ba4b62fe62d3a71:0x2a76faaa371ca833!8m2!3d12.9925144!4d75.3307511!16s%2Fg%2F1tdkw357!19sChIJcTot5i-2pDsRM6gcN6r6dio",
+    "source": "https://restaurant-guru.in/Ujire",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WjboeOwTF9KNmMWcS92Wmh4VkFHJ9iTStd1Hfs-wt8ZTJkxR_QxoQGqj-B_pGDpbw4wC3DCFR0alT56qKG-Oh-xjAfvVyCNnZVAZwXMbB0YXmPOIQVImwVOdmncvGpAmqVe5vFn=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Hotel+Disha+Food+Corner/data=!4m7!3m6!1s0x3ba4b62fe62d3a71:0x2a76faaa371ca833!8m2!3d12.9925144!4d75.3307511!16s%2Fg%2F1tdkw357!19sChIJcTot5i-2pDsRM6gcN6r6dio"
+    ]
+  },
+  {
+    "id": 210,
+    "category": "food",
+    "name": "Hotel Jain Roti Ghar",
+    "area": "Ujire",
+    "landmark": "Near Naturopathy College",
+    "description": "Roti and meals.",
+    "diet": "unknown",
+    "map": "https://www.google.com/maps/search/?api=1&query=Hotel+Jain+Roti+Ghar%2C+Near+Naturopathy+College%2C+Ujire%2C+Karnataka+574240",
+    "listingOnly": true,
+    "source": "https://indiarestros.com/r/hotel-jain-roti-ghar-ujire-locality-0zwz9w3ht1"
+  },
+  {
+    "id": 170,
+    "category": "food",
+    "name": "Hotel Kamadhenu",
+    "area": "Ujire",
+    "landmark": "Sudharshana Complex, basement",
+    "description": "Vegetarian hotel established in 1983.",
+    "diet": "veg",
+    "map": "https://www.google.com/maps/place/Hotel+Kamadhenu+-Since+1983/data=!4m7!3m6!1s0x3ba4b625498f0757:0x100131e2ec249b8f!8m2!3d12.995426!4d75.3299937!16s%2Fg%2F11c5rpb9bw!19sChIJVwePSSW2pDsRj5sk7OIxARA",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wgr5Aw2gNU0bUbM0ZEy2XubEqVZKsCLOduEr3xkxCpw-3KDTx1-fQZ9xMTQvYUHcunZZO4Mt_lrJCoJRud6uJl53YJ0wJYG9C-otjuUrUzrdMPLmkXgDic5CuApUXT0gt9gLZvtfA=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Hotel+Kamadhenu+-Since+1983/data=!4m7!3m6!1s0x3ba4b625498f0757:0x100131e2ec249b8f!8m2!3d12.995426!4d75.3299937!16s%2Fg%2F11c5rpb9bw!19sChIJVwePSSW2pDsRj5sk7OIxARA"
+    ]
+  },
+  {
+    "id": 145,
+    "category": "food",
+    "name": "Hotel Karanth and Sweets",
+    "area": "Ujire",
+    "landmark": "Sudharshana Complex, ground floor",
+    "description": "South Indian food and sweets near the bus stand.",
+    "diet": "veg",
+    "map": "https://www.google.com/maps/place/Hotel+KARANTH+and+Sweets/data=!4m7!3m6!1s0x3ba4b6254c87f95b:0x78faf2fa62fa3343!8m2!3d12.9953025!4d75.3295793!16s%2Fg%2F11c5g79jk7!19sChIJW_mHTCW2pDsRQzP6Yvry-ng",
+    "source": "https://indiarestros.com/r/hotel-karanth-ujire-locality-83gxqcyyea",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WglEh7JJS1DhxnZaK4b197O7lBxS-0mm-l7wV0T_qEk6owfsJbtrM8TtJudbqGyxO_uVLx_NbyZnO-D5IJWJRpvl3PYsashnISsvDLNx7FFy3_7y7AmG5uUNsNVDp_9_PaVzwuJYg=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Hotel+KARANTH+and+Sweets/data=!4m7!3m6!1s0x3ba4b6254c87f95b:0x78faf2fa62fa3343!8m2!3d12.9953025!4d75.3295793!16s%2Fg%2F11c5g79jk7!19sChIJW_mHTCW2pDsRQzP6Yvry-ng"
+    ]
+  },
+  {
+    "id": 211,
+    "category": "food",
+    "name": "Hotel Karavali",
+    "area": "Ujire",
+    "landmark": "Main Road, opposite HP petrol pump",
+    "description": "Chicken meals and rice.",
+    "diet": "nonveg",
+    "map": "https://www.google.com/maps/search/?api=1&query=Hotel+Karavali%2C+Main+Road%2C+opposite+HP+petrol+pump%2C+Ujire%2C+Karnataka+574240",
+    "listingOnly": true,
+    "source": "https://indiarestros.com/r/hotel-karavali-ujire-locality-5w7g89vcph"
+  },
+  {
+    "id": 161,
+    "category": "food",
+    "name": "Hotel New Empire",
+    "area": "Ujire",
+    "landmark": "Mangaluru–Dharmasthala Highway",
+    "description": "Family restaurant on the highway.",
+    "diet": "unknown",
+    "map": "https://www.google.com/maps/place/Hotel+New+Empire/data=!4m7!3m6!1s0x3ba4b792e698caa9:0x58c111ca1a1f5520!8m2!3d12.9924198!4d75.3298804!16s%2Fg%2F11pvmdkz6j!19sChIJqcqY5pK3pDsRIFUfGsoRwVg"
+  },
+  {
+    "id": 156,
+    "category": "food",
+    "name": "Hotel New Taj",
+    "area": "Ujire",
+    "landmark": "Opposite City Hardware, Charmadi Road",
+    "description": "Fish fry and chicken biryani.",
+    "diet": "nonveg",
+    "map": "https://www.google.com/maps/place/Hotel+New+Taj/data=!4m7!3m6!1s0x3ba4b7b6d2c74381:0x4c33ac9bd7abad9d!8m2!3d12.9954327!4d75.3314142!16s%2Fg%2F11sckfgswr!19sChIJgUPH0ra3pDsRna2r15usM0w",
+    "source": "https://indiarestros.com/r/hotel-new-taj-ujire-locality-xbwr97gwjk"
+  },
+  {
+    "id": 191,
+    "category": "food",
+    "name": "Hotel Panchami Residency",
+    "area": "Ujire",
+    "landmark": "Ujire–Dharmasthala Road",
+    "description": "Hotel with a listed vegetarian menu near SDM College.",
+    "diet": "veg",
+    "map": "https://www.google.com/maps/place/Hotel+Panchami+Residency+Ujire/data=!4m10!3m9!1s0x3ba4b62ea2fb5fa9:0xf2daf64a6b6fb4ab!5m2!4m1!1i2!8m2!3d12.9886341!4d75.3343658!16s%2Fg%2F11g_ms72n!19sChIJqV_7oi62pDsRq7Rva0r22vI",
+    "source": "https://indiarestros.com/r/hotel-panchami-residency-ujire-ujire-locality-skgxq00jxc",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Whtln59bPUTbchNJLLAHkPcUYGvoMcRfVktO_7MCbuHegLLRaVgg_zPni4E7X5urSisJbQqgk5oHw74sQrhbAhPwewJnZkM3UMfuNPcFSAJKQfhKJksSHrLieCk-g2j_vcVLaXe=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Hotel+Panchami+Residency+Ujire/data=!4m10!3m9!1s0x3ba4b62ea2fb5fa9:0xf2daf64a6b6fb4ab!5m2!4m1!1i2!8m2!3d12.9886341!4d75.3343658!16s%2Fg%2F11g_ms72n!19sChIJqV_7oi62pDsRq7Rva0r22vI"
+    ]
+  },
+  {
+    "id": 157,
+    "category": "food",
+    "name": "Hotel Sathkar",
+    "area": "Ujire",
+    "landmark": "Ujire town centre",
+    "description": "Fish and seafood dishes.",
+    "diet": "nonveg",
+    "map": "https://www.google.com/maps/place/Hotel+sathkar/data=!4m7!3m6!1s0x3ba4b700287a1d4b:0x385f27f31a7e7541!8m2!3d12.9957729!4d75.3299367!16s%2Fg%2F11wk28fdfj!19sChIJSx16KAC3pDsRQXV-GvMnXzg",
+    "source": "https://restaurant-guru.in/fish-Ujire-m102"
+  },
+  {
+    "id": 216,
+    "category": "food",
+    "name": "Hotel Sathyadevatha",
+    "area": "Ujire",
+    "landmark": "Charmadi Road",
+    "description": "Chicken kebabs and biryani.",
+    "diet": "nonveg",
+    "map": "https://www.google.com/maps/search/?api=1&query=Hotel+Sathyadevatha%2C+Charmadi+Road%2C+Ujire%2C+Karnataka+574240",
+    "listingOnly": true,
+    "source": "https://indiarestros.com/r/hotel-sathyadevatha-ujire-locality-m7fej5xwe4"
+  },
+  {
+    "id": 151,
+    "category": "food",
+    "name": "Hotel Sheethal Garden",
+    "area": "Ujire",
+    "landmark": "College Road",
+    "description": "Hotel with a bar and restaurant serving fish and chicken.",
+    "diet": "nonveg",
+    "map": "https://www.google.com/maps/place/Hotel+SHEETHAL+GARDEN+Ujire/data=!4m10!3m9!1s0x3ba4b73ffe9540a3:0xd028977884c1a035!5m2!4m1!1i2!8m2!3d12.9948093!4d75.3288042!16s%2Fg%2F11rsv32rjg!19sChIJo0CV_j-3pDsRNaDBhHiXKNA",
+    "source": "https://restaurant-guru.in/fish-Ujire-m102",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WiogQnuJUDaiamcnXz1isixb0A0fLALPb9eY6Rk9sZSkGIfOh9Iqhobap2EYFn8iE4Bog0ihkorWY8SOXE0RWWnxWFTPFNR0Fkr3Sr7h51xN-NJrBWYBWQgtsol55vgd_sCZ_41=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Hotel+SHEETHAL+GARDEN+Ujire/data=!4m10!3m9!1s0x3ba4b73ffe9540a3:0xd028977884c1a035!5m2!4m1!1i2!8m2!3d12.9948093!4d75.3288042!16s%2Fg%2F11rsv32rjg!19sChIJo0CV_j-3pDsRNaDBhHiXKNA"
+    ]
+  },
+  {
+    "id": 171,
+    "category": "food",
+    "name": "Hotel Shetty Lunch Home",
+    "area": "Ujire",
+    "landmark": "Sri Rama Kripa, Ujire–Dharmasthala Road",
+    "description": "Fish curry rice and fried fish.",
+    "diet": "nonveg",
+    "map": "https://www.google.com/maps/place/Hotel+Shetty+Lunch+Home/data=!4m7!3m6!1s0x3ba4b7587941294d:0xac8874bd14a00bcd!8m2!3d12.9950348!4d75.3293219!16s%2Fg%2F11qm3f02j5!19sChIJTSlBeVi3pDsRzQugFL10iKw",
+    "source": "https://restaurant-guru.in/fish-Ujire-m102",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhRKfD_L5d3eInExzgx6SLSoH1ZJYvu60ZIlT0Y6z6GmTB4-QHUxi4Pg7nb3Du5lmcqax9KOjhtxU9-uFxtCZihtBWarxiZSgT_cvDxFm7ZShL1AAEkJRFyWcB2P7cfRT3BydI=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Hotel+Shetty+Lunch+Home/data=!4m7!3m6!1s0x3ba4b7587941294d:0xac8874bd14a00bcd!8m2!3d12.9950348!4d75.3293219!16s%2Fg%2F11qm3f02j5!19sChIJTSlBeVi3pDsRzQugFL10iKw"
+    ]
+  },
+  {
+    "id": 153,
+    "category": "food",
+    "name": "Hotel South Palace",
+    "area": "Ujire",
+    "landmark": "Near Durga Textiles, NH 73",
+    "description": "Biryani and chicken dishes near Ujire Gate.",
+    "diet": "nonveg",
+    "map": "https://www.google.com/maps/place/Hotel+South+Palace/data=!4m7!3m6!1s0x3ba4b74bd75f9969:0xc3baf68850ce8b67!8m2!3d12.9960016!4d75.3286419!16s%2Fg%2F11fn4j53tk!19sChIJaZlf10u3pDsRZ4vOUIj2usM",
+    "source": "https://indiarestros.com/r/hotel-south-palace-ujire-locality-vbhf11n06s",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wjh5tBD7-ddtBVL01Gsm0syL_jrA7fAXgMpvHAI0bWc9nLKkYWxD8PrEYsXMakfkLHWktSsmt63Z9xdgO9qIFgTR9CGZojIW1Qle00WYk1mWsFx-i0gNXgNbdYCHf2MZfqtFnQ=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Hotel+South+Palace/data=!4m7!3m6!1s0x3ba4b74bd75f9969:0xc3baf68850ce8b67!8m2!3d12.9960016!4d75.3286419!16s%2Fg%2F11fn4j53tk!19sChIJaZlf10u3pDsRZ4vOUIj2usM"
+    ]
+  },
+  {
+    "id": 177,
+    "category": "food",
+    "name": "Inaya’s Kuzhi Mandi",
+    "area": "Ujire",
+    "landmark": "College Road",
+    "description": "Chicken mandi and rice dishes.",
+    "diet": "nonveg",
+    "map": "https://www.google.com/maps/place/Inaya%E2%80%99s+Kuzhi+Mandi/data=!4m7!3m6!1s0x3ba4b7cd51bda293:0xefe043ed867334f5!8m2!3d12.9923963!4d75.3299302!16s%2Fg%2F11zgs23k7p!19sChIJk6K9Uc23pDsR9TRzhu1D4O8",
+    "source": "https://indiarestros.com/r/inaya-s-kuzhi-mandi-ujire-locality-5w599ymv72",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WjyvWvAT7iMhKJU3fLZWj76Aiq_Ltz9qoa8yypSiALOEWMq7Nqw71z0ze4UwOrFLifhsDq9N2dkGmLBEBVDnwc0zIORzO_1qDIZ_VbPjAaroKtcaFcM0sixiW_nFOlRo7YemRHZgkpOtJub=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Inaya%E2%80%99s+Kuzhi+Mandi/data=!4m7!3m6!1s0x3ba4b7cd51bda293:0xefe043ed867334f5!8m2!3d12.9923963!4d75.3299302!16s%2Fg%2F11zgs23k7p!19sChIJk6K9Uc23pDsR9TRzhu1D4O8"
+    ]
+  },
+  {
+    "id": 184,
+    "category": "food",
+    "name": "Ishudhi Chats and Soda House",
+    "area": "Ujire",
+    "landmark": "Naturopathy College Road",
+    "description": "Chaat and soda.",
+    "diet": "veg",
+    "map": "https://www.google.com/maps/place/Ishudhi+chats+and+soda+house/data=!4m7!3m6!1s0x3ba4b7f0b16d1735:0x895283c1b984a789!8m2!3d12.9883183!4d75.3353599!16s%2Fg%2F11rjz8v5l9!19sChIJNRdtsfC3pDsRiaeEucGDUok",
+    "source": "https://indiarestros.com/r/ishudhi-chats-and-soda-house-ujire-locality-c7zbvdqz12",
+    "image": "https://lh3.googleusercontent.com/grass-proxy/AJKnRAAeRBZjr-m9B_j4ILYgPngmZ_ETTAFCHwp7__Vr8Js8uC8A3eKRbe-ego_Wvt_mJisjUhtbv2zwvBUCVVJ3wbMt3s1P5_aT0jhX8I06o5EtHH9rtveOkDghAcNpElQwh2UbZ4aNCu179Qz5JmEfKzjELYkmrHjK1KhAFKllZc0GXi-WgB7yp60Z=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Ishudhi+chats+and+soda+house/data=!4m7!3m6!1s0x3ba4b7f0b16d1735:0x895283c1b984a789!8m2!3d12.9883183!4d75.3353599!16s%2Fg%2F11rjz8v5l9!19sChIJNRdtsfC3pDsRiaeEucGDUok"
+    ]
+  },
+  {
+    "id": 164,
+    "category": "food",
+    "name": "Jain Cafe and Restaurant",
+    "area": "Ujire",
+    "landmark": "Mangaluru–Dharmasthala Highway",
+    "description": "Vegetarian café on the highway.",
+    "diet": "veg",
+    "map": "https://www.google.com/maps/place/JAIN+CAFE+AND+RESTAURANT/data=!4m7!3m6!1s0x3ba4b7676496c8e3:0x699035076947bfb5!8m2!3d12.9917262!4d75.3308781!16s%2Fg%2F11ll4wtlnq!19sChIJ48iWZGe3pDsRtb9HaQc1kGk",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WivCOZ_VQx9zeqAf138hGuJYBdczD_iS4Jpx03FhEMd9OvUOd0qzREOdJrlXa3R9MBPf1AKnwOyChPaxbVie98JQ-DvJSbaLV_fd_otS2u63EG2icv98XJrAbtXJtU8UX8zncnx=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/JAIN+CAFE+AND+RESTAURANT/data=!4m7!3m6!1s0x3ba4b7676496c8e3:0x699035076947bfb5!8m2!3d12.9917262!4d75.3308781!16s%2Fg%2F11ll4wtlnq!19sChIJ48iWZGe3pDsRtb9HaQc1kGk"
+    ]
+  },
+  {
+    "id": 193,
+    "category": "food",
+    "name": "Just Bake",
+    "area": "Ujire",
+    "landmark": "Sairam Central, Ujire",
+    "description": "Cakes and pastries, including items made with eggs.",
+    "diet": "egg",
+    "map": "https://www.google.com/maps/place/Just+Bake+%7C+Ujire/data=!4m7!3m6!1s0x3ba4b7ec04493731:0xa8e43e925539885e!8m2!3d12.9919653!4d75.3298573!16s%2Fg%2F11qpf5zx5m!19sChIJMTdJBOy3pDsRXog5VZI-5Kg",
+    "source": "https://indiarestros.com/r/just-bake-ujire-locality-jp87eahs51",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WjWQYYgOq_iZ1fDke9Ki4qA-sQd4oXDDpbAmH7E8y2NPzbrA3GxIun5eg2Kg-ML2oz_8dsaQYmG6d25u1YSqFsCnJ2EWl4WRrj80YglOGRCKJpX3pwetpFnJYdyC_1xeQTjjM1m=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Just+Bake+%7C+Ujire/data=!4m7!3m6!1s0x3ba4b7ec04493731:0xa8e43e925539885e!8m2!3d12.9919653!4d75.3298573!16s%2Fg%2F11qpf5zx5m!19sChIJMTdJBOy3pDsRXog5VZI-5Kg"
+    ]
+  },
+  {
+    "id": 186,
+    "category": "food",
+    "name": "Kef.Bite",
+    "area": "Ujire",
+    "landmark": "Sairam Central, Belal Cross",
+    "description": "Fried chicken, pizza and sandwiches.",
+    "diet": "nonveg",
+    "map": "https://www.google.com/maps/place/Kef.Bite/data=!4m7!3m6!1s0x3ba4b7b66c0a572d:0xd992afa13419aedd!8m2!3d12.9919542!4d75.3298771!16s%2Fg%2F11z4y5kmg6!19sChIJLVcKbLa3pDsR3a4ZNKGvktk",
+    "source": "https://indiarestros.com/r/kef-bite-ujire-locality-6pw1064jbg",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wi-C2qRxxdqsKDP1ionSyDwcJh-KTHJ97Q1ycc_FSMfMJ6RE_DEZnuhqMTmyg6_Y_gvsr_1DAEh2zuS5V8ar6BMJEwB6LxJ42SR5OorI3LprLsTw4jnZLjDX25rP_MnlHkKyQIwcV0E8ViJ=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Kef.Bite/data=!4m7!3m6!1s0x3ba4b7b66c0a572d:0xd992afa13419aedd!8m2!3d12.9919542!4d75.3298771!16s%2Fg%2F11z4y5kmg6!19sChIJLVcKbLa3pDsR3a4ZNKGvktk"
+    ]
+  },
+  {
+    "id": 195,
+    "category": "food",
+    "name": "Kripa Bake House",
+    "area": "Ujire",
+    "landmark": "Ujire town centre",
+    "description": "Bakery and snacks.",
+    "diet": "unknown",
+    "map": "https://www.google.com/maps/place/Kripa+Bake+House/data=!4m7!3m6!1s0x3ba4b6251569c403:0x3b8d2dbf6df04fe7!8m2!3d12.9958332!4d75.331219!16s%2Fg%2F11f00jnwy0!19sChIJA8RpFSW2pDsR50_wbb8tjTs",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgH1NS377TD8FhP8sLK9s5fTIvZyf1ywTqEr3jgsYEEmOkoaEsJW9OullQkbOcXs09dF1TTGo7_jooOUSZel5H26c_EMnvi76v7QYdTJxssC8yGcLH0IJAA5ZrfqH7bpSaYUwJw=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Kripa+Bake+House/data=!4m7!3m6!1s0x3ba4b6251569c403:0x3b8d2dbf6df04fe7!8m2!3d12.9958332!4d75.331219!16s%2Fg%2F11f00jnwy0!19sChIJA8RpFSW2pDsR50_wbb8tjTs"
+    ]
+  },
+  {
+    "id": 179,
+    "category": "food",
+    "name": "Lassi Pluss",
+    "area": "Ujire",
+    "landmark": "Arippadi Complex",
+    "description": "Lassi and cold drinks.",
+    "diet": "unknown",
+    "map": "https://www.google.com/maps/place/Lassi+Pluss/data=!4m7!3m6!1s0x3ba4b75c26786753:0xda06fc7522a104d0!8m2!3d12.9920488!4d75.3308243!16s%2Fg%2F11fryt1yd3!19sChIJU2d4Jly3pDsR0AShInX8Bto",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wia0d4X6geepft7nchiS0k-NLyUrhN5YpenlTjSdO4PHdh05d69V42welvo6aZkfdFb7-8HdbHfmy1VDoRYmto1hDtDNCmC6DmBhoxZfTlttAlY-uEQRS8DfqtlU0qpf1Hl_9X9=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Lassi+Pluss/data=!4m7!3m6!1s0x3ba4b75c26786753:0xda06fc7522a104d0!8m2!3d12.9920488!4d75.3308243!16s%2Fg%2F11fryt1yd3!19sChIJU2d4Jly3pDsR0AShInX8Bto"
+    ]
+  },
+  {
+    "id": 194,
+    "category": "food",
+    "name": "Lite Eatz The Cake Shop",
+    "area": "Ujire",
+    "landmark": "Arippady Mutt",
+    "description": "Ground-floor cake shop.",
+    "diet": "unknown",
+    "map": "https://www.google.com/maps/place/Lite+Eatz+The+Cake+Shop+-+Ujire/data=!4m7!3m6!1s0x3ba4b79e0571c26f:0x1c685b2873bb36e0!8m2!3d12.9921242!4d75.3306795!16s%2Fg%2F11nhgykwht!19sChIJb8JxBZ63pDsR4Da7cyhbaBw",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wh8eD9prdXczfNcM-9Wqczt-qT4obmN21eIJnj37lpbOfP2YR4FuHdir7Y-JiklHwk1AoW7EhCxOColej1AjyMbUXJTloymQfT7HUcfNOXxkhnTdXgaif2OYCn6PSzRHrieWh6QjzICjnI=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Lite+Eatz+The+Cake+Shop+-+Ujire/data=!4m7!3m6!1s0x3ba4b79e0571c26f:0x1c685b2873bb36e0!8m2!3d12.9921242!4d75.3306795!16s%2Fg%2F11nhgykwht!19sChIJb8JxBZ63pDsR4Da7cyhbaBw"
+    ]
+  },
+  {
+    "id": 166,
+    "category": "food",
+    "name": "Maddy’s Katti Cafe",
+    "area": "Ujire",
+    "landmark": "Sourabha Arcade, College Road",
+    "description": "Fast food opposite Panchami Residency.",
+    "diet": "nonveg",
+    "map": "https://www.google.com/maps/place/Maddy%27s+Katti+Cafe,+Ujire/data=!4m7!3m6!1s0x3ba4b7a513d60597:0xac80d542a8bd47eb!8m2!3d12.9881356!4d75.3343869!16s%2Fg%2F11hdy1_j0_!19sChIJlwXWE6W3pDsR60e9qELVgKw",
+    "source": "https://magicpin.in/Ujire/Ujire/Restaurant/Maddys-Katti-Cafe%2C-Ujire/store/b796a8",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhCo1MnbqG4uih8pKQzsqlcsz6UbkvWDGYw8dOXSGaSiU0SNANwHnCqTQq7StovYlWWQUMkcDAOfzp-uM3eKdQY193DOF-rPtL9dEgEaDQQ7FjBASLnJjxC3wioOnDe8_s0I4yX=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Maddy%27s+Katti+Cafe,+Ujire/data=!4m7!3m6!1s0x3ba4b7a513d60597:0xac80d542a8bd47eb!8m2!3d12.9881356!4d75.3343869!16s%2Fg%2F11hdy1_j0_!19sChIJlwXWE6W3pDsR60e9qELVgKw"
+    ]
+  },
+  {
+    "id": 154,
+    "category": "food",
+    "name": "Mahammayi Veg Food Point",
+    "area": "Ujire",
+    "landmark": "Ujire town centre",
+    "description": "Small vegetarian food outlet.",
+    "diet": "veg",
+    "map": "https://www.google.com/maps/place/Mahammayi+veg+food+point/data=!4m7!3m6!1s0x3ba4b7005f8b20d5:0xd7d85ac15ec70bda!8m2!3d12.9954884!4d75.3310983!16s%2Fg%2F11zx09jvjk!19sChIJ1SCLXwC3pDsR2gvHXsFa2Nc",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WjIedU2_153KHlC1bHTRWaOBKifDoqhdVvEXXJFjtDjmmvWz1-rOGntRWHhpUrAIPWRNIs3i4sxKoyn_NklK0vGmV27C7fyIwqCYeo1e0eVErqb6zm9ho-PZPwYYw25HcAe5_1O-6LZ0_RI=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Mahammayi+veg+food+point/data=!4m7!3m6!1s0x3ba4b7005f8b20d5:0xd7d85ac15ec70bda!8m2!3d12.9954884!4d75.3310983!16s%2Fg%2F11zx09jvjk!19sChIJ1SCLXwC3pDsR2gvHXsFa2Nc"
+    ]
+  },
+  {
+    "id": 147,
+    "category": "food",
+    "name": "Manjunatha Restaurant",
+    "area": "Ujire",
+    "landmark": "Near Ujire Gate",
+    "description": "Traditional vegetarian meals.",
+    "diet": "veg",
+    "map": "https://www.google.com/maps/place/Manjunatha+Restaurant/data=!4m7!3m6!1s0x3ba4b7d3daf95121:0x713ece43f50bdb8f!8m2!3d12.9954542!4d75.3303448!16s%2Fg%2F11lrynxy85!19sChIJIVH52tO3pDsRj9sL9UPOPnE",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WjoZe5-TevDw5Djumer9zXeK6u2xAiReZW2ges4FH08T26HX86X_gDMECdbVj6M6RwhEgbR_X9AWbDi4FKcI5P9uAt8J23Y1VkDt6BRWWsQld4SWeWB2swzak2G2l9VfJIgPpMaYNta7Lc=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Manjunatha+Restaurant/data=!4m7!3m6!1s0x3ba4b7d3daf95121:0x713ece43f50bdb8f!8m2!3d12.9954542!4d75.3303448!16s%2Fg%2F11lrynxy85!19sChIJIVH52tO3pDsRj9sL9UPOPnE"
+    ]
+  },
+  {
+    "id": 155,
+    "category": "food",
+    "name": "Munna Fast Food",
+    "area": "Ujire",
+    "landmark": "Charmadi Road",
+    "description": "Fried rice and quick bites near Hallimane.",
+    "diet": "nonveg",
+    "map": "https://www.google.com/maps/place/MUNNA+FAST+FOOD/data=!4m7!3m6!1s0x3ba4b626e99a4325:0x73b1455b766196bd!8m2!3d12.9978246!4d75.338155!16s%2Fg%2F11l6tm4vk6!19sChIJJUOa6Sa2pDsRvZZhdltFsXM",
+    "source": "https://indiarestros.com/r/munna-fast-food-ujire-locality-hgykkswbjt",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhFVggsQmMZGpmetpLO9fQmmLS7bYnDo7JAiKBFbtfMCEOW8kVxJsWYc6D-OLzQEkyuhtXoTuz_foXs4gmz4L674ZYG0CN5FQcSVj6F9_sN8kkpHYF0JWAsG3JRC2P4aOtzXmUZ-DvUgdII=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/MUNNA+FAST+FOOD/data=!4m7!3m6!1s0x3ba4b626e99a4325:0x73b1455b766196bd!8m2!3d12.9978246!4d75.338155!16s%2Fg%2F11l6tm4vk6!19sChIJJUOa6Sa2pDsRvZZhdltFsXM"
+    ]
+  },
+  {
+    "id": 173,
+    "category": "food",
+    "name": "Murudi’s Cafe",
+    "area": "Ujire",
+    "landmark": "College Road",
+    "description": "Tea and coffee next to Prakash Electronics.",
+    "diet": "veg",
+    "map": "https://www.google.com/maps/place/Murudi%27s+Cafe/data=!4m7!3m6!1s0x3ba4b746283cbdf1:0x6337668f7761f6c3!8m2!3d12.995527!4d75.32942!16s%2Fg%2F11h3zbg9s6!19sChIJ8b08KEa3pDsRw_Zhd49mN2M",
+    "source": "https://indiarestros.com/r/murudi-s-cafe-ujire-locality-zz2pnjdx6b",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wjl0L2S_y5BlaFZCyZdEK0HRgYUKOeI2UqtOuqy0xrWe1NyBW9vs9H6y6oaMcS1whZ16oSdz4SxJtrWaMs2ybV0ynggVTq1z0AD8tO0mwqCuPTKaGYld12VRQXMaKJXgH9z2ac4EQ=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Murudi%27s+Cafe/data=!4m7!3m6!1s0x3ba4b746283cbdf1:0x6337668f7761f6c3!8m2!3d12.995527!4d75.32942!16s%2Fg%2F11h3zbg9s6!19sChIJ8b08KEa3pDsRw_Zhd49mN2M"
+    ]
+  },
+  {
+    "id": 152,
+    "category": "food",
+    "name": "New Sapna Restaurant",
+    "area": "Ujire",
+    "landmark": "College Road",
+    "description": "South Indian restaurant.",
+    "diet": "unknown",
+    "map": "https://www.google.com/maps/place/New+Sapna+Restaurant/data=!4m7!3m6!1s0x3ba4b7005ea6bdff:0xe07d9b52fb18ea56!8m2!3d12.9937946!4d75.3297154!16s%2Fg%2F11yxzrrmr2!19sChIJ_72mXgC3pDsRVuoY-1KbfeA",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wgq6mvYtMs10jxWq-y1S-klFityEdhO5U6x8NyxO9oAdw3pDRDOOgEQw0f8zmsYyn9tftzXrwxPv2XfFWHN_BJfnPjwFE5Bb3v5EOymsoDKYKSwdWMGju36RsPGDt8LPYf8NhQBzW5Ej5M=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/New+Sapna+Restaurant/data=!4m7!3m6!1s0x3ba4b7005ea6bdff:0xe07d9b52fb18ea56!8m2!3d12.9937946!4d75.3297154!16s%2Fg%2F11yxzrrmr2!19sChIJ_72mXgC3pDsRVuoY-1KbfeA"
+    ]
+  },
+  {
+    "id": 158,
+    "category": "food",
+    "name": "Paris Restorent",
+    "area": "Ujire",
+    "landmark": "Near Anugraha School",
+    "description": "Local Indian restaurant.",
+    "diet": "unknown",
+    "map": "https://www.google.com/maps/place/Paris+Restorent/data=!4m7!3m6!1s0x3ba4b70ab19ede6f:0x518c9148098c1777!8m2!3d13.0018813!4d75.3393645!16s%2Fg%2F11whp95k7s!19sChIJb96esQq3pDsRdxeMCUiRjFE",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WjSbhbUt44pCQy_hZL5UPywWoJSzV2BBGMtXo-JVbOZwrJp3udRkWro8WOwuzDORn-LmPT3nJ0Ho7JvP98TQxvg8bUDL9bGCMv7YpgtxSfRgplJBcYQgIBa1QIOVkKyccmcAY7Yww=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Paris+Restorent/data=!4m7!3m6!1s0x3ba4b70ab19ede6f:0x518c9148098c1777!8m2!3d13.0018813!4d75.3393645!16s%2Fg%2F11whp95k7s!19sChIJb96esQq3pDsRdxeMCUiRjFE"
+    ]
+  },
+  {
+    "id": 159,
+    "category": "food",
+    "name": "Parnika Kitchen",
+    "area": "Ujire",
+    "landmark": "Nagaraj Compound",
+    "description": "Food court near Parnika Ladies PG.",
+    "diet": "unknown",
+    "map": "https://www.google.com/maps/place/Parnika+Kitchen/data=!4m7!3m6!1s0x3ba4b77dfa00927b:0x5ea80f629fce31e3!8m2!3d12.9908935!4d75.3335422!16s%2Fg%2F11zdyc0g4q!19sChIJe5IA-n23pDsR4zHOn2IPqF4",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgowK38y92UOj_P2Z-krB2dtmEIqj0Ik96r_hHU9j9oDyFN7vx8qzlifexjSY2jgA-hpl2dc4nimpa0kXLNw-SMfzf8CE-pvucOWP2mS6-FPst4iib4-iv9MzDIjyBC2HYa5fh1mzP3TGcF=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Parnika+Kitchen/data=!4m7!3m6!1s0x3ba4b77dfa00927b:0x5ea80f629fce31e3!8m2!3d12.9908935!4d75.3335422!16s%2Fg%2F11zdyc0g4q!19sChIJe5IA-n23pDsR4zHOn2IPqF4"
+    ]
+  },
+  {
+    "id": 213,
+    "category": "food",
+    "name": "Perk Palace Cafe",
+    "area": "Ujire",
+    "landmark": "Ujire",
+    "description": "Desserts, momos and sandwiches.",
+    "diet": "veg",
+    "map": "https://www.google.com/maps/search/?api=1&query=Perk+Palace+Cafe%2C+Ujire%2C+Ujire%2C+Karnataka+574240",
+    "listingOnly": true,
+    "source": "https://indiarestros.com/r/perk-palace-cafe-ujire-locality-y1csv8fq35"
+  },
+  {
+    "id": 201,
+    "category": "food",
+    "name": "Prathik Lodge",
+    "area": "Ujire",
+    "landmark": "Ujire Gate Circle",
+    "description": "Accommodation at the town gateway.",
+    "diet": "stay",
+    "map": "https://www.google.com/maps/place/Prathik+Lodge/data=!4m10!3m9!1s0x3ba4b7e3ba2e98c3:0xa02413a5eba0abdb!5m2!4m1!1i2!8m2!3d12.9951298!4d75.3296645!16s%2Fg%2F11nr3d41fx!19sChIJw5guuuO3pDsR26ug66UTJKA",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WidkRu4M-m60zeFXYYG1Vin45F81ENVKcbikdjnVh_IbcGR6Ob0ZDvZ16PJ_v5FH52ohilCK-G8qMXGFAP0utnU-oZ7un3dH3eLc6YVRaKQu9IyJwJ-kkIxG4b7CSCClUGV_imE3_fYnUrr=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Prathik+Lodge/data=!4m10!3m9!1s0x3ba4b7e3ba2e98c3:0xa02413a5eba0abdb!5m2!4m1!1i2!8m2!3d12.9951298!4d75.3296645!16s%2Fg%2F11nr3d41fx!19sChIJw5guuuO3pDsR26ug66UTJKA"
+    ]
+  },
+  {
+    "id": 212,
+    "category": "food",
+    "name": "Rinas Fried Chicken",
+    "area": "Ujire",
+    "landmark": "Near Sourabha Arcade Road",
+    "description": "Fried chicken and sandwiches.",
+    "diet": "nonveg",
+    "map": "https://www.google.com/maps/search/?api=1&query=Rinas+Fried+Chicken%2C+Near+Sourabha+Arcade+Road%2C+Ujire%2C+Karnataka+574240",
+    "listingOnly": true,
+    "source": "https://indiarestros.com/r/rinas-fried-chicken-ujire-locality-3sh5ykwb5c"
+  },
+  {
+    "id": 150,
+    "category": "food",
+    "name": "S R Bar and Restaurant",
+    "area": "Ujire",
+    "landmark": "NH 234",
+    "description": "Chicken dishes, fish and fried rice.",
+    "diet": "nonveg",
+    "map": "https://www.google.com/maps/place/S+R+Bar+And+Restaurant/data=!4m7!3m6!1s0x3ba4b625e1a43407:0x3adee074499922c4!8m2!3d12.9957072!4d75.3352316!16s%2Fg%2F11cjj68qn1!19sChIJBzSk4SW2pDsRxCKZSXTg3jo",
+    "source": "https://indiarestros.com/r/s-r-bar-and-restaurant-ujire-locality-w6xn9273cd",
+    "image": "https://lh3.googleusercontent.com/grass-proxy/AJKnRAD6HhM9iyvciQ_Xvz8D2FYs9rKf-lKT8-0zrs6rOKtuhyTA972GHETCm7LLMA-IxNS_jT1IhHcGqrG5plLICBNKcPnOPjN8vo2wKfNFzZsm9v87YeU-q8QMEejY7bfIsU71TgvRBgXkbcAomvmSVqpOs_thvASAFbYGdmvlysu32owS3uNaqOM-=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/S+R+Bar+And+Restaurant/data=!4m7!3m6!1s0x3ba4b625e1a43407:0x3adee074499922c4!8m2!3d12.9957072!4d75.3352316!16s%2Fg%2F11cjj68qn1!19sChIJBzSk4SW2pDsRxCKZSXTg3jo"
+    ]
+  },
+  {
+    "id": 138,
+    "category": "food",
+    "name": "SA Hallimane Family Restaurant",
+    "area": "Ujire",
+    "landmark": "Charmadi Road, Vijaya Nagar",
+    "description": "Family dining with seafood and chicken dishes.",
+    "diet": "nonveg",
+    "map": "https://www.google.com/maps/place/SA+Hallimane+Family+Restaurant/data=!4m7!3m6!1s0x3ba4b626f3c22769:0xccfd861b82d8fda0!8m2!3d12.9978246!4d75.338155!16s%2Fg%2F11b8tb_47z!19sChIJaSfC8ya2pDsRoP3YghuG_cw",
+    "source": "https://indiarestros.com/r/sa-hallimane-family-restaurant-ujire-locality-2b5df6nace",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wj6vEiCUSuT7E2rexxcG5vMLiKBExwU_L3hziHSR-7PwH8Uult378j_4AS9bHaPs6uIVPpSvJH3vLmpVDDXLOCRPnv2RfsdMrtuOUPDrmXfrK3hGULpujyH2tGvYgWjOgNT0-Q=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/SA+Hallimane+Family+Restaurant/data=!4m7!3m6!1s0x3ba4b626f3c22769:0xccfd861b82d8fda0!8m2!3d12.9978246!4d75.338155!16s%2Fg%2F11b8tb_47z!19sChIJaSfC8ya2pDsRoP3YghuG_cw"
+    ]
+  },
+  {
+    "id": 139,
+    "category": "food",
+    "name": "Sagar Ratna",
+    "area": "Ujire",
+    "landmark": "The Ocean Pearl, Lalith Nagar",
+    "description": "Vegetarian restaurant near SDM Naturopathy College.",
+    "diet": "veg",
+    "map": "https://www.google.com/maps/place/Sagar+Ratna+Vegetarian+Restaurant+Ujire+Dharmasthala/data=!4m7!3m6!1s0x3ba4b7149a44e249:0x2d6e398d8c92285b!8m2!3d12.988814!4d75.335784!16s%2Fg%2F11jyvcb18w!19sChIJSeJEmhS3pDsRWyiSjI05bi0",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wgjrq2wj2ywyVnBxrPHNfI9LVDP0GaQ-tWQdEiwD8bASug0gyg2mQfqqFedwJ4WEioRc6jaBFu-BYm_ykXG4-Oy54Ey11s3orGJzYKotb4ymXfFkYKbZjNIqpHgk0la1slOb00a=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Sagar+Ratna+Vegetarian+Restaurant+Ujire+Dharmasthala/data=!4m7!3m6!1s0x3ba4b7149a44e249:0x2d6e398d8c92285b!8m2!3d12.988814!4d75.335784!16s%2Fg%2F11jyvcb18w!19sChIJSeJEmhS3pDsRWyiSjI05bi0"
+    ]
+  },
+  {
+    "id": 174,
+    "category": "food",
+    "name": "SDM Cafeteria",
+    "area": "Ujire",
+    "landmark": "SDM campus",
+    "description": "Campus cafeteria. Check visitor access before going.",
+    "diet": "veg",
+    "map": "https://www.google.com/maps/place/SDM+Cafeteria/data=!4m7!3m6!1s0x3ba4b62e8fe52107:0xb3ee4fc8be2316e7!8m2!3d12.9895001!4d75.333146!16s%2Fg%2F11cmnzrjpy!19sChIJByHljy62pDsR5xYjvshP7rM",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WherAn6R3_Q_nlQB7dZtov2rvFy-nFvjNyVa2B2F5oxW6YCqdL8y4IgYidzAL-G_OxHKwKztRErMvDnxsg6jxu8nKA4WGxfZIyZbhVckwf2jkoaLnMwLAm6NcrZLfTbg-bMaxxv9w=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/SDM+Cafeteria/data=!4m7!3m6!1s0x3ba4b62e8fe52107:0xb3ee4fc8be2316e7!8m2!3d12.9895001!4d75.333146!16s%2Fg%2F11cmnzrjpy!19sChIJByHljy62pDsR5xYjvshP7rM"
+    ],
+    "source": "https://restaurant-guru.in/SDM-Cafeteria-Ujire"
+  },
+  {
+    "id": 200,
+    "category": "food",
+    "name": "Seshadri Lodge",
+    "area": "Ujire",
+    "landmark": "Halepete",
+    "description": "Opposite Rama Bhajana Mandira.",
+    "diet": "stay",
+    "map": "https://www.google.com/maps/place/Seshadri+Lodge/data=!4m10!3m9!1s0x3ba4b7da405a318d:0x53922580763fa20!5m2!4m1!1i2!8m2!3d12.9962272!4d75.3188103!16s%2Fg%2F11tnvtrmwv!19sChIJjTFaQNq3pDsRIPpjB1giOQU",
+    "image": "https://lh3.googleusercontent.com/grass-proxy/AJKnRADAkBRw0iGbKFkyMZtDikJ-xc1p_RfWm2h-x7iVwzSDwt3kwUf9g786bl1RzS657NiuCLf0z4TePvh68TuTR2tmB1OSN0m9VKOEGLeDH2ueebIZYLlRnhjRLKHMYB5QPHaQ-cdjorgnnvIw7duU0tclCVZD5U9zjDtVlrVDmnM4p8EEY3RrgO29=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Seshadri+Lodge/data=!4m10!3m9!1s0x3ba4b7da405a318d:0x53922580763fa20!5m2!4m1!1i2!8m2!3d12.9962272!4d75.3188103!16s%2Fg%2F11tnvtrmwv!19sChIJjTFaQNq3pDsRIPpjB1giOQU"
+    ]
+  },
+  {
+    "id": 181,
+    "category": "food",
+    "name": "Shenoy Restaurant",
+    "area": "Ujire",
+    "landmark": "Ujire town centre",
+    "description": "Konkani food.",
+    "diet": "unknown",
+    "map": "https://www.google.com/maps/place/Shenoy+Restaurant/data=!4m7!3m6!1s0x3ba4b7c1ed33ec23:0x6dd5c094993ca3f6!8m2!3d12.9954767!4d75.3304548!16s%2Fg%2F11hdjtpxz6!19sChIJI-wz7cG3pDsR9qM8mZTA1W0",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WizHH9Bns3WysckCh5Tw0NdPomAQOlzHi69WKT6ANaY-bdj5ExiZa1cs1i3h1wGZvX_6DpewKqbdMYralaX8moeV07Zgb9RcBQ5r-0sHrQ2oZ4ivN5rc_A7VJ3X4fdkOAqTE-pORg=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Shenoy+Restaurant/data=!4m7!3m6!1s0x3ba4b7c1ed33ec23:0x6dd5c094993ca3f6!8m2!3d12.9954767!4d75.3304548!16s%2Fg%2F11hdjtpxz6!19sChIJI-wz7cG3pDsR9qM8mZTA1W0"
+    ]
+  },
+  {
+    "id": 176,
+    "category": "food",
+    "name": "Shree Manthralaya Cafe and Ice Cream Parlour",
+    "area": "Ujire",
+    "landmark": "Opposite HP petrol pump",
+    "description": "Vegetarian café and ice cream.",
+    "diet": "veg",
+    "map": "https://www.google.com/maps/place/Shree+manthralaya+cafe+%26+icecream+parlour/data=!4m7!3m6!1s0x3ba4b7480aeff8c9:0x10d5985b9932f799!8m2!3d12.9965494!4d75.325427!16s%2Fg%2F11vz8g9_8j!19sChIJyfjvCki3pDsRmfcymVuY1RA",
+    "source": "https://restaurant-guru.in/Ujire",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WjJd8oGZ_NtVQSzWCfIuwf0VNFMdjWmFE7DCjs6asUl6lDDOkX-mPavlbDBJROygicYa1Wr17J1aRQgiNbapNhGrS7Zxw6uvQAGE-jjNO6hx8MLTGksmosKSxQDCevthTGyWU4I=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Shree+manthralaya+cafe+%26+icecream+parlour/data=!4m7!3m6!1s0x3ba4b7480aeff8c9:0x10d5985b9932f799!8m2!3d12.9965494!4d75.325427!16s%2Fg%2F11vz8g9_8j!19sChIJyfjvCki3pDsRmfcymVuY1RA"
+    ]
+  },
+  {
+    "id": 149,
+    "category": "food",
+    "name": "Sugandhi’s Galli Kitchen",
+    "area": "Ujire",
+    "landmark": "Lalith Nagar, SH 37",
+    "description": "Quick bites near the Naturopathy College.",
+    "diet": "unknown",
+    "map": "https://www.google.com/maps/place/Sugandhi%27s+Galli+Kitchen/data=!4m7!3m6!1s0x3ba4b7b4341c6491:0x3a1196bb6025a510!8m2!3d12.9890311!4d75.3355387!16s%2Fg%2F11n5vghq_k!19sChIJkWQcNLS3pDsREKUlYLuWETo",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhSitcsTt8NbkpwdeCcTxwKILRVpo5zGX4ct4qbU_tTToxyEu-YrG5qSIyBIUNWfQa3Jb1FHBSueJNZJDbrXRJ-EFdQqJBl264bdk6PxwO3sSL7ZhBMuAM0SoOSDxuOyws2sY4-=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Sugandhi%27s+Galli+Kitchen/data=!4m7!3m6!1s0x3ba4b7b4341c6491:0x3a1196bb6025a510!8m2!3d12.9890311!4d75.3355387!16s%2Fg%2F11n5vghq_k!19sChIJkWQcNLS3pDsREKUlYLuWETo"
+    ]
+  },
+  {
+    "id": 175,
+    "category": "food",
+    "name": "Supreme Lodge",
+    "area": "Ujire",
+    "landmark": "Supreme Center, Ujire–Dharmasthala Road",
+    "description": "Lodging along the main road.",
+    "diet": "stay",
+    "map": "https://www.google.com/maps/place/Supreme+Lodge+%28+Supreme+Center+%29/data=!4m10!3m9!1s0x3ba4b62fde86ab2f:0xfaf9f306bae8f735!5m2!4m1!1i2!8m2!3d12.9924577!4d75.3297826!16s%2Fg%2F11f2wdj5qj!19sChIJL6uG3i-2pDsRNffougbz-fo",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WjsZNMmWpYbw_6CKIa_5iYRHB0CVmlfVQp5d6VhNdAy2ZlfYX9KlIOJj_9npX04Jy8cGCOKTaADro7PHssaU_ER8c_loTfYAJ0T3Up0IgNc_3BEOsJLyXk8rdDhwFOqs7VBACve=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Supreme+Lodge+%28+Supreme+Center+%29/data=!4m10!3m9!1s0x3ba4b62fde86ab2f:0xfaf9f306bae8f735!5m2!4m1!1i2!8m2!3d12.9924577!4d75.3297826!16s%2Fg%2F11f2wdj5qj!19sChIJL6uG3i-2pDsRNffougbz-fo"
+    ]
+  },
+  {
+    "id": 196,
+    "category": "food",
+    "name": "Surabhi Bakery and Sweets",
+    "area": "Ujire",
+    "landmark": "College Road, near the bus stand",
+    "description": "Baked goods and sweets.",
+    "diet": "unknown",
+    "map": "https://www.google.com/maps/place/Surabhi+Bakery+and+Sweets/data=!4m7!3m6!1s0x3ba4b63ab46fd3e3:0x752e1701a291fece!8m2!3d12.9951925!4d75.3293922!16s%2Fg%2F11g9n39mdq!19sChIJ49NvtDq2pDsRzv6RogEXLnU",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgnDbmRbIGzfNcJxm-VohfHUqGCdu53lYIueJpQD4khVAFqcNJ954Ttz1qvdCummtgBMbOtJBPLmOwxjwTeIVRYyOWxIRFb_lIDBt-znmEoMbR-_tiujhbCgnO_tgvL8rCuCgGy=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Surabhi+Bakery+and+Sweets/data=!4m7!3m6!1s0x3ba4b63ab46fd3e3:0x752e1701a291fece!8m2!3d12.9951925!4d75.3293922!16s%2Fg%2F11g9n39mdq!19sChIJ49NvtDq2pDsRzv6RogEXLnU"
+    ]
+  },
+  {
+    "id": 190,
+    "category": "food",
+    "name": "Sushanth Poojary",
+    "area": "Ujire",
+    "landmark": "Ujire",
+    "description": "Local coffee stall.",
+    "diet": "unknown",
+    "map": "https://www.google.com/maps/place/Sushanth+Poojary/data=!4m7!3m6!1s0x3ba4b784d6f0d3db:0x229270fd6269bbd5!8m2!3d12.997848!4d75.3366493!16s%2Fg%2F11t287kr15!19sChIJ29Pw1oS3pDsR1btpYv1wkiI"
+  },
+  {
+    "id": 142,
+    "category": "food",
+    "name": "The Masala Mandhi",
+    "area": "Ujire",
+    "landmark": "SDM College Road",
+    "description": "Mandi rice and chicken dishes.",
+    "diet": "nonveg",
+    "map": "https://www.google.com/maps/place/The+Masala+Mandhi/data=!4m7!3m6!1s0x3ba4b7aded4a7927:0xe798aea153c6a70d!8m2!3d12.9886967!4d75.3353335!16s%2Fg%2F11ll0qyyzl!19sChIJJ3lK7a23pDsRDafGU6GumOc",
+    "source": "https://indiarestros.com/r/the-masala-mandhi-ujire-locality-6cp8ex632p",
+    "image": "https://lh3.googleusercontent.com/grass-proxy/AJKnRADfg8QGkjFA_3_HiBBOmXoiSHnDRoT-1YZDdZKTonZlxpOTrkrW0SzBcebDfYa-QYsaHlLo3RuT6EbReyhQSYW-oC9ERYV9BuIbJ0xgePx1YwBx44dnf3fmUxJ8ujU8X9iO5OpVqHJr4jLWI-mo80febOkFII4zmda4f9Qa4D2oLJnoFUSrWlGr=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/The+Masala+Mandhi/data=!4m7!3m6!1s0x3ba4b7aded4a7927:0xe798aea153c6a70d!8m2!3d12.9886967!4d75.3353335!16s%2Fg%2F11ll0qyyzl!19sChIJJ3lK7a23pDsRDafGU6GumOc"
+    ]
+  },
+  {
+    "id": 165,
+    "category": "food",
+    "name": "The Ocean Pearl",
+    "area": "Ujire",
+    "landmark": "Lalith Nagar",
+    "description": "Hotel with separate restaurants for vegetarian dining at Sagar Ratna and non-vegetarian options at Coral.",
+    "diet": "nonveg",
+    "map": "https://www.google.com/maps/place/The+Ocean+Pearl,+Ujire/data=!4m10!3m9!1s0x3ba4b73daf26abf9:0xb81c8133ebe21963!5m2!4m1!1i2!8m2!3d12.9887483!4d75.3357999!16s%2Fg%2F11s3xhfk3z!19sChIJ-asmrz23pDsRYxni6zOBHLg",
+    "source": "https://www.mangaloretoday.com/mainnewsprint/The-Ocean-Pearl-Ujire-inaugurated.html",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WixrA5OdVYQq3U4w8Bx4g6eVZjObfaLIEy3Ez3J5J-rDwGEFyiZiSQklHhLhHiXdT2365JePgxjkvG_g3WPO9yl0EJ74BcrtGZ3x1yKyrToGiPl3Bs0ga0Q3kTRtXdcG4HJa5w=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/The+Ocean+Pearl,+Ujire/data=!4m10!3m9!1s0x3ba4b73daf26abf9:0xb81c8133ebe21963!5m2!4m1!1i2!8m2!3d12.9887483!4d75.3357999!16s%2Fg%2F11s3xhfk3z!19sChIJ-asmrz23pDsRYxni6zOBHLg"
+    ]
+  },
+  {
+    "id": 203,
+    "category": "food",
+    "name": "Vaibhav Bar and Restaurant",
+    "area": "Ujire",
+    "landmark": "Ujire town centre",
+    "description": "Bar and restaurant.",
+    "diet": "unknown",
+    "map": "https://www.google.com/maps/place/VAIBHAV+Bar+And+Restaurant/data=!4m7!3m6!1s0x3ba4b63ac118ccbd:0x737395643686a158!8m2!3d12.99571!4d75.3283643!16s%2Fg%2F11c5xm82p3!19sChIJvcwYwTq2pDsRWKGGNmSVc3M",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WiS587NPyjwf6M_tJibp_QzocazpUZINkPm0NSXAAimp78Vl708X-ha5iRC1Q21trhoHNFX5lpi6x-C7F0SaMubD6bTpdteB34c-LANVeHnQYB2chjwpvBO_3DY6J9inDElLo7b=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/VAIBHAV+Bar+And+Restaurant/data=!4m7!3m6!1s0x3ba4b63ac118ccbd:0x737395643686a158!8m2!3d12.99571!4d75.3283643!16s%2Fg%2F11c5xm82p3!19sChIJvcwYwTq2pDsRWKGGNmSVc3M"
+    ]
+  },
+  {
+    "id": 172,
+    "category": "food",
+    "name": "Vrindhavana Restaurant",
+    "area": "Ujire",
+    "landmark": "SDM College area",
+    "description": "Karnataka-style food.",
+    "diet": "unknown",
+    "map": "https://www.google.com/maps/place/Vrindhavana+Restaurant/data=!4m7!3m6!1s0x3ba4b7b0ce9df549:0x8f0f42b70c40fc96!8m2!3d12.9889174!4d75.3332357!16s%2Fg%2F11g2xw1wk6!19sChIJSfWdzrC3pDsRlvxADLdCD48",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgSUjgoQWxP-zweq_xOzFu-IU5rnSAEvg8-kbxCeH9P48dmVhzM_Z-iA9UDrevaeYAnGomgUKUYdMt_kjPVtH3m4Uz_NtxDfQ5bsAOlPd3cbn26LdqHlEqP3oAZXTW1rcBocGwtyg=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Vrindhavana+Restaurant/data=!4m7!3m6!1s0x3ba4b7b0ce9df549:0x8f0f42b70c40fc96!8m2!3d12.9889174!4d75.3332357!16s%2Fg%2F11g2xw1wk6!19sChIJSfWdzrC3pDsRlvxADLdCD48"
+    ]
+  },
+  {
+    "id": 189,
+    "category": "food",
+    "name": "Yakshi Tea Stall",
+    "area": "Ujire",
+    "landmark": "Ankadakatte",
+    "description": "Small roadside tea stall.",
+    "diet": "unknown",
+    "map": "https://www.google.com/maps/place/Yakshi+Tea+Stall/data=!4m7!3m6!1s0x3ba4b7bc1172cf07:0x3346bcd10006c43c!8m2!3d12.9967157!4d75.3255889!16s%2Fg%2F11n3bgjh8l!19sChIJB89yEby3pDsRPMQGANG8RjM",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WjpXmHg-4MkAp8g9nNpcOXvxUvgUv4jizi6p7HSbZYirHlQK__N1Pyvy4ocS-100oTWZJf-JPQMLdXsJwtoIEN_xwpEmqnE_ltSCOojAA0T054NCMCgvXlo1NEfX1Jdf45rAECvUSohfOj9=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Yakshi+Tea+Stall/data=!4m7!3m6!1s0x3ba4b7bc1172cf07:0x3346bcd10006c43c!8m2!3d12.9967157!4d75.3255889!16s%2Fg%2F11n3bgjh8l!19sChIJB89yEby3pDsRPMQGANG8RjM"
+    ]
+  },
+  {
+    "id": 169,
+    "category": "food",
+    "name": "Anitha Mess",
+    "area": "Ujire",
+    "landmark": "Kalmanja, Ujire",
+    "description": "Local mess.",
+    "diet": "unknown",
+    "temporaryClosure": true,
+    "map": "https://www.google.com/maps/place/Anitha+mess/data=!4m7!3m6!1s0x3ba4b627f6544e29:0xce5240334e3b85c0!8m2!3d12.9957334!4d75.3410491!16s%2Fg%2F11f4_6pfcz!19sChIJKU5U9ie2pDsRwIU7TjNAUs4",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgVCMpIpPPUs3fiAnLK7ITAolAqUApVrkWDb1W61QKSbFWoQkK-ZC4pj7ODWIQK3_c-p-D0I4h_w1l1EvxL1jxvXYmr9CBOlZtGACOCNNc8W2lDjWOCNLxYcVfJJFzv83Cy4t0=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Anitha+mess/data=!4m7!3m6!1s0x3ba4b627f6544e29:0xce5240334e3b85c0!8m2!3d12.9957334!4d75.3410491!16s%2Fg%2F11f4_6pfcz!19sChIJKU5U9ie2pDsRwIU7TjNAUs4"
+    ]
+  },
+  {
+    "id": 204,
+    "category": "food",
+    "name": "Ankith Hotel",
+    "area": "Ujire",
+    "landmark": "Ujire town centre",
+    "description": "Small kebab shop.",
+    "diet": "unknown",
+    "temporaryClosure": true,
+    "map": "https://www.google.com/maps/place/Ankith+hotel+ujire/data=!4m7!3m6!1s0x3ba4b79c5b0be72f:0x3e5431d9a5ac2e1d!8m2!3d12.9954759!4d75.3289337!16s%2Fg%2F11vj6421k8!19sChIJL-cLW5y3pDsRHS6spdkxVD4",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgeFQCvWAa_fWyr5v4rQLP-ysSfcW0-0FPksa8lT3phacRwD3X-QPJVhIZK57Imt4EsS1qRIzxrXQaRVY8s9peEfVsxx7Q4U_2ksEePl5eQS_Tr66wi_27NImNb1fi-bcDCGeaH=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Ankith+hotel+ujire/data=!4m7!3m6!1s0x3ba4b79c5b0be72f:0x3e5431d9a5ac2e1d!8m2!3d12.9954759!4d75.3289337!16s%2Fg%2F11vj6421k8!19sChIJL-cLW5y3pDsRHS6spdkxVD4"
+    ]
+  },
+  {
+    "id": 205,
+    "category": "food",
+    "name": "Ashirwad’s Mini Kadal",
+    "area": "Ujire",
+    "landmark": "NH 73",
+    "description": "Roadside restaurant.",
+    "diet": "unknown",
+    "temporaryClosure": true,
+    "map": "https://www.google.com/maps/place/Ashirwad%27S+Mini+Kadal/data=!4m7!3m6!1s0x3ba4b77bacad41b1:0x9c64ce31ccf19454!8m2!3d12.9962548!4d75.3239648!16s%2Fg%2F11hypg8_rt!19sChIJsUGtrHu3pDsRVJTxzDHOZJw",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WiN1kzS6JTIeHjC05AGOmr4Lg08tVrqgGjuba2ebAkqzAOb3LNpCsXAcaZ9ZSSpIIg1ddAuvHsr6zr8NZiResygSYxB-UEZqG7wAukr0tP0kRC_rUDOtU-J1kO7SgvTMDfk9ELQ=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Ashirwad%27S+Mini+Kadal/data=!4m7!3m6!1s0x3ba4b77bacad41b1:0x9c64ce31ccf19454!8m2!3d12.9962548!4d75.3239648!16s%2Fg%2F11hypg8_rt!19sChIJsUGtrHu3pDsRVJTxzDHOZJw"
+    ]
+  },
+  {
+    "id": 192,
+    "category": "food",
+    "name": "Hotel Guruprasad",
+    "area": "Ujire",
+    "landmark": "Main Road, Ujire Gate",
+    "description": "Vegetarian restaurant near the gateway.",
+    "diet": "veg",
+    "temporaryClosure": true,
+    "map": "https://www.google.com/maps/place/Hotel+Guruprasad/data=!4m7!3m6!1s0x3ba4b70067e36dc3:0x5de3616c8628a8d4!8m2!3d12.995785!4d75.3293554!16s%2Fg%2F11lv99kk63!19sChIJw23jZwC3pDsR1Kgohmxh410",
+    "source": "https://restaurant-guru.in/Ujire",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wi5NgGUhOVmmSv4WfdHPRxgGT0rLCIObxOLijaCeOEgR-mBCtP6OBWyPvX5lBY7C79NqVsLr47tv4M5L-QxbGSip1zSj7_uAZZPy96B7Lq-eQYUzwpo26_Tq7vubdWGygspzRmf=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Hotel+Guruprasad/data=!4m7!3m6!1s0x3ba4b70067e36dc3:0x5de3616c8628a8d4!8m2!3d12.995785!4d75.3293554!16s%2Fg%2F11lv99kk63!19sChIJw23jZwC3pDsR1Kgohmxh410"
+    ]
+  },
+  {
+    "id": 198,
+    "category": "food",
+    "name": "Sri Sai Juice and Fresh Hot Chips",
+    "area": "Ujire",
+    "landmark": "College Road",
+    "description": "Juices, snacks and chicken fried rice.",
+    "diet": "nonveg",
+    "temporaryClosure": true,
+    "map": "https://www.google.com/maps/place/Sri+Sai+juice+%26+fresh+hot+Chips/data=!4m7!3m6!1s0x3ba4b72bff058c79:0xa70975d5125d77b2!8m2!3d12.9882336!4d75.3351209!16s%2Fg%2F11s1sqb32j!19sChIJeYwF_yu3pDsRsnddEtV1Cac",
+    "source": "https://indiarestros.com/r/sri-sai-juice-and-fresh-hot-chips-ujire-locality-zgqpnfynj9",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wh6Am7hgmdj2zEB85_HxBR8icnHq_Ca3LMkxKgqGxwOuWBC5YJmVB552wOImcLAMgdyu1kWreyfxey41SAfLRDGR6CFpndyK_oGX7RSOggZ11iXYXc7T6ceZYt2bVJv5G-ZgGMt6w=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Sri+Sai+juice+%26+fresh+hot+Chips/data=!4m7!3m6!1s0x3ba4b72bff058c79:0xa70975d5125d77b2!8m2!3d12.9882336!4d75.3351209!16s%2Fg%2F11s1sqb32j!19sChIJeYwF_yu3pDsRsnddEtV1Cac"
+    ]
   }
 ]

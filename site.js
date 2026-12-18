@@ -76,14 +76,34 @@ async function news(limit=20) {
   }
 }
 const types = {
-  nature:'Hills & trails', falls:'Waterfalls', rivers:'Rivers & lakes', parks:'Parks & gardens',
+  food:'Hotels & restaurants', nature:'Hills & trails', falls:'Waterfalls', rivers:'Rivers & lakes', parks:'Parks & gardens',
   historical:'Heritage & museums', temples:'Temples', jain:'Jain sites', churches:'Churches',
   mosques:'Mosques & dargahs', education:'Schools & colleges'
 };
-const directoryUrl = '/explore.json?v=lake137';
+const directoryUrl = '/explore.json?v=food80';
+const foodLabels = {
+  veg:'Veg menu', nonveg:'Serves non-veg', egg:'Contains egg',
+  unknown:'Check with outlet', stay:'Lodging'
+};
+function foodInfo(place) {
+  if (!place.diet) return '';
+  return `<div class="food-info"><span class="diet ${place.diet}">${foodLabels[place.diet]}</span>
+    ${place.temporaryClosure?'<strong>Temporarily closed</strong>':''}</div>
+    <span class="landmark">${escapeText(place.landmark)}</span>`;
+}
 function placeText(place) {
   const aliases = {mosques:'masjid',churches:'church',jain:'basadi',education:'school college',falls:'falls arbi'};
-  return [place.name,place.area,place.description,place.aliases,types[place.category],aliases[place.category]].join(' ').toLowerCase();
+  return [place.name,place.area,place.description,place.diet?"Ujire restaurant hotel food dining eatery":null,place.landmark,foodLabels[place.diet],place.aliases,types[place.category],aliases[place.category]].join(' ').toLowerCase();
+}
+function placeMatches(place, search, anyWord=false) {
+  const terms=search.toLowerCase().replace(/\bnon[ -]?veg(?:etarian)?\b/g,'nonveg')
+    .replace(/\bpure[ -]?veg(?:etarian)?\b/g,'veg').trim().split(/\s+/);
+  const menu=terms.find(t=>['veg','vegetarian','nonveg'].includes(t));
+  if(menu && place.diet!==(menu==='nonveg'?'nonveg':'veg')) return false;
+  const words=terms.filter(t=>t!==menu);
+  const text=placeText(place).replace(/[’']/g,'');
+  const contains=w=>text.includes(w.replace(/[’']/g,''));
+  return anyWord && !menu ? words.some(contains) : words.every(contains);
 }
 function placeUrl(id) {
   return id<=5 ? '/locations/'+id+'/' : '/locations/?place='+id;
@@ -120,13 +140,15 @@ function placeCards(list) {
   </article>` : `<a class="card place-card" href="${placeUrl(place.id)}">
     ${placeImage(place)}
     <div class="pad"><span class="source">${types[place.category]}</span>
-    <h3>${escapeText(place.name)}</h3><span class="muted">${escapeText(place.area)}</span>${place.photoCaption ? `<small class="scene">${escapeText(place.photoCaption)}</small>` : ''}</div>
+    <h3>${escapeText(place.name)}</h3>${place.diet?foodInfo(place):`<span class="muted">${escapeText(place.area)}</span>`}${place.photoCaption ? `<small class="scene">${escapeText(place.photoCaption)}</small>` : ''}</div>
   </a>`).join('');
 }
 function showPlace(place,places) {
   const {category,name,area,description,map,source,credit} = place;
   const back = '/locations/?type='+category;
   const access = {
+    food:place.listingOnly?'Check the address and current menu before visiting. The map opens a name search.':
+      place.diet==='stay'?'Contact the property to check room availability and meals.':'Menus can change. Ask the outlet about ingredients and shared cooking equipment.',
     nature:'Check forest access, permits and weather before setting out. A summit pin is not a trailhead.',
     falls:'Check seasonal closures and access with the forest office. A waterfall pin marks the feature, not an entry point.',
     rivers:'The map identifies the waterway or nearby locality. Public access and swimming conditions vary.',
@@ -138,7 +160,7 @@ function showPlace(place,places) {
       <div>${placeImage(place,true)}
       ${credit?`<small>Photo · <a href="${escapeText(credit[2])}">${escapeText(credit[0])}</a> · ${credit[3]?`<a href="${escapeText(credit[3])}">${escapeText(credit[1])}</a>`:escapeText(credit[1])}</small>`:''}</div>
       <div><p class="source">${escapeText(area)}</p><h1>${escapeText(name)}</h1>
-      <p>${escapeText(description)}</p>
+      ${foodInfo(place)}<p>${escapeText(description)}</p>
       <p class="muted">${access[category]||(['temples','mosques','churches','jain'].includes(category)?'Check visiting hours, entry customs and photography rules locally.':'')}</p>
       <a class="button" href="${escapeText(map)}">Open in Google Maps ↗</a>
       ${source?`<a class="ref" href="${escapeText(source)}">${source.includes('openstreetmap')?'© OpenStreetMap contributors':'Source'} ↗</a>`:''}</div>
@@ -151,30 +173,51 @@ function directory(places) {
   let type = params.get('type') || legacy;
   if (!Object.hasOwn(types,type)) type='';
   const areas = [...new Set(places.map(p=>p.area))].sort();
-  main.innerHTML = `<h1>Explore Ujire</h1><p class="muted">Schools and colleges in Ujire · Places to visit across Belthangady taluk and the nearby Ghats</p>
+  main.innerHTML = `<h1>Explore Ujire</h1><p class="muted">Hotels, restaurants, schools and colleges in Ujire · Places to visit across Belthangady taluk and the nearby Ghats</p>
   <div class="finder"><input type="search" placeholder="Search by name, village or landmark" aria-label="Search places">
     <select aria-label="Choose locality"><option value="">All localities</option>${areas.map(a=>`<option>${escapeText(a)}</option>`).join('')}</select>
     <button id="reset">Clear filters</button></div>
   <select class="mobile-types" aria-label="Place category"></select><div class="chips" id="categories"></div>
-  <div class="row"><strong id="count" aria-live="polite"></strong></div><div class="grid" id="results"></div><small class="gap">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="${directoryUrl}">Directory data</a> · OpenStreetMap data under ODbL</small>`;
+  <section id="food-options" aria-label="Ujire dining filters" hidden>
+    <div id="diet-filters"></div>
+    <small>Veg menu means the published menu or listing is vegetarian. Places serving non-veg may also offer veg dishes. Confirm ingredients with the outlet.</small>
+  </section>
+  <div class="row"><strong id="count"  aria-live="polite"></strong></div><div class="grid" id="results"></div><small class="gap">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="${directoryUrl}">Directory data</a> · OpenStreetMap data under ODbL</small>`;
   const input=main.querySelector('input');
   const locality=main.querySelector('select');
   input.value=query;
   if(areas.includes(params.get('area'))) locality.value=params.get('area');
   const picker=main.querySelector('.mobile-types');
+  const foodOptions=main.querySelector('#food-options');
+  const dietFilters=main.querySelector('#diet-filters');
+  let diet=Object.hasOwn(foodLabels,params.get('diet'))?params.get('diet'):'';
+  dietFilters.onclick=e=>{
+    const button=e.target.closest('button');
+    if(button){diet=button.dataset.diet;render();dietFilters.querySelector('[aria-pressed=true]').focus({preventScroll:true})}
+  };
   picker.onchange=()=>{type=picker.value;render()};
   function render() {
-    const words=input.value.toLowerCase().trim().split(/\s+/);
-    const candidates=places.filter(p=>(!locality.value || p.area===locality.value) && words.every(w=>placeText(p).includes(w)));
-    const visible=candidates.filter(p=>!type || p.category===type);
+    const candidates=places.filter(p=>(!locality.value || p.area===locality.value) && placeMatches(p,input.value));
+    if(type!=='food') diet='';
+    foodOptions.hidden=type!=='food';
+    const group=candidates.filter(p=>!type || p.category===type);
+    if(type==='food'){
+      dietFilters.innerHTML=Object.entries({'':'All',...foodLabels}).map(([key,label])=>{
+        const total=key?group.filter(p=>p.diet===key).length:group.length;
+        return `<button type="button" data-diet="${key}" aria-pressed="${diet===key}">${label} · ${total}</button>`;
+      }).join('');
+    }
+    const visible=group.filter(p=>!diet || p.diet===diet);
     const filters=new URLSearchParams();
     if (input.value) filters.set('q',input.value);
     if (locality.value) filters.set('area',locality.value);
     if (type) filters.set('type',type);
+    if (diet) filters.set('diet',diet);
     history.replaceState(null,'','/locations/'+(filters.size?'?'+filters:''));
     document.querySelector('#categories').innerHTML=Object.entries({'':'All places',...types}).map(([key,label])=>{
       const count=key?candidates.filter(p=>p.category===key).length:candidates.length;
       const next=new URLSearchParams(filters);
+      if(key!=='food') next.delete('diet');
       if(key) next.set('type',key); else next.delete('type');
       return `<a class="${type===key?'selected':''}" href="/locations/?${next}">${label} · ${count}</a>`;
     }).join('');
@@ -183,7 +226,7 @@ function directory(places) {
       return new Option(link.textContent,key,false,key===type);
     }));
     document.querySelector('#count').textContent=visible.length+' '+(visible.length===1?'place':'places');
-    document.querySelector('#results').innerHTML=placeCards(visible) || '<p>No places match. Try another village or clear the filters.</p>';
+    document.querySelector('#results').innerHTML=placeCards(visible) || '<p>No places match. Try another search or clear the filters.</p>';
   }
   input.oninput=render;
   locality.onchange=render;
@@ -377,7 +420,7 @@ async function start() {
   } else if (area==='ask') {
     const found = serviceCards(services.filter(matches));
     const numbers = calls(contacts.filter(pair=>matches(pair.join(' '))));
-    const foundPlaces = (await json(directoryUrl)).filter(p=>matches(placeText(p)));
+    const foundPlaces = (await json(directoryUrl)).filter(p=>placeMatches(p,query,true));
     const places = placeCards(foundPlaces.slice(0,9));
     main.innerHTML = `<h1>Search Ujire</h1>${search()}
     ${found?'<section class="grid">'+found+'</section>':''}

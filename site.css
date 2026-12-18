@@ -274,3 +274,19 @@ footer .brand-logo{width:44px}
 }
 .street-preview{display:block}
 .guide-detail>div{min-width:0}
+
+#food-options{margin:12px 0 20px;padding:16px;background:#fff;border:1px solid var(--line);border-radius:16px}
+#food-options[hidden]{display:none}
+#diet-filters,.food-info{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+#diet-filters button,.diet{font:inherit;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:7px;color:var(--navy);background:#fff;border:1px solid #ded7cd;padding:8px 12px;border-radius:24px}
+#diet-filters button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--navy);border-color:var(--navy);background:#fff3d9}
+#diet-filters button:hover{border-color:var(--navy)}
+.food-info{margin-top:12px;font-size:14px}
+.diet{background:#f2f3f6;padding:5px 10px;border:0}
+.diet.veg{color:#126339;background:#e8f6ed}
+.diet.nonveg{color:#90331f;background:#fff0e9}
+.diet.egg{color:#754200;background:#fff3d6}
+.diet.veg:before,.diet.nonveg:before,[data-diet=veg]:before,[data-diet=nonveg]:before{content:'';width:10px;height:10px;border-radius:50%;background:#187243}
+.diet.nonveg:before,[data-diet=nonveg]:before{background:#a33922;border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.landmark{display:block;color:var(--muted);font-size:15px}
+.food-info strong{color:#983122}
