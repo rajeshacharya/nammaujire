@@ -252,3 +252,12 @@ footer .brand-logo{width:44px}
  .hero p{max-width:min(70%,370px)}
  .hero::before{top:auto;bottom:80px;left:86%;height:min(39vw,165px);opacity:.55}
 }
+
+/* Preserve full portrait views and keep landscape previews sharp. */
+.guide-detail img.cover{object-fit:contain;background:#f5f1e8}
+.place-card img.photo[src*="/images/places/"]{object-position:center 40%}
+.place-card img:is([src$="/8.webp"],[src$="/51.webp"],[src$="/67.webp"],[src$="/132.webp"]){
+ object-fit:contain;background:#12294a
+}
+.grid .place-card.compact{align-self:start}
+.guide-detail small a{text-decoration:underline;text-underline-offset:3px}

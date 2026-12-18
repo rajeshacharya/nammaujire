@@ -78,7 +78,13 @@
     "category": "churches",
     "description": "The Catholic parish church on the Ujire side of the Belthangady deanery.",
     "map": "https://www.google.com/maps/search/?api=1&query=13.0030207%2C75.339625",
-    "source": "https://www.openstreetmap.org/node/1719092097"
+    "source": "https://www.openstreetmap.org/node/1719092097",
+    "credit": [
+      "Diocese of Mangalore",
+      "Source preview",
+      "https://dioceseofmangalore.com/parishes/u/ujire/"
+    ],
+    "image": "/images/places/7.webp"
   },
   {
     "id": 8,
@@ -87,7 +93,13 @@
     "category": "temples",
     "description": "A town-centre shrine dedicated to Janardhana, close to Ujire’s main junction.",
     "map": "https://www.google.com/maps/search/?api=1&query=12.9963705%2C75.3302271",
-    "source": "https://www.openstreetmap.org/node/1719092090"
+    "source": "https://www.openstreetmap.org/node/1719092090",
+    "credit": [
+      "Prajavani",
+      "Source preview",
+      "https://www.prajavani.net/district/dakshina-kannada/ujire-janardana-temple-brahmakalasha-festival-3803788"
+    ],
+    "image": "/images/places/8.webp"
   },
   {
     "id": 9,
@@ -461,7 +473,13 @@
     "category": "education",
     "description": "The town’s SDM PU college for first and second PUC.",
     "map": "https://www.google.com/maps/search/?api=1&query=12.9915198%2C75.331418",
-    "source": "https://www.openstreetmap.org/node/1719438188"
+    "source": "https://www.openstreetmap.org/node/1719438188",
+    "credit": [
+      "SDM Educational Society",
+      "Source preview",
+      "https://www.sdmesociety.in/sdm-pu-college-ujire-2/"
+    ],
+    "image": "/images/places/35.webp"
   },
   {
     "id": 36,
@@ -470,7 +488,13 @@
     "category": "education",
     "description": "SDM’s residential pre-university programme.",
     "map": "https://www.google.com/maps/search/?api=1&query=SDM+Residential+PU+College%2C+Ujire%2C+Belthangady%2C+Karnataka",
-    "source": "https://www.sdmesociety.in/institutions/"
+    "source": "https://www.sdmesociety.in/institutions/",
+    "credit": [
+      "SDM Educational Society",
+      "Source preview",
+      "https://www.sdmesociety.in/sdm-residential-pu-college-ujire/"
+    ],
+    "image": "/images/places/36.webp"
   },
   {
     "id": 37,
@@ -479,7 +503,13 @@
     "category": "education",
     "description": "Teacher education college offering the B.Ed. programme.",
     "map": "https://www.google.com/maps/search/?api=1&query=SDM+College+of+Education%2C+Ujire%2C+Belthangady%2C+Karnataka",
-    "source": "https://www.sdmesociety.in/institutions/"
+    "source": "https://www.sdmesociety.in/institutions/",
+    "credit": [
+      "SDM Educational Society",
+      "Source preview",
+      "https://www.sdmesociety.in/sdm-b-ed-college-ujire/"
+    ],
+    "image": "/images/places/37.webp"
   },
   {
     "id": 38,
@@ -488,7 +518,13 @@
     "category": "education",
     "description": "Teacher training institute also listed as SDM D.Ed. College.",
     "map": "https://www.google.com/maps/search/?api=1&query=SDM+Institute+of+Education%2C+Ujire%2C+Belthangady%2C+Karnataka",
-    "source": "https://www.sdmesociety.in/institutions/"
+    "source": "https://www.sdmesociety.in/institutions/",
+    "credit": [
+      "SDM Educational Society",
+      "Source preview",
+      "https://www.sdmesociety.in/sdm-d-ed-college-ujire/"
+    ],
+    "image": "/images/places/38.webp"
   },
   {
     "id": 39,
@@ -497,7 +533,13 @@
     "category": "education",
     "description": "Technical diploma college in Ujire.",
     "map": "https://www.google.com/maps/search/?api=1&query=SDM+Polytechnic%2C+Ujire%2C+Belthangady%2C+Karnataka",
-    "source": "https://www.sdmesociety.in/institutions/"
+    "source": "https://www.sdmesociety.in/institutions/",
+    "credit": [
+      "SDM Educational Society",
+      "Source preview",
+      "https://www.sdmesociety.in/sdm-polytechnic-ujire/"
+    ],
+    "image": "/images/places/39.webp"
   },
   {
     "id": 40,
@@ -524,7 +566,13 @@
     "category": "education",
     "description": "The CBSE school in the SDM group, separate from the state syllabus school.",
     "map": "https://www.google.com/maps/search/?api=1&query=12.9883088%2C75.330626",
-    "source": "https://www.openstreetmap.org/node/9493190168"
+    "source": "https://www.openstreetmap.org/node/9493190168",
+    "credit": [
+      "SDM English Medium School",
+      "Source preview",
+      "https://sdmemsujire.in/about/"
+    ],
+    "image": "/images/places/42.webp"
   },
   {
     "id": 43,
@@ -585,7 +633,13 @@
     "category": "falls",
     "description": "A mountain stream cascade in the Elaneeru area towards the Ghats.",
     "map": "https://www.google.com/maps/search/?api=1&query=13.1780076%2C75.3446843",
-    "source": "https://www.openstreetmap.org/node/5324733346"
+    "source": "https://www.openstreetmap.org/node/5324733346",
+    "credit": [
+      "Trawell",
+      "Source preview",
+      "https://www.trawell.in/karnataka/chikmagalur/elaneeru-falls"
+    ],
+    "image": "/images/places/48.webp"
   },
   {
     "id": 49,
@@ -603,7 +657,13 @@
     "category": "nature",
     "description": "A rocky peak along the Charmadi mountain range.",
     "map": "https://www.google.com/maps/search/?api=1&query=13.0974661%2C75.4679037",
-    "source": "https://www.openstreetmap.org/node/9008195940"
+    "source": "https://www.openstreetmap.org/node/9008195940",
+    "credit": [
+      "Sarathy PB",
+      "Source preview",
+      "https://www.sarathythetraveler.com/2016/10/balekallu-kodekallu-and-jenkallu-guuda.html"
+    ],
+    "image": "/images/places/50.webp"
   },
   {
     "id": 51,
@@ -612,7 +672,13 @@
     "category": "nature",
     "description": "The transition from shaded trail to open grassland on the Bandaje trek.",
     "map": "https://www.google.com/maps/search/?api=1&query=13.0982727%2C75.4142097",
-    "source": "https://www.openstreetmap.org/node/1621172478"
+    "source": "https://www.openstreetmap.org/node/1621172478",
+    "credit": [
+      "Go Chaarana",
+      "Source preview",
+      "https://gochaarana.com/treks/bandaje-falls-trek/"
+    ],
+    "image": "/images/places/51.webp"
   },
   {
     "id": 52,
@@ -621,7 +687,13 @@
     "category": "nature",
     "description": "An escarpment viewpoint overlooking forested valleys near the taluk boundary.",
     "map": "https://www.google.com/maps/search/?api=1&query=13.1641263%2C75.3977743",
-    "source": "https://www.openstreetmap.org/node/2354398528"
+    "source": "https://www.openstreetmap.org/node/2354398528",
+    "credit": [
+      "Tripoto",
+      "Source preview",
+      "https://www.tripoto.com/karnataka/trips/ghatikallu-an-unknown-paradise-2923"
+    ],
+    "image": "/images/places/52.webp"
   },
   {
     "id": 53,
@@ -630,7 +702,14 @@
     "category": "nature",
     "description": "A ridge viewpoint near Ghatikallu on the highland side of the taluk boundary.",
     "map": "https://www.google.com/maps/search/?api=1&query=13.1652831%2C75.3963046",
-    "source": "https://www.openstreetmap.org/node/6869026954"
+    "source": "https://www.openstreetmap.org/node/6869026954",
+    "credit": [
+      "Vikramkkl",
+      "CC BY-SA 4.0",
+      "https://commons.wikimedia.org/wiki/File:Maidadi%2C_Kalasa.jpg",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "image": "/images/places/53.webp"
   },
   {
     "id": 54,
@@ -657,7 +736,13 @@
     "category": "rivers",
     "description": "The river by Shishileshwara Temple and its community fish sanctuary.",
     "map": "https://www.google.com/maps/search/?api=1&query=Shishileshwara+Temple+Shishila",
-    "source": "https://www.openstreetmap.org/way/155559035"
+    "source": "https://www.openstreetmap.org/way/155559035",
+    "credit": [
+      "Wikimedia Commons",
+      "Public domain",
+      "https://commons.wikimedia.org/wiki/File:Shishila_temple_fish_conservation_-_shishila_river_and_forest.JPG"
+    ],
+    "image": "/images/places/56.webp"
   },
   {
     "id": 57,
@@ -666,7 +751,14 @@
     "category": "historical",
     "description": "A collection of historic automobiles, separate from the Manjusha collection.",
     "map": "https://www.google.com/maps/search/?api=1&query=Vintage+Car+Museum%2C+Dharmasthala%2C+Belthangady%2C+Karnataka",
-    "source": "https://www.shridharmasthala.org/history/place-to-visit"
+    "source": "https://www.shridharmasthala.org/history/place-to-visit",
+    "credit": [
+      "Gowthami k",
+      "CC BY-SA 3.0",
+      "https://commons.wikimedia.org/wiki/File:Manjusha_Car_Museum.JPG",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "image": "/images/places/57.webp"
   },
   {
     "id": 58,
@@ -693,7 +785,14 @@
     "category": "temples",
     "description": "The hill shrine associated with Annappa Swamy and the guardian deities of Dharmasthala. The Kshetra lists entry restrictions for women and children.",
     "map": "https://www.google.com/maps/search/?api=1&query=Annappa+Swamy+Betta%2C+Dharmasthala%2C+Belthangady%2C+Karnataka",
-    "source": "https://www.shridharmasthala.org/history/place-to-visit"
+    "source": "https://www.shridharmasthala.org/history/place-to-visit",
+    "credit": [
+      "Gpkp",
+      "CC BY-SA 4.0",
+      "https://commons.wikimedia.org/wiki/File:Annappa_swamy_hill%2C_Dharmasthala_%282025%29.jpg",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "image": "/images/places/60.webp"
   },
   {
     "id": 61,
@@ -702,7 +801,13 @@
     "category": "temples",
     "description": "A Rama temple and spiritual centre on the route between Ujire and Dharmasthala.",
     "map": "https://www.google.com/maps/search/?api=1&query=12.9702987%2C75.3605676",
-    "source": "https://www.openstreetmap.org/node/6813036350"
+    "source": "https://www.openstreetmap.org/node/6813036350",
+    "credit": [
+      "Karnataka Tourism",
+      "Source preview",
+      "https://karnatakatourism.org/tour-item/shree-rama-kshethra-mahasamsthanam/"
+    ],
+    "image": "/images/places/61.webp"
   },
   {
     "id": 62,
@@ -757,7 +862,13 @@
     "category": "mosques",
     "description": "A pilgrimage shrine at Kajoor in the foothills of the Western Ghats.",
     "map": "https://www.google.com/maps/search/?api=1&query=Kajoor+Dargah+Shareef%2C+Malavanthige%2C+Belthangady%2C+Karnataka",
-    "source": "https://www.justdial.com/Belthangady/Kajoor-Darga-Shareef-Malavanthige/9999P8256-8256-180224164243-M6W2_BZDET"
+    "source": "https://www.justdial.com/Belthangady/Kajoor-Darga-Shareef-Malavanthige/9999P8256-8256-180224164243-M6W2_BZDET",
+    "credit": [
+      "Kannada Prabha",
+      "Source preview",
+      "https://www.kannadaprabha.in/karnataka-news/uroos-celebration-at-kajoor-dargah-sharif-from-today/articleshow-hdf5i0g"
+    ],
+    "image": "/images/places/67.webp"
   },
   {
     "id": 68,
@@ -810,7 +921,13 @@
     "category": "churches",
     "description": "The Catholic parish church serving the Badyar community.",
     "map": "https://www.google.com/maps/search/?api=1&query=St.+Raphael+Church%2C+Badyar%2C+Belthangady%2C+Karnataka",
-    "source": "https://dioceseofmangalore.com/diocese/deaneries/"
+    "source": "https://dioceseofmangalore.com/diocese/deaneries/",
+    "credit": [
+      "Diocese of Mangalore",
+      "Source preview",
+      "https://dioceseofmangalore.com/parishes/b/badyar/"
+    ],
+    "image": "/images/places/73.webp"
   },
   {
     "id": 74,
@@ -828,7 +945,13 @@
     "category": "temples",
     "description": "Local place of worship · Kokkada. Use the mapped location to distinguish it from similarly named sites.",
     "map": "https://www.google.com/maps/search/?api=1&query=12.8589653%2C75.4043508",
-    "source": "https://www.openstreetmap.org/node/5308376515"
+    "source": "https://www.openstreetmap.org/node/5308376515",
+    "credit": [
+      "Vaidyanatheshwara Residency",
+      "Source preview",
+      "https://vaidyanatheshwararesidency.com/Attractions"
+    ],
+    "image": "/images/places/75.webp"
   },
   {
     "id": 76,
@@ -936,7 +1059,13 @@
     "category": "churches",
     "description": "The Arva parish church, dedicated to St. Peter Claver, dates to 1914.",
     "map": "https://www.google.com/maps/search/?api=1&query=13.0536126%2C75.212717",
-    "source": "https://dioceseofmangalore.com/parishes/a/arva/"
+    "source": "https://dioceseofmangalore.com/parishes/a/arva/",
+    "credit": [
+      "Diocese of Mangalore",
+      "Source preview",
+      "https://dioceseofmangalore.com/parishes/a/arva/"
+    ],
+    "image": "/images/places/87.webp"
   },
   {
     "id": 88,
@@ -945,7 +1074,13 @@
     "category": "rivers",
     "description": "A forest river in the eastern hills.",
     "map": "https://www.google.com/maps/search/?api=1&query=Kabbinale+River%2C+Kabbinale%2C+Belthangady%2C+Karnataka",
-    "source": "https://www.openstreetmap.org/way/98200550"
+    "source": "https://www.openstreetmap.org/way/98200550",
+    "credit": [
+      "Afzalul Haque Ansari",
+      "Source preview",
+      "https://prithayan.blogspot.com/2013/06/the-adventures-in-kabbinale-forest.html"
+    ],
+    "image": "/images/places/88.webp"
   },
   {
     "id": 89,
@@ -1053,7 +1188,13 @@
     "category": "nature",
     "description": "A village near Naravi recognised in the 2024 national tourism village awards. Its foothill landscape includes Arbi Falls.",
     "map": "https://www.google.com/maps/search/?api=1&query=Kuthlur+Belthangady",
-    "source": "https://www.karnataka.com/mangalore/kuthlur/"
+    "source": "https://www.karnataka.com/mangalore/kuthlur/",
+    "credit": [
+      "Travel News Digest",
+      "Source preview",
+      "https://travelnewsdigest.in/digests/karnatakas-kuthlur-village-selected-as-best-tourism-village"
+    ],
+    "image": "/images/places/100.webp"
   },
   {
     "id": 101,
@@ -1062,7 +1203,13 @@
     "category": "churches",
     "description": "Catholic parish in the Belthangady deanery of the Diocese of Mangalore. Check the parish directory for local contacts.",
     "map": "https://www.google.com/maps/search/?api=1&query=St.+Sebastian+Church%2C+Gardady%2C+Belthangady%2C+Karnataka",
-    "source": "https://dioceseofmangalore.com/parishes/g/gardady/"
+    "source": "https://dioceseofmangalore.com/parishes/g/gardady/",
+    "credit": [
+      "Diocese of Mangalore",
+      "Source preview",
+      "https://dioceseofmangalore.com/parishes/g/gardady/"
+    ],
+    "image": "/images/places/101.webp"
   },
   {
     "id": 102,
@@ -1071,7 +1218,13 @@
     "category": "churches",
     "description": "Catholic parish in the Belthangady deanery of the Diocese of Mangalore. Check the parish directory for local contacts.",
     "map": "https://www.google.com/maps/search/?api=1&query=Indabettu+Parish+Church%2C+Indabettu%2C+Belthangady%2C+Karnataka",
-    "source": "https://dioceseofmangalore.com/diocese/deaneries/"
+    "source": "https://dioceseofmangalore.com/diocese/deaneries/",
+    "credit": [
+      "Diocese of Mangalore",
+      "Source preview",
+      "https://dioceseofmangalore.com/parishes/i/indubettu/"
+    ],
+    "image": "/images/places/102.webp"
   },
   {
     "id": 103,
@@ -1080,7 +1233,13 @@
     "category": "churches",
     "description": "Catholic parish in the Belthangady deanery of the Diocese of Mangalore. Check the parish directory for local contacts.",
     "map": "https://www.google.com/maps/search/?api=1&query=Sacred+Heart+of+Jesus+Church%2C+Madanthyar%2C+Belthangady%2C+Karnataka",
-    "source": "https://dioceseofmangalore.com/parishes/m/madanthyar/"
+    "source": "https://dioceseofmangalore.com/parishes/m/madanthyar/",
+    "credit": [
+      "Diocese of Mangalore",
+      "Source preview",
+      "https://dioceseofmangalore.com/parishes/m/madanthyar/"
+    ],
+    "image": "/images/places/103.webp"
   },
   {
     "id": 104,
@@ -1089,7 +1248,13 @@
     "category": "churches",
     "description": "Catholic parish in the Belthangady deanery of the Diocese of Mangalore. Check the parish directory for local contacts.",
     "map": "https://www.google.com/maps/search/?api=1&query=Holy+Cross+Church%2C+Manjotti%2C+Belthangady%2C+Karnataka",
-    "source": "https://dioceseofmangalore.com/parishes/m/manjotti/"
+    "source": "https://dioceseofmangalore.com/parishes/m/manjotti/",
+    "credit": [
+      "Diocese of Mangalore",
+      "Source preview",
+      "https://dioceseofmangalore.com/parishes/m/manjotti/"
+    ],
+    "image": "/images/places/104.webp"
   },
   {
     "id": 105,
@@ -1098,7 +1263,13 @@
     "category": "churches",
     "description": "Catholic parish in the Belthangady deanery of the Diocese of Mangalore. Check the parish directory for local contacts.",
     "map": "https://www.google.com/maps/search/?api=1&query=St.+Ann+Church%2C+Nala%2C+Belthangady%2C+Karnataka",
-    "source": "https://dioceseofmangalore.com/diocese/deaneries/"
+    "source": "https://dioceseofmangalore.com/diocese/deaneries/",
+    "credit": [
+      "Diocese of Mangalore",
+      "Source preview",
+      "https://dioceseofmangalore.com/parishes/n/nala-mavinakatte/"
+    ],
+    "image": "/images/places/105.webp"
   },
   {
     "id": 106,
@@ -1107,7 +1278,13 @@
     "category": "churches",
     "description": "Catholic parish in the Belthangady deanery of the Diocese of Mangalore. Check the parish directory for local contacts.",
     "map": "https://www.google.com/maps/search/?api=1&query=St.+Anthony+Church%2C+Naravi%2C+Belthangady%2C+Karnataka",
-    "source": "https://dioceseofmangalore.com/parishes/n/naravi/"
+    "source": "https://dioceseofmangalore.com/parishes/n/naravi/",
+    "credit": [
+      "Diocese of Mangalore",
+      "Source preview",
+      "https://dioceseofmangalore.com/parishes/n/naravi/"
+    ],
+    "image": "/images/places/106.webp"
   },
   {
     "id": 107,
@@ -1116,7 +1293,13 @@
     "category": "churches",
     "description": "Catholic parish in the Belthangady deanery of the Diocese of Mangalore. Check the parish directory for local contacts.",
     "map": "https://www.google.com/maps/search/?api=1&query=Christ+the+King+Church%2C+Venur%2C+Belthangady%2C+Karnataka",
-    "source": "https://dioceseofmangalore.com/parishes/v/venur/"
+    "source": "https://dioceseofmangalore.com/parishes/v/venur/",
+    "credit": [
+      "Diocese of Mangalore",
+      "Source preview",
+      "https://dioceseofmangalore.com/parishes/v/venur/"
+    ],
+    "image": "/images/places/107.webp"
   },
   {
     "id": 108,
@@ -1278,7 +1461,13 @@
     "category": "temples",
     "description": "Local shrine listed under PIN 574214. Check the linked directory for the village location before travelling.",
     "map": "https://www.google.com/maps/search/?api=1&query=Kuthyaru+Shree+Somnatheswara+Temple%2C+Kuthyaru%2C+Belthangady%2C+Karnataka",
-    "source": "https://hindutemplemap.com/temples/kuthyaru-shree-somnatheswara-temple-beltangadi"
+    "source": "https://hindutemplemap.com/temples/kuthyaru-shree-somnatheswara-temple-beltangadi",
+    "credit": [
+      "Wikimapia",
+      "Source preview",
+      "https://wikimapia.org/627242/Kuthyaru-Shree-Somanatheshwara-Temple"
+    ],
+    "image": "/images/places/125.webp"
   },
   {
     "id": 126,
@@ -1341,7 +1530,14 @@
     "category": "historical",
     "description": "The ancestral home associated with the origin story of Dharmasthala and the Dharma Daivas.",
     "source": "https://www.shridharmasthala.org/history/place-to-visit",
-    "map": "https://www.google.com/maps/search/?api=1&query=Nelyadi+Beedu+Dharmasthala"
+    "map": "https://www.google.com/maps/search/?api=1&query=Nelyadi+Beedu+Dharmasthala",
+    "credit": [
+      "VASANTH S.N.",
+      "CC BY 4.0",
+      "https://commons.wikimedia.org/wiki/File:Nelyadi_Beedu.jpg",
+      "https://creativecommons.org/licenses/by/4.0/"
+    ],
+    "image": "/images/places/132.webp"
   },
   {
     "id": 133,
@@ -1350,7 +1546,14 @@
     "category": "historical",
     "description": "The community dining hall where the Kshetra serves meals to pilgrims.",
     "source": "https://www.shridharmasthala.org/history/place-to-visit",
-    "map": "https://www.google.com/maps/search/?api=1&query=Annapoorna+Dining+Hall+Dharmasthala"
+    "map": "https://www.google.com/maps/search/?api=1&query=Annapoorna+Dining+Hall+Dharmasthala",
+    "credit": [
+      "Gpkp",
+      "CC BY-SA 4.0",
+      "https://commons.wikimedia.org/wiki/File:Annapurna_lunch_centre%2C_Dharmasthala_%282025%29_01.jpg",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "image": "/images/places/133.webp"
   },
   {
     "id": 134,
@@ -1368,7 +1571,13 @@
     "name": "Kuthlur Arbi Falls",
     "description": "A waterfall in the wooded hills of Kuthlur village near Naravi. Ask locally about forest access before visiting.",
     "map": "https://www.google.com/maps/search/?api=1&query=Kuthlur+Arbi+Falls+Belthangady",
-    "source": "https://www.karnataka.com/mangalore/kuthlur/"
+    "source": "https://www.karnataka.com/mangalore/kuthlur/",
+    "credit": [
+      "The New Indian Express",
+      "Source preview",
+      "https://www.newindianexpress.com/states/karnataka/2024/Sep/27/kuthlur-village-in-karnataka-wins-national-award-for-adventure-tourism"
+    ],
+    "image": "/images/places/135.webp"
   },
   {
     "id": 136,
@@ -1377,6 +1586,12 @@
     "name": "RUDSET Institute - Ujire",
     "description": "The original Rural Development and Self Employment Training Institute, founded in 1982. See the institute page for current skill training programmes.",
     "map": "https://www.google.com/maps/search/?api=1&query=RUDSET+Institute+Ujire",
-    "source": "https://rudsetitraining.org/web/ujire/"
+    "source": "https://rudsetitraining.org/web/ujire/",
+    "credit": [
+      "RUDSET Institute",
+      "Source preview",
+      "https://rudsetujire.com/"
+    ],
+    "image": "/images/places/136.webp"
   }
 ]
