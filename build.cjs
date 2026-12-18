@@ -1,0 +1,81 @@
+// Run node build.cjs after editing site.js, template.html.txt or explore.json.
+const fs = require('node:fs'), vm = require('node:vm');
+process.chdir(__dirname);
+const read = name => fs.readFileSync(name,'utf8');
+const layout = read('template.html.txt');
+const base = 'https://nammaujire.com';
+const places = JSON.parse(read('explore.json'));
+const paths = new Set();
+const main = {}, newsBox = {};
+// Share the browser's card and guide renderers without network requests.
+const render = vm.runInNewContext(read('site.js').split('start().catch')[0]+
+  '\n({escapeText,types,directoryHeading,home,placeCards,showPlace,calls,contacts,services,serviceCards,renderNews,search})',{
+  location:new URL(base), URLSearchParams,
+  document:{addEventListener(){},querySelector(selector){return ({main,'#news':newsBox})[selector]}}
+});
+const {escapeText:esc,types,directoryHeading,home,placeCards,showPlace,calls,contacts,services,serviceCards,renderNews,search}=render;
+function page(path,title,description,body,id) {
+  if(paths.has(path)) throw Error(path);
+  const url=base+path, name='Namma Ujire';
+  const head=[
+    '<title>'+esc(title)+'</title>',
+    '<meta name="description" content="'+esc(description)+'">',
+    '<link rel="canonical" href="'+url+'">',
+    '<meta property="og:type" content="website">',
+    '<meta property="og:site_name" content="'+name+'">',
+    '<meta property="og:url" content="'+url+'">',
+    '<meta property="og:title" content="'+esc(title)+'">',
+    '<meta property="og:description" content="'+esc(description)+'">',
+    '<meta property="og:image" content="'+base+'/images/seal-384.png">'
+  ];
+  if(path==='/') {
+    const site={'@context':'https://schema.org','@type':'WebSite',name,alternateName:['ನಮ್ಮ ಉಜಿರೆ','NammaUjire'],url,inLanguage:['en-IN','kn-IN'],description};
+    head.push('<script type="application/ld+json">'+JSON.stringify(site)+'</script>');
+  }
+  if(path==='/ask/') head.push('<meta name="robots" content="noindex,follow">');
+  else paths.add(path);
+  const root='.'+path;
+  fs.mkdirSync(root,{recursive:true});
+  const content='<main class="wrap'+(path==='/'?' home':'')+'" id="main"'+(id?' data-page-id="'+id+'"':'')+'>'+body+'</main>';
+  fs.writeFileSync(root+'index.html',layout.replace('{{HEAD}}',()=>head.join('\n')).replace('{{MAIN}}',()=>content));
+}
+const stories=JSON.parse(read('news.json'));
+renderNews(stories,4);
+const featured=[3,6,2,4,15,27].map(id=>places.find(p=>p.id===id));
+page('/','Namma Ujire (ನಮ್ಮ ಉಜಿರೆ) | Ujire news and local guide',
+  'Explore Ujire in Dakshina Kannada, Karnataka. Read Kannada news, find hotels, restaurants, schools and local services, and discover places to visit around Belthangady.',
+  home().replace('Loading headlines…',()=>newsBox.innerHTML).replace('aria-label="Featured places">',tag=>tag+placeCards(featured)));
+renderNews(stories,20);
+page('/daily/','Ujire news in Kannada | ಉಜಿರೆ ಸುದ್ದಿ | Namma Ujire','Read Ujire headlines in Kannada from Suddi Udaya and Suddi Bidugade. Follow links to the original local reporting.',
+  '<h1>Ujire news</h1><p lang="kn">ಉಜಿರೆ ಸುದ್ದಿ</p><div class="panel" id="news">'+newsBox.innerHTML+'</div>');
+page('/services/','Local services in Ujire | Namma Ujire','Find plumbers, electricians, pharmacies, transport and shops in Ujire, or ask neighbours for a recommendation.',
+  '<h1>Local services in Ujire</h1><div class="grid">'+serviceCards(services)+'</div>');
+page('/contacts/','Emergency numbers for Ujire | Namma Ujire','Quick links to emergency, ambulance, fire and helpline numbers for residents and visitors in Ujire.',
+  '<h1>Emergency numbers</h1><div class="panel">'+calls(contacts)+'</div>');
+page('/community/','Ujire community questions and answers | Namma Ujire','Ask Ujire residents about local services, transport and places to visit. Reply to neighbours and vote on answers.',
+  '<h1>Ujire community questions</h1><p>Ask a question or share a local recommendation. Enable JavaScript to see and post replies.</p><a href="/services/">Find local services</a>');
+page('/ask/','Search Ujire | Namma Ujire','Search places, news and services in Ujire.','<h1>Search Ujire</h1>'+search());
+const groups={'':'All places',...types,lodging:'Hotels and lodges'};
+const route=key=>'/locations/'+(key?key+'/':'');
+const nav='<div class="chips">'+Object.entries(groups).map(([k,v])=>'<a href="'+route(k)+'">'+esc(v)+'</a>').join('')+'</div>';
+for(const key of Object.keys(groups)){
+  const stay=key==='lodging';
+  const list=places.filter(p=>!key || (stay?p.lodging:p.category===key));
+  if(!list.length) throw Error(key);
+  const heading=directoryHeading(stay?'food':key,stay?'stay':'');
+  const intro=key==='food'?'Find vegetarian and non-vegetarian food, small hotels, tea stalls and cafés in Ujire.':
+    stay?'Browse hotels, lodges, serviced apartments and homestays in Ujire, with landmarks and map links.':
+    key==='education'?'Explore schools and colleges in Ujire, Karnataka, with campus locations and directions.':
+    !key?'Find places to visit around Ujire and Belthangady, places to stay and eat, and local schools and colleges.':
+    'Find '+groups[key].toLowerCase()+' in and around Ujire and Belthangady, Karnataka. See locations, visitor notes and directions.';
+  page(route(key),heading+' | Namma Ujire',intro,'<h1>'+esc(heading)+'</h1><p>'+esc(intro)+'</p>'+nav+'<div class="grid">'+placeCards(list)+'</div>');
+}
+for(const p of places){
+  showPlace(p,places);
+  page('/locations/'+p.id+'/',p.name+' – '+p.area+' | Namma Ujire',
+    [p.name,p.landmark,p.area].filter(Boolean).join(', ')+'. '+p.description,main.innerHTML,p.id);
+}
+fs.writeFileSync('robots.txt','User-agent: *\nAllow: /\n\nSitemap: '+base+'/sitemap.xml\n');
+fs.writeFileSync('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
+  [...paths].map(path=>'  <url><loc>'+base+path+'</loc></url>').join('\n')+'\n</urlset>\n');
+console.log(paths.size,'sitemap URLs');

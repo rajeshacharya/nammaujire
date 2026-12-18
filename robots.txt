@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nammaujire.com/sitemap.xml

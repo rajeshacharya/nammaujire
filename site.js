@@ -110,7 +110,7 @@ function placeMatches(place, search, anyWord=false) {
   return anyWord && !menu ? words.some(contains) : words.every(contains);
 }
 function placeUrl(id) {
-  return id<=5 ? '/locations/'+id+'/' : '/locations/?place='+id;
+  return '/locations/'+id+'/';
 }
 // External previews can expire. Keep the original listing and map usable.
 document.addEventListener('error', event => {
@@ -149,7 +149,7 @@ function placeCards(list) {
 }
 function showPlace(place,places) {
   const {category,name,area,description,map,source,credit} = place;
-  const back = '/locations/?type='+category+(place.lodging?'&diet=stay':'');
+  const back = '/locations/'+(place.lodging?'lodging':category)+'/';
   const access = {
     food:place.listingOnly?'Check the address and current menu before visiting. The map opens a name search.':
       place.lodging?'Contact the property to check room availability and meals.':'Menus can change. Ask the outlet about ingredients and shared cooking equipment.',
@@ -170,11 +170,24 @@ function showPlace(place,places) {
       ${source?`<a class="ref" href="${escapeText(source)}">${source.includes('openstreetmap')?'© OpenStreetMap contributors':'Source'} ↗</a>`:''}</div>
     </article><section><h2>More ${place.lodging?'places to stay':types[category].toLowerCase()}</h2><div class="grid">${placeCards(related)}</div></section>`;
 }
+function directoryHeading(type,diet) {
+  if (type==='food' && diet==='stay') return 'Hotels and lodges in Ujire';
+  if (type==='food') return 'Hotels and restaurants in Ujire';
+  if (type==='education') return 'Schools and colleges in Ujire';
+  return type?types[type]+' around Ujire':'Explore Ujire';
+}
+function directoryPath(type,diet) {
+  const key=type==='food' && diet==='stay'?'lodging':type;
+  return '/locations/'+(key?key+'/':'');
+}
 function directory(places) {
   const legacy = path.split('/')[2];
   const place = places.find(p=>String(p.id)===(params.get('place')||legacy));
-  if (place) return showPlace(place,places);
-  let type = params.get('type') || legacy;
+  if (place) {
+
+    return showPlace(place,places);
+  }
+  let type = params.get('type') || (legacy==='lodging'?'food':legacy);
   if (!Object.hasOwn(types,type)) type='';
   const areas = [...new Set(places.map(p=>p.area))].sort();
   main.innerHTML = `<h1>Explore Ujire</h1><p class="muted">Hotels, restaurants, schools and colleges in Ujire · Places to visit across Belthangady taluk and the nearby Ghats</p>
@@ -196,7 +209,7 @@ function directory(places) {
   const foodHint=main.querySelector('#food-hint');
   const menuHint=foodHint.textContent;
   const dietFilters=main.querySelector('#diet-filters');
-  let diet=Object.hasOwn(foodLabels,params.get('diet'))?params.get('diet'):'';
+  let diet=Object.hasOwn(foodLabels,params.get('diet'))?params.get('diet'):(legacy==='lodging'?'stay':'');
   dietFilters.onclick=e=>{
     const button=e.target.closest('button');
     if(button){diet=button.dataset.diet;render();dietFilters.querySelector('[aria-pressed=true]').focus({preventScroll:true})}
@@ -219,18 +232,23 @@ function directory(places) {
     const filters=new URLSearchParams();
     if (input.value) filters.set('q',input.value);
     if (locality.value) filters.set('area',locality.value);
-    if (type) filters.set('type',type);
-    if (diet) filters.set('diet',diet);
-    history.replaceState(null,'','/locations/'+(filters.size?'?'+filters:''));
+
+    if (diet && diet!=='stay') filters.set('diet',diet);
+    const route=directoryPath(type,diet);
+    history.replaceState(null,'',route+(filters.size?'?'+filters:''));
+    document.querySelector('link[rel=canonical]').href='https://nammaujire.com'+route;
+    const heading=directoryHeading(type,diet);
+    main.querySelector('h1').textContent=heading;
+    document.title=heading+' | Namma Ujire';
     document.querySelector('#categories').innerHTML=Object.entries({'':'All places',...types}).map(([key,label])=>{
       const count=key?candidates.filter(p=>p.category===key).length:candidates.length;
       const next=new URLSearchParams(filters);
       if(key!=='food') next.delete('diet');
-      if(key) next.set('type',key); else next.delete('type');
-      return `<a class="${type===key?'selected':''}" href="/locations/?${next}">${label} · ${count}</a>`;
+      const target=directoryPath(key,'')+(next.size?'?'+next:'');
+      return `<a data-type="${key}" class="${type===key?'selected':''}" href="${escapeText(target)}">${label} · ${count}</a>`;
     }).join('');
     picker.replaceChildren(...Array.from(document.querySelectorAll('#categories a'),link=>{
-      const key = new URL(link.href).searchParams.get('type') || '';
+      const key = link.dataset.type;
       return new Option(link.textContent,key,false,key===type);
     }));
     document.querySelector('#count').textContent=visible.length+' '+(visible.length===1?'place':'places');
@@ -382,7 +400,7 @@ function home() {
     <div class="wrap">
       <div class="eyebrow" lang="kn">ನಮ್ಮ ಉಜಿರೆ</div>
       <h1>Namma <em>Ujire</em></h1>
-      <p>Discover places, find local help and connect with your neighbours.</p>
+      <p>Find local news, services and places to visit in Ujire, Karnataka.</p>
       ${search()}
     </div>
   </div>
@@ -393,6 +411,7 @@ function home() {
     </div>
     <div id="places" aria-label="Featured places"></div>
   </section>
+  <div class="chips town-links" role="navigation" aria-label="Ujire guides"><a href="/locations/lodging/">Hotels and lodges</a><a href="/locations/food/">Restaurants</a><a href="/locations/education/">Schools and colleges</a><a href="/locations/falls/">Waterfalls</a><a href="/locations/temples/">Temples</a></div>
   <section class="split home-feed">
     <div><div class="row"><h2>Ujire news</h2><a href="/daily/">All headlines →</a></div>${newsPanel}</div>
     <div>
@@ -409,6 +428,17 @@ async function start() {
     a.insertAdjacentHTML('afterbegin',icon(['home','news','explore','service','chat'][index]));
     if (a.pathname==='/'+(area?area+'/':'')) a.setAttribute('aria-current','page');
   });
+  if(area==='locations' && params.has('place') && /^\d+$/.test(params.get('place'))) {
+    const id=params.get('place');
+    if (main.dataset.pageId!==id) {
+      const data=await json(directoryUrl);
+      const place=data.find(p=>String(p.id)===id);
+      if(place) {
+        location.replace(placeUrl(id)+location.hash);
+        return;
+      }
+    }
+  }
   if (area==='daily') {
     const links = ['All','Suddi Bidugade','Suddi Udaya'].map(name=>{
       const source = params.get('source') || 'All';
@@ -424,7 +454,7 @@ async function start() {
   } else if (area==='services') {
     main.innerHTML = '<h1>Local services</h1><p>Browse nearby businesses on Google Maps or ask neighbours for a recommendation.</p><div class="grid">'+serviceCards(services)+'</div>';
   } else if (area==='locations') {
-    directory(await json(directoryUrl));
+    if(!main.dataset.pageId) directory(await json(directoryUrl));
   } else if (area==='ask') {
     const found = serviceCards(services.filter(matches));
     const numbers = calls(contacts.filter(pair=>matches(pair.join(' '))));
@@ -459,9 +489,12 @@ async function start() {
     new ResizeObserver(updateGallery).observe(gallery);
     updateGallery();
   }
-  document.title = main.querySelector('h1').textContent + (area?' · Namma Ujire':' · Your town guide');
+
+  document.querySelectorAll('img[data-preview]').forEach(img=>{
+    if(img.complete && !img.naturalWidth) img.dispatchEvent(new Event('error'));
+  });
   if (location.hash==='#ask') document.querySelector('#ask')?.scrollIntoView();
 }
-start().catch(()=>{ main.innerHTML='<h1>Couldn’t load this page</h1><a href="/">Return home</a>'; });
+start().catch(()=>{ if (!main.querySelector('h1')) main.innerHTML='<h1>Couldn’t load this page</h1><a href="/">Return home</a>'; });
 
 
