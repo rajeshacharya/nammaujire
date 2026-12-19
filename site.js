@@ -286,6 +286,8 @@ async function send(payload) {
   });
   const result = await response.json();
   if (!response.ok || !result.saved) throw Error(result.error || 'Please retry.');
+  recordActivity(payload.action==='vote'?(payload.score?'Vote':'Remove vote'):
+    payload.action==='delete'?'Delete own post':payload.parent?'Reply':'Ask question');
 }
 function reportError(error) {
   return error instanceof TypeError || error.name==='TimeoutError'
@@ -416,7 +418,7 @@ function entry(item,isReply=false,reload) {
   } else bindForm(thread.querySelector('form'),item.id,refresh);
   toggle.onclick = ()=>{
     thread.hidden = !thread.hidden;
-    if (!thread.hidden) refresh();
+    if (!thread.hidden) {recordActivity('Open replies');refresh();}
   };
   return article;
 }
@@ -554,37 +556,76 @@ start().catch(()=>{ if (!main.querySelector('h1')) main.innerHTML='<h1>Couldn’
 
 
 
-// Keep analytics separate from board accounts, names and search terms.
+// Count only named features. Never send form values, link targets or URL parameters.
+let recordActivity=()=>{};
 function countVisit(){
   if(location.origin!=='https://nammaujire.com')return;
-  const privacy=document.createElement('details');
-  privacy.innerHTML='<summary>Visitor privacy</summary><p>We count page views and estimate your city using Cloudflare. Each tab has a random daily ID. Reports cover 30 days. We do not save IP addresses in this report.</p><button type="button"></button>';
-  document.querySelector('footer').after(privacy);
-  privacy.className='wrap';
-  privacy.style.cssText='padding:10px 0 95px;font-size:14px;cursor:pointer';
-  const btn=privacy.querySelector('button');
-  if(navigator.globalPrivacyControl || navigator.doNotTrack==='1'){
-    btn.replaceWith('Counting is off for this browser.');
-    return;
-  }
-  const setting='ujire:skip-count';
-  const update=()=>btn.textContent=localStorage.getItem(setting)?'Allow counting':'Turn off counting';
-  btn.onclick=()=>{
-    if(localStorage.getItem(setting))localStorage.removeItem(setting);
-    else {localStorage.setItem(setting,'1');sessionStorage.removeItem('ujire:tab');}
-    update();
-  };
-  update();
-  if(localStorage.getItem(setting)||navigator.webdriver)return;
   const section={'':'Home',locations:'Explore',daily:'News',community:'Community',services:'Services',contacts:'Contacts',ask:'Search'}[path.split('/')[1]];
   if(!section)return;
-  const today=Math.floor((Date.now()+19800000)/86400000);
-  let [day,id]=(sessionStorage.getItem('ujire:tab')||'').split(':');
-  if(Number(day)!==today||!id){
-    id=crypto.randomUUID();
-    sessionStorage.setItem('ujire:tab',today+':'+id);
+  const privacy=document.createElement('details');
+  privacy.className='wrap';
+  privacy.style.cssText='padding:10px 0 95px;font-size:14px;cursor:pointer';
+  document.querySelector('footer').after(privacy);
+  privacy.innerHTML=`<summary>Visitor privacy</summary>
+    <p>Basic analytics count page views and feature use, with a daily tab ID and approximate city for up to 30 days.</p>
+    <p>Optional detailed analytics let the site admin see your full IP address, approximate location, pages, actions and times for up to 7 days to improve the site. Search terms and form contents are excluded. Change your choice here at any time.</p>
+    <label><input type="checkbox" style="width:auto" id="share-usage"> Allow detailed analytics including my IP address</label>
+    <button type="button"></button>`;
+  const opt=privacy.querySelector('input'),btn=privacy.querySelector('button');
+  if(navigator.globalPrivacyControl || navigator.doNotTrack==='1'){
+    privacy.innerHTML='<summary>Visitor privacy</summary>Counting is off for this browser.';
+    return;
   }
-  fetch(endpoint.replace('/board','/visit'),{method:'POST',credentials:'omit',
-    referrerPolicy:'no-referrer',keepalive:true,body:JSON.stringify({id,section})}).catch(()=>{});
+  const skip='ujire:skip-count',consent='ujire:details-v1';
+  function sync(){
+    opt.disabled=!!localStorage.getItem(skip);
+    opt.checked=!opt.disabled && localStorage.getItem(consent)==='yes';
+    btn.textContent=opt.disabled?'Allow basic counting':'Turn off all counting';
+  }
+  opt.onchange=()=>{
+    if(opt.checked)localStorage.setItem(consent,'yes');
+    else localStorage.removeItem(consent);
+    sessionStorage.removeItem('ujire:tab');
+    sync();
+  };
+  btn.onclick=()=>{
+    if(localStorage.getItem(skip))localStorage.removeItem(skip);
+    else localStorage.setItem(skip,'1');
+    localStorage.removeItem(consent);
+    sessionStorage.removeItem('ujire:tab');
+    sync();
+  };
+  sync();
+  window.addEventListener('storage',sync);
+  recordActivity=action=>{
+    try{
+      if(localStorage.getItem(skip)||navigator.webdriver)return;
+      const today=Math.floor((Date.now()+19800000)/86400000);
+      let [day,id]=(sessionStorage.getItem('ujire:tab')||'').split(':');
+      if(Number(day)!==today||!id){
+        id=crypto.randomUUID();
+        sessionStorage.setItem('ujire:tab',today+':'+id);
+      }
+      const page=section==='Explore'?location.pathname.split('/')[2]:undefined;
+      const payload={id,section,page,action};
+      if(localStorage.getItem(consent)==='yes')payload.consent='details-v1';
+      fetch(endpoint.replace('/board',action==='View'?'/visit':'/activity'),{method:'POST',credentials:'omit',
+        referrerPolicy:'no-referrer',keepalive:true,body:JSON.stringify(payload)}).catch(()=>{});
+    }catch{}
+  };
+  recordActivity('View');
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a');
+    if(a?.matches('#news .story'))recordActivity('Open news');
+    else if(a?.hostname==='www.google.com' && a.pathname.startsWith('/maps'))recordActivity('Open map');
+    else if(a?.protocol==='tel:')recordActivity('Call');
+    else if(a?.matches('.guide-detail .ref'))recordActivity('Open source');
+    else if(e.target.closest('#categories a,#diet-filters button'))recordActivity('Filter');
+  });
+  document.addEventListener('change',e=>{
+    if(e.target.matches('.finder select,.mobile-types'))recordActivity('Filter');
+    if(e.target.matches('.finder input')&&e.target.value)recordActivity('Search');
+  });
+  document.addEventListener('submit',e=>{if(e.target.matches('form.search'))recordActivity('Search');});
 }
-try{countVisit();}catch{} // Storage may be disabled.
+try{countVisit();}catch{}

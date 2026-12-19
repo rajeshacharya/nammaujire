@@ -90,7 +90,9 @@ if(location.protocol!=='https:') {
     $('moderate').setAttribute('aria-pressed',String(!stats));
   }
   function clearStats(){
-    for(const id of ['locations','recent','sessions','views']) $(id).replaceChildren();
+    $('filterEvents').oninput=null;
+    $('filterEvents').value='';
+    for(const id of ['events','usage','locations','recent','sessions','views']) $(id).replaceChildren();
   }
   function table(id,columns,rows){
     if(!rows.length){$(id).textContent='No visits recorded for this period.';return;}
@@ -123,6 +125,20 @@ if(location.protocol!=='https:') {
       $('views').textContent=data.totals.views;
       table('locations',['City, state, country','Sessions','Views'],data.locations.map(r=>[where(r),r.sessions,r.views]));
       const stamp=new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Kolkata'});
+      const places=await fetch('/explore.json').then(r=>r.json()).catch(()=>[]);
+      if(current!==version)return;
+      const names=new Map(places.map(p=>['Explore/'+p.id,p.name]));
+      const pageName=path=>names.get(path)||path.replace('Explore/','Explore · ');
+      if(!data.usage){
+        $('usage').textContent='Activity tracking requires the updated Cloudflare Worker.';
+      }else{
+        table('usage',['Page','Feature','Count'],data.usage.map(r=>[pageName(r.page),r.action,r.hits]));
+        const rows=data.activity.map(r=>[r.ip+' · #'+r.label,where(r)+' · '+stamp.format(r.seen),pageName(r.page)+' · '+r.action]);
+        const draw=()=>table('events',['IP / tab','Location / IST','Page / action'],rows.filter(row=>
+          row.join(' ').toLowerCase().includes($('filterEvents').value.trim().toLowerCase())));
+        $('filterEvents').oninput=draw;
+        draw();
+      }
       table('recent',['Tab / IST','Location','Last page','Views'],data.recent.map(r=>['#'+r.label+' · '+stamp.format(r.seen),where(r),r.section,r.views]));
     } catch(e){
       if(current===version)$('status').textContent='Visitor analytics unavailable. Check Worker deployment or sign in again.';
@@ -131,7 +147,7 @@ if(location.protocol!=='https:') {
   $('traffic').onclick=stats;
   $('period').onchange=stats;
   $('updateStats').onclick=stats;
-  $('moderate').onclick=()=>{switchTab(false);load(offset);};
+  $('moderate').onclick=()=>{switchTab(false);clearStats();load(offset);};
   $('logout').onclick=()=>logout();
   $('refresh').onclick=()=>load(offset);
   $('prev').onclick=()=>load(offset-25);
