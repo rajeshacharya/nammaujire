@@ -9,11 +9,11 @@ const paths = new Set();
 const main = {}, newsBox = {};
 // Share the browser's card and guide renderers without network requests.
 const render = vm.runInNewContext(read('site.js').split('start().catch')[0]+
-  '\n({escapeText,types,directoryHeading,home,placeCards,showPlace,calls,contacts,services,serviceCards,renderNews,search})',{
+  '\n({escapeText,types,inCategory,directoryHeading,home,placeCards,showPlace,calls,contacts,services,serviceCards,renderNews,search})',{
   location:new URL(base), URLSearchParams,
   document:{addEventListener(){},querySelector(selector){return ({main,'#news':newsBox})[selector]}}
 });
-const {escapeText:esc,types,directoryHeading,home,placeCards,showPlace,calls,contacts,services,serviceCards,renderNews,search}=render;
+const {escapeText:esc,types,inCategory,directoryHeading,home,placeCards,showPlace,calls,contacts,services,serviceCards,renderNews,search}=render;
 function page(path,title,description,body,id) {
   if(paths.has(path)) throw Error(path);
   const url=base+path, name='Namma Ujire';
@@ -62,7 +62,7 @@ const route=key=>'/locations/'+(key?key+'/':'');
 const nav='<div class="chips">'+Object.entries(groups).map(([k,v])=>'<a href="'+route(k)+'">'+esc(v)+'</a>').join('')+'</div>';
 for(const key of Object.keys(groups)){
   const stay=key==='lodging';
-  const list=places.filter(p=>!key || (stay?p.lodging:p.category===key));
+  const list=places.filter(p=>!key || (stay?p.lodging:inCategory(p,key)));
   if(!list.length) throw Error(key);
   const heading=directoryHeading(stay?'food':key,stay?'stay':'');
   const intro=key==='food'?'Find vegetarian and non-vegetarian food, small hotels, tea stalls and cafés in Ujire.':

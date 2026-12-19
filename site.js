@@ -84,7 +84,7 @@ const types = {
   historical:'Heritage & museums', temples:'Temples', jain:'Jain sites', churches:'Churches',
   mosques:'Mosques & dargahs', education:'Schools & colleges'
 };
-const directoryUrl = '/explore.json?v=stays20';
+const directoryUrl = '/explore.json?v=parks21';
 const foodLabels = {
   veg:'Veg menu', nonveg:'Serves non-veg', egg:'Contains egg',
   unknown:'Check with outlet', stay:'Lodging'
@@ -99,9 +99,12 @@ function foodInfo(place) {
     ${place.temporaryClosure?'<strong>Temporarily closed</strong>':''}</div>
     <span class="landmark">${escapeText(place.landmark)}</span>`;
 }
+function inCategory(place, key) {
+  return place.category === key || Boolean(place.alsoIn?.includes(key));
+}
 function placeText(place) {
   const aliases = {mosques:'masjid',churches:'church',jain:'basadi',education:'school college',falls:'falls arbi'};
-  return [place.name,place.area,place.description,place.lodging?'lodging lodge lodges stays accommodation rooms hotels':'',place.diet?"Ujire restaurant hotel food dining eatery":null,place.landmark,foodLabels[place.diet],place.aliases,types[place.category],aliases[place.category]].join(' ').toLowerCase();
+  return [place.name,place.area,place.description,place.lodging?'lodging lodge lodges stays accommodation rooms hotels':'',place.diet?"Ujire restaurant hotel food dining eatery":null,place.landmark,foodLabels[place.diet],place.aliases,types[place.category],...(place.alsoIn || []).map(key=>types[key]),aliases[place.category]].join(' ').toLowerCase();
 }
 function placeMatches(place, search, anyWord=false) {
   const terms=search.toLowerCase().replace(/\bnon[ -]?veg(?:etarian)?\b/g,'nonveg')
@@ -223,7 +226,7 @@ function directory(places) {
     const candidates=places.filter(p=>(!locality.value || p.area===locality.value) && placeMatches(p,input.value));
     if(type!=='food') diet='';
     foodOptions.hidden=type!=='food';
-    const group=candidates.filter(p=>!type || p.category===type);
+    const group=candidates.filter(p=>!type || inCategory(p,type));
     if(type==='food'){
       foodHint.textContent=diet==='stay'?'Hotels, lodges, guesthouses and homestays in Ujire. Hotels with restaurants also appear under their menu type.':menuHint;
       dietFilters.innerHTML=Object.entries({'':'All',...foodLabels}).map(([key,label])=>{
@@ -245,7 +248,7 @@ function directory(places) {
     main.querySelector('h1').textContent=heading;
     document.title=heading+' | Namma Ujire';
     document.querySelector('#categories').innerHTML=Object.entries({'':'All places',...types}).map(([key,label])=>{
-      const count=key?candidates.filter(p=>p.category===key).length:candidates.length;
+      const count=key?candidates.filter(p=>inCategory(p,key)).length:candidates.length;
       const next=new URLSearchParams(filters);
       if(key!=='food') next.delete('diet');
       const target=directoryPath(key,'')+(next.size?'?'+next:'');

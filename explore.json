@@ -347,6 +347,9 @@
       "CC BY-SA 4.0",
       "https://commons.wikimedia.org/wiki/File:Kudremukh_National_Park.jpg",
       "https://creativecommons.org/licenses/by-sa/4.0"
+    ],
+    "alsoIn": [
+      "parks"
     ]
   },
   {
@@ -1977,6 +1980,9 @@
       "CSA via Google Maps",
       "September 2024",
       "https://www.google.com/maps/@13.0090854,75.3173486,3a,75y,90t/data=!3m8!1e2!3m6!1sCIHM0ogKEICAgICngvWpCw!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgrass-cs%2FAL4_8WjjDi0xPzcya-mpQ8swu12vNKl3S6PJOip0FL0Ush4ujW7z1knKyY89aNhLx486IDGO0OCpf1ype5R5dVepBRIBJ1PtsVkWzRIsL69rBYUxu90x96RFR3tdljY8wq5SiyBBuL7b%3Dw86-h152-k-no!7i2268!8i4032"
+    ],
+    "alsoIn": [
+      "parks"
     ]
   },
   {
@@ -3395,5 +3401,67 @@
       "Listing photo",
       "https://www.google.com/maps/place/MSS+Lodge/data=!4m10!3m9!1s0x3ba4b62571083255:0xdc0bec6a5b26e07b!5m2!4m1!1i2!8m2!3d12.9952805!4d75.331917!16s%2Fg%2F11b7l3gwmb!19sChIJVTIIcSW2pDsRe-AmW2rsC9w"
     ]
+  },
+  {
+    "id": 228,
+    "name": "Yashovana Botanical Garden",
+    "area": "Ujire",
+    "category": "parks",
+    "aliases": "SDM College Arboretum Yashavana Dr B Yashovarma",
+    "description": "SDM College’s eight-acre arboretum brings together medicinal plants and trees of the Western Ghats. Look for the Bali-style gateway. Contact the college before visiting.",
+    "map": "https://www.google.com/maps/place/SDM+COLLEGE+ARBORETUM+-+YASHOVANA/data=!4m7!3m6!1s0x3ba4b722a222adb3:0x3904b911c4e694d1!8m2!3d12.9884596!4d75.336311!16s%2Fg%2F11p5068qjk!19sChIJs60ioiK3pDsR0ZTmxBG5BDk",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WjTqCycw8PYvxfOUOM8Xjz3AsbXkeLdNtud2S-l24vYou7lvy6oXQeeHG69YEB8RuymL63i5u2JyUXUMtzcmIy7jm7aq21LRB9vufbNwpcnvp81It1Ljyni6vlqJ3cjSWx27eKIcA=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/SDM+COLLEGE+ARBORETUM+-+YASHOVANA/data=!4m7!3m6!1s0x3ba4b722a222adb3:0x3904b911c4e694d1!8m2!3d12.9884596!4d75.336311!16s%2Fg%2F11p5068qjk!19sChIJs60ioiK3pDsR0ZTmxBG5BDk"
+    ],
+    "source": "https://www.sdmcujire.in/arboretum-new/"
+  },
+  {
+    "id": 229,
+    "name": "SDM Park",
+    "area": "Ujire",
+    "category": "parks",
+    "aliases": "SDM College Ujire",
+    "description": "A small green space near SDM College, west of Yashovana. Use map code X8RJ+7QC in Ujire and check access locally before entering.",
+    "map": "https://www.google.com/maps/place/SDM+Park/data=!4m7!3m6!1s0x3ba4b7ce232686bb:0x2f8c51ee8cee46c2!8m2!3d12.9906948!4d75.3318854!16s%2Fg%2F11gnss7lf2!19sChIJu4YmI863pDsRwkbujO5RjC8",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wgz_klqZSqTyFZZiPj9QDPpD9LoHQxYrUkP6l0FyLBDlw0HLumBTkNrXMM-88H4PnrQeeeZaN3pJUItctYxXdFlqDx6Kb1fCbZRR1vNP8RC99cRo9aPHECtDJn44bo27cmIm9bj=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/SDM+Park/data=!4m7!3m6!1s0x3ba4b7ce232686bb:0x2f8c51ee8cee46c2!8m2!3d12.9906948!4d75.3318854!16s%2Fg%2F11gnss7lf2!19sChIJu4YmI863pDsRwkbujO5RjC8"
+    ]
+  },
+  {
+    "id": 230,
+    "name": "SDMIT Campus Gardens",
+    "area": "Ujire",
+    "category": "parks",
+    "aliases": "SDMIT Greenary Greenery SDM Institute of Technology Kalmanja",
+    "description": "The gardens at SDM Institute of Technology in Kalmanja are marked as “SDMIT Greenary” on the map. Ask the institute about visitor access before making a trip.",
+    "map": "https://www.google.com/maps/place/SDMIT+Greenary/data=!4m7!3m6!1s0x3ba4b629ff95940d:0x88944df937fcfa0b!8m2!3d12.9893204!4d75.3411108!16s%2Fg%2F11hbj6jn16!19sChIJDZSV_ym2pDsRC_r8N_lNlIg",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wh-TmCu6b3NUQrkgG1yQ9L-risIwktONeLfxJiWusaYoltO1HBdnzIZbHFUxYFIxxb0MQDTXAZ1H3_AA8rvW1ihykS7OpmrW_WibJBY2FOiOECmiSrxS8VGcOQlhUeNI2ZATyiTjqGOLs79=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/SDMIT+Greenary/data=!4m7!3m6!1s0x3ba4b629ff95940d:0x88944df937fcfa0b!8m2!3d12.9893204!4d75.3411108!16s%2Fg%2F11hbj6jn16!19sChIJDZSV_ym2pDsRC_r8N_lNlIg"
+    ]
+  },
+  {
+    "id": 231,
+    "name": "Belthangady Tree Park",
+    "area": "Belthangady",
+    "category": "parks",
+    "aliases": "Praveen Park Kallagudde Saalumarada Thimmakka Salumarada Thimmakka",
+    "description": "A wooded spot at Kallagudde with a walking track. The map pin is labelled “Praveen park” (X7X9+J68). Check opening hours before you set out.",
+    "map": "https://www.google.com/maps/place/Praveen+park/data=!4m7!3m6!1s0x3ba4b77a752f25e5:0x85dfda3b9590397f!8m2!3d12.9990375!4d75.2680781!16s%2Fg%2F11j19tj127!19sChIJ5SUvdXq3pDsRfzmQlTva34U",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgV_NOe-WpfW28ORYFBxVB8EvNWR6qA2AYnDkhnQckmPPA8yUNE9qngHw5onfk5ozdgRS8Mm0sV8DgBvWAaZvL_yL2VkaNMIYany8hXxOtMKcPB46pcRMM71m22NZ8CKQh9FnaTvA=w540-h360-k-no",
+    "credit": [
+      "Google Maps",
+      "Listing photo",
+      "https://www.google.com/maps/place/Praveen+park/data=!4m7!3m6!1s0x3ba4b77a752f25e5:0x85dfda3b9590397f!8m2!3d12.9990375!4d75.2680781!16s%2Fg%2F11j19tj127!19sChIJ5SUvdXq3pDsRfzmQlTva34U"
+    ],
+    "source": "https://archive.newskarnataka.com/special/features/salumarada-thimmakka-park-says-no-to-plastic-creates-awareness-about-nature/30102019"
   }
 ]
