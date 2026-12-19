@@ -553,3 +553,38 @@ async function start() {
 start().catch(()=>{ if (!main.querySelector('h1')) main.innerHTML='<h1>Couldn’t load this page</h1><a href="/">Return home</a>'; });
 
 
+
+// Keep analytics separate from board accounts, names and search terms.
+function countVisit(){
+  if(location.origin!=='https://nammaujire.com')return;
+  const privacy=document.createElement('details');
+  privacy.innerHTML='<summary>Visitor privacy</summary><p>We count page views and estimate your city using Cloudflare. Each tab has a random daily ID. Reports cover 30 days. We do not save IP addresses in this report.</p><button type="button"></button>';
+  document.querySelector('footer').after(privacy);
+  privacy.className='wrap';
+  privacy.style.cssText='padding:10px 0 95px;font-size:14px;cursor:pointer';
+  const btn=privacy.querySelector('button');
+  if(navigator.globalPrivacyControl || navigator.doNotTrack==='1'){
+    btn.replaceWith('Counting is off for this browser.');
+    return;
+  }
+  const setting='ujire:skip-count';
+  const update=()=>btn.textContent=localStorage.getItem(setting)?'Allow counting':'Turn off counting';
+  btn.onclick=()=>{
+    if(localStorage.getItem(setting))localStorage.removeItem(setting);
+    else {localStorage.setItem(setting,'1');sessionStorage.removeItem('ujire:tab');}
+    update();
+  };
+  update();
+  if(localStorage.getItem(setting)||navigator.webdriver)return;
+  const section={'':'Home',locations:'Explore',daily:'News',community:'Community',services:'Services',contacts:'Contacts',ask:'Search'}[path.split('/')[1]];
+  if(!section)return;
+  const today=Math.floor((Date.now()+19800000)/86400000);
+  let [day,id]=(sessionStorage.getItem('ujire:tab')||'').split(':');
+  if(Number(day)!==today||!id){
+    id=crypto.randomUUID();
+    sessionStorage.setItem('ujire:tab',today+':'+id);
+  }
+  fetch(endpoint.replace('/board','/visit'),{method:'POST',credentials:'omit',
+    referrerPolicy:'no-referrer',keepalive:true,body:JSON.stringify({id,section})}).catch(()=>{});
+}
+try{countVisit();}catch{} // Storage may be disabled.

@@ -11,6 +11,8 @@ if(location.protocol!=='https:') {
     key='';
     offset=0;
     $('posts').replaceChildren();
+    clearStats();
+    switchTab(false);
     $('key').value='';
     $('panel').hidden=true;
     $('login').hidden=false;
@@ -81,6 +83,55 @@ if(location.protocol!=='https:') {
     $('key').value='';
     load(0);
   };
+  function switchTab(stats){
+    $('analytics').hidden=!stats;
+    $('moderation').hidden=stats;
+    $('traffic').setAttribute('aria-pressed',String(stats));
+    $('moderate').setAttribute('aria-pressed',String(!stats));
+  }
+  function clearStats(){
+    for(const id of ['locations','recent','sessions','views']) $(id).replaceChildren();
+  }
+  function table(id,columns,rows){
+    if(!rows.length){$(id).textContent='No visits recorded for this period.';return;}
+    const t=document.createElement('table');
+    const heading=t.createTHead().insertRow();
+    for(const col of columns){
+      const th=document.createElement('th'); th.textContent=col;heading.append(th);
+    }
+    const body=t.createTBody();
+    for(const row of rows){
+      const tr=body.insertRow();
+      for(const value of row){
+        const cell=tr.insertCell();
+        cell.textContent=value;
+      }
+    }
+    $(id).replaceChildren(t);
+  }
+  const where=row=>[row.city,row.region,row.country].filter(Boolean).join(', ')||'Unknown';
+  async function stats(){
+    const current=++version;
+    switchTab(true);
+    clearStats();
+    $('status').textContent='Loading visits…';
+    try {
+      const data=await request('admin-stats',{days:Number($('period').value)});
+      if(current!==version)return;
+      $('status').textContent='';
+      $('sessions').textContent=data.totals.sessions;
+      $('views').textContent=data.totals.views;
+      table('locations',['City, state, country','Sessions','Views'],data.locations.map(r=>[where(r),r.sessions,r.views]));
+      const stamp=new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Kolkata'});
+      table('recent',['Tab / IST','Location','Last page','Views'],data.recent.map(r=>['#'+r.label+' · '+stamp.format(r.seen),where(r),r.section,r.views]));
+    } catch(e){
+      if(current===version)$('status').textContent='Visitor analytics unavailable. Check Worker deployment or sign in again.';
+    }
+  }
+  $('traffic').onclick=stats;
+  $('period').onchange=stats;
+  $('updateStats').onclick=stats;
+  $('moderate').onclick=()=>{switchTab(false);load(offset);};
   $('logout').onclick=()=>logout();
   $('refresh').onclick=()=>load(offset);
   $('prev').onclick=()=>load(offset-25);

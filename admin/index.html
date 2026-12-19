@@ -14,20 +14,39 @@ main.wrap,.bar{max-width:820px}#login{max-width:475px;margin:5vh auto}#login but
 article p{white-space:pre-wrap;margin:10px 0}article button{color:#922a21;background:white;border:1px solid #eac2b9;padding:8px 15px}
 article button:hover{background:#fff1ea} .row{flex-wrap:wrap;gap:10px}#status{color:#853323;margin:12px auto;max-width:475px}
 [hidden]{display:none!important}#pager{padding-bottom:85px}.bar{justify-content:space-between}
+#tabs,.metrics{display:flex;gap:10px;margin:18px 0;flex-wrap:wrap}
+#tabs button[aria-pressed=false]{color:#172e50;background:#fff;border:1px solid #ccc}
+#analytics select{padding:10px;border-radius:8px;color:#183355}
+.metrics div{flex:1;padding:16px;background:#fff0cb;border-radius:14px}
+.metrics b{display:block;font-size:29px;color:#132947}
+#analytics table{width:100%;border-collapse:collapse;background:white;margin:14px 0 30px}
+#analytics td,#analytics th{padding:12px 8px;text-align:left;border-bottom:1px solid #eee;overflow-wrap:anywhere}
+#analytics th{background:#182f51;color:#fff;font-size:14px}
+#analytics small{display:block}
+#analytics{padding-bottom:64px}
+@media(max-width:560px){#analytics td{font-size:13px;padding:10px 5px}#analytics th{font-size:12px}#tabs button{padding:10px}}
 </style>
-<script src="admin.js" defer></script></head>
+<script src="admin.js?v=stats1" defer></script></head>
 <body>
 <header><div class="wrap bar"><a class="brand" href="/"><img alt="" class="brand-logo" src="/images/seal-180.png">Namma Ujire</a><a href="/community/">Community</a></div></header>
 <main class="wrap">
 <form id="login" class="panel">
 <span class="source">Namma Ujire</span><h1>Community admin</h1>
-<p>Review questions and replies. Sign in with your private admin key.</p>
+<p>Review community posts and visitor analytics. Sign in with your private admin key.</p>
 <label>Admin key<input id="key" required type="password" autocomplete="off" minlength="24" maxlength="256"></label>
 <button>Sign in</button></form>
 <p role="status" id="status"></p>
 <div id="panel" hidden>
-<div class="row"><h1>Community posts</h1><button id="logout">Sign out</button></div>
-<div class="row"><small>Newest first · Questions and replies</small><button id="refresh">Refresh</button></div>
+<div class="row"><h1>Site admin</h1><button id="logout">Sign out</button></div>
+<div id="tabs"><button id="moderate" aria-pressed="true">Community posts</button><button id="traffic" aria-pressed="false">Visitor analytics</button></div>
+<section id="analytics" hidden>
+<div class="row"><select id="period" aria-label="Report period"><option value="1">Today</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option></select><button id="updateStats">Refresh</button></div>
+<div class="metrics"><div>Tab sessions<b id="sessions"></b></div><div>Page views<b id="views"></b></div></div>
+<small>India time · Each tab counts once per day. One person can have several sessions. Locations are approximate and may reflect a mobile network or VPN.</small>
+<h2>Top locations</h2><div id="locations"></div>
+<h2>Recent sessions</h2><small>Latest 50 sessions with their last page and visit time</small><div id="recent"></div>
+</section>
+<div id="moderation"><div class="row"><small>Newest first · Questions and replies</small><button id="refresh">Refresh</button></div>
 <section id="posts"></section>
 <div class="row" id="pager"><button id="prev">Previous</button><span id="number"></span><button id="next">Next</button></div>
 </div></main></body></html>
