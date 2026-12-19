@@ -12,7 +12,20 @@ const error = (message, status=400) => json({error:message},status);
 
 export default {
   async fetch(request, env) {
-    if (new URL(request.url).pathname !== '/board') return error('Not found',404);
+    const path=new URL(request.url).pathname;
+    if (path==='/visit') {
+      if(request.method!=='POST' || request.headers.get('Origin')!==origin) return error('Forbidden',403);
+      if(Number(request.headers.get('Content-Length') || Infinity)>180) return error('Invalid visit');
+      const event=await request.json().catch(()=>null);
+      if(typeof event?.id!=='string' || !/^[a-f0-9-]{36}$/.test(event.id) ||
+         !['Home','Explore','News','Community','Services','Contacts','Search'].includes(event.section)) return error('Invalid visit');
+      const cf=request.cf||{};
+      const board=env.BOARD.get(env.BOARD.idFromName('ujire'));
+      return board.fetch('https://internal/visit',{method:'POST',body:JSON.stringify({
+        id:event.id,section:event.section,city:cf.city||'',region:cf.region||'',country:cf.country||''
+      })});
+    }
+    if (path !== '/board') return error('Not found',404);
     if (request.method === 'OPTIONS') return new Response(null,{headers});
     if (request.method === 'POST') {
       if (request.headers.get('Origin') !== origin) return error('Open the secure Namma Ujire site.',403);
@@ -30,6 +43,10 @@ export class Community extends DurableObject {
     this.adminKey = env.ADMIN_KEY;
     this.sql = ctx.storage.sql;
     this.sql.exec(`
+      CREATE TABLE IF NOT EXISTS visits (
+        day INTEGER, session TEXT, city TEXT, region TEXT, country TEXT,
+        section TEXT, seen INTEGER, views INTEGER, PRIMARY KEY(day,session)
+      ) WITHOUT ROWID;
       CREATE TABLE IF NOT EXISTS posts (
         id TEXT PRIMARY KEY, parent TEXT, title TEXT, body TEXT, created INTEGER,
         hidden INTEGER DEFAULT 0
@@ -61,6 +78,16 @@ export class Community extends DurableObject {
   }
 
   async fetch(request) {
+    const day=Math.floor((Date.now()+19800000)/86400000); // IST
+    if(new URL(request.url).pathname==='/visit'){
+      const v=await request.json();
+      this.sql.exec('DELETE FROM visits WHERE day<?',day-29);
+      this.sql.exec(`INSERT INTO visits VALUES(?,?,?,?,?,?,?,1)
+        ON CONFLICT(day,session) DO UPDATE SET seen=excluded.seen,
+        section=excluded.section,views=views+1`,
+        day,v.id,v.city,v.region,v.country,v.section,Date.now());
+      return new Response(null,{status:204,headers});
+    }
     const address = request.headers.get('CF-Connecting-IP') || 'local';
     const hash = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(this.salt + address));
     const visitor = Array.from(new Uint8Array(hash)).join('.');
@@ -79,7 +106,7 @@ export class Community extends DurableObject {
     }
     const data = await request.json().catch(()=>null);
     if (!data || typeof data !== 'object') return error('Invalid request');
-    const admin = data.action==='admin-list' || data.action==='admin-delete';
+    const admin = data.action==='admin-stats' || data.action==='admin-list' || data.action==='admin-delete';
     const now = Date.now();
     this.sql.exec('DELETE FROM limits WHERE started < ?',now-60000);
     const rate = this.sql.exec(`INSERT INTO limits VALUES(?,?,1)
@@ -91,6 +118,17 @@ export class Community extends DurableObject {
       if (typeof data.adminKey!=='string' ||
           !crypto.subtle.timingSafeEqual(await digest(data.adminKey),await digest(this.adminKey)))
         return error('Incorrect admin key.',403);
+      if(data.action==='admin-stats'){
+        const since=day-([1,7,30].includes(data.days)?data.days:7)+1;
+        this.sql.exec('DELETE FROM visits WHERE day<?',day-29);
+        const totals=this.sql.exec(`SELECT count(*) sessions,coalesce(sum(views),0) views
+          FROM visits WHERE day>=?`,since).one();
+        const locations=this.sql.exec(`SELECT city,region,country,count(*) sessions,sum(views) views
+          FROM visits WHERE day>=? GROUP BY city,region,country ORDER BY sessions DESC,views DESC LIMIT 20`,since).toArray();
+        const recent=this.sql.exec(`SELECT substr(session,1,8) label,city,region,country,section,seen,views
+          FROM visits WHERE day>=? ORDER BY seen DESC LIMIT 50`,since).toArray();
+        return json({totals,locations,recent});
+      }
       if (data.action==='admin-list') {
         const offset=data.offset??0;
         if (!Number.isSafeInteger(offset) || offset<0) return error('Invalid page.');
