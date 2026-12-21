@@ -90,9 +90,7 @@ if(location.protocol!=='https:') {
     $('moderate').setAttribute('aria-pressed',String(!stats));
   }
   function clearStats(){
-    $('filterEvents').oninput=null;
-    $('filterEvents').value='';
-    for(const id of ['events','usage','locations','recent','sessions','views']) $(id).replaceChildren();
+    for(const id of ['usage','locations','recent','sessions','views']) $(id).replaceChildren();
   }
   function table(id,columns,rows){
     if(!rows.length){$(id).textContent='No visits recorded for this period.';return;}
@@ -133,11 +131,7 @@ if(location.protocol!=='https:') {
         $('usage').textContent='Activity tracking requires the updated Cloudflare Worker.';
       }else{
         table('usage',['Page','Feature','Count'],data.usage.map(r=>[pageName(r.page),r.action,r.hits]));
-        const rows=data.activity.map(r=>[r.ip+' · #'+r.label,where(r)+' · '+stamp.format(r.seen),pageName(r.page)+' · '+r.action]);
-        const draw=()=>table('events',['IP / tab','Location / IST','Page / action'],rows.filter(row=>
-          row.join(' ').toLowerCase().includes($('filterEvents').value.trim().toLowerCase())));
-        $('filterEvents').oninput=draw;
-        draw();
+
       }
       table('recent',['Tab / IST','Location','Last page','Views'],data.recent.map(r=>['#'+r.label+' · '+stamp.format(r.seen),where(r),r.section,r.views]));
     } catch(e){

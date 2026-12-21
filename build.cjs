@@ -60,10 +60,8 @@ page('/privacy/','Visitor privacy | Namma Ujire','Read about visitor analytics a
   <h1>Visitor privacy</h1>
   <div class="panel">
     <p>Basic analytics count page views and feature use, with a daily tab ID and approximate city retained for up to 30 days.</p>
-    <p>If you opt in, the site admin can see your full IP address, approximate location, pages, actions and times for up to 7 days to improve the site. Search terms and form contents are excluded.</p>
     <p id="privacy-status" role="status"></p>
     <div id="privacy-controls" hidden>
-      <label><input type="checkbox" style="width:auto" id="share-usage"> Allow detailed analytics including my IP address</label>
       <p><button type="button">Turn off all counting</button></p>
     </div>
     <noscript>Enable JavaScript to manage your analytics settings.</noscript>

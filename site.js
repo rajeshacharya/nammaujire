@@ -563,7 +563,6 @@ start().catch(()=>{ if (!main.querySelector('h1')) main.innerHTML='<h1>Couldn’
 // Count only named features. Never send form values, link targets or URL parameters.
 let recordActivity=()=>{};
 const skipCountingKey='ujire:skip-count';
-const detailedAnalyticsKey='ujire:details-v1';
 function browserBlocksCounting() {
   return navigator.globalPrivacyControl || navigator.doNotTrack==='1';
 }
@@ -576,27 +575,17 @@ function showPrivacySettings() {
     status.textContent='Counting is off because this browser requests privacy protection.';
     return;
   }
-  const opt=controls.querySelector('input');
   const button=controls.querySelector('button');
 
   function sync() {
     const countingOff=Boolean(localStorage.getItem(skipCountingKey));
-    opt.disabled=countingOff;
-    opt.checked=!countingOff && localStorage.getItem(detailedAnalyticsKey)==='yes';
     button.textContent=countingOff?'Allow basic counting':'Turn off all counting';
     status.textContent=countingOff?'Counting is off for this browser.':'';
   }
 
-  opt.addEventListener('change',()=>{
-    if (opt.checked) localStorage.setItem(detailedAnalyticsKey,'yes');
-    else localStorage.removeItem(detailedAnalyticsKey);
-    sessionStorage.removeItem('ujire:tab');
-    sync();
-  });
   button.addEventListener('click',()=>{
     if (localStorage.getItem(skipCountingKey)) localStorage.removeItem(skipCountingKey);
     else localStorage.setItem(skipCountingKey,'1');
-    localStorage.removeItem(detailedAnalyticsKey);
     sessionStorage.removeItem('ujire:tab');
     sync();
   });
@@ -620,7 +609,6 @@ function countVisit(){
       }
       const page=section==='Explore'?location.pathname.split('/')[2]:undefined;
       const payload={id,section,page,action};
-      if(localStorage.getItem(detailedAnalyticsKey)==='yes')payload.consent='details-v1';
       fetch(endpoint.replace('/board',action==='View'?'/visit':'/activity'),{method:'POST',credentials:'omit',
         referrerPolicy:'no-referrer',keepalive:true,body:JSON.stringify(payload)}).catch(()=>{});
     }catch{}
@@ -640,6 +628,7 @@ function countVisit(){
   });
   document.addEventListener('submit',e=>{if(e.target.matches('form.search'))recordActivity('Search');});
 }
+try { localStorage.removeItem('ujire:details-v1'); } catch {}
 try { showPrivacySettings(); } catch {
   const status=document.querySelector('#privacy-status');
   if (status) status.textContent='Settings are unavailable because this browser blocks local storage.';
