@@ -37,8 +37,8 @@ function page(path,title,description,body,id) {
   const root='.'+path;
   fs.mkdirSync(root,{recursive:true});
   const content='<main class="wrap'+(path==='/'?' home':'')+'" id="main"'+(id?' data-page-id="'+id+'"':'')+'>'+body+'</main>';
-  const template=['/community/','/ask/'].includes(path)?layout.replace('/site.js?v=temple2','/site.js?v=author1'):
-    ['/','/daily/'].includes(path)?layout.replace('/site.js?v=temple2','/site.js?v=news5'):layout.replaceAll('temple2','guide1');
+  const template=['/','/community/','/ask/','/daily/'].includes(path)
+    ? layout : layout.replace('/site.css?v=temple2','/site.css?v=guide1');
   fs.writeFileSync(root+'index.html',template.replace('{{HEAD}}',()=>head.join('\n')).replace('{{MAIN}}',()=>content));
 }
 const stories=JSON.parse(read('news.json'));
@@ -56,6 +56,18 @@ page('/contacts/','Emergency numbers for Ujire | Namma Ujire','Quick links to em
   '<h1>Emergency numbers</h1><div class="panel">'+calls(contacts)+'</div>');
 page('/community/','Ujire community questions and answers | Namma Ujire','Ask Ujire residents about local services, transport and places to visit. Reply to neighbours and vote on answers.',
   '<h1>Ujire community questions</h1><p>Ask a question or share a local recommendation. Enable JavaScript to see and post replies.</p><a href="/services/">Find local services</a>');
+page('/privacy/','Visitor privacy | Namma Ujire','Read about visitor analytics and manage your choices for this browser.', `
+  <h1>Visitor privacy</h1>
+  <div class="panel">
+    <p>Basic analytics count page views and feature use, with a daily tab ID and approximate city retained for up to 30 days.</p>
+    <p>If you opt in, the site admin can see your full IP address, approximate location, pages, actions and times for up to 7 days to improve the site. Search terms and form contents are excluded.</p>
+    <p id="privacy-status" role="status"></p>
+    <div id="privacy-controls" hidden>
+      <label><input type="checkbox" style="width:auto" id="share-usage"> Allow detailed analytics including my IP address</label>
+      <p><button type="button">Turn off all counting</button></p>
+    </div>
+    <noscript>Enable JavaScript to manage your analytics settings.</noscript>
+  </div>`);
 page('/ask/','Search Ujire | Namma Ujire','Search places, news and services in Ujire.','<h1>Search Ujire</h1>'+search());
 const groups={'':'All places',...types,lodging:'Hotels and lodges'};
 const route=key=>'/locations/'+(key?key+'/':'');

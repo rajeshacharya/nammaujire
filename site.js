@@ -492,6 +492,7 @@ async function start() {
     a.insertAdjacentHTML('afterbegin',icon(['home','news','explore','service','chat'][index]));
     if (a.pathname==='/'+(area?area+'/':'')) a.setAttribute('aria-current','page');
   });
+  if (area==='privacy') return;
   if(area==='locations' && params.has('place') && /^\d+$/.test(params.get('place'))) {
     const id=params.get('place');
     if (main.dataset.pageId!==id) {
@@ -561,48 +562,56 @@ start().catch(()=>{ if (!main.querySelector('h1')) main.innerHTML='<h1>Couldn’
 
 // Count only named features. Never send form values, link targets or URL parameters.
 let recordActivity=()=>{};
-function countVisit(){
-  if(location.origin!=='https://nammaujire.com')return;
-  const section={'':'Home',locations:'Explore',daily:'News',community:'Community',services:'Services',contacts:'Contacts',ask:'Search'}[path.split('/')[1]];
-  if(!section)return;
-  const privacy=document.createElement('details');
-  privacy.className='wrap';
-  privacy.style.cssText='padding:10px 0 95px;font-size:14px;cursor:pointer';
-  document.querySelector('footer').after(privacy);
-  privacy.innerHTML=`<summary>Visitor privacy</summary>
-    <p>Basic analytics count page views and feature use, with a daily tab ID and approximate city for up to 30 days.</p>
-    <p>Optional detailed analytics let the site admin see your full IP address, approximate location, pages, actions and times for up to 7 days to improve the site. Search terms and form contents are excluded. Change your choice here at any time.</p>
-    <label><input type="checkbox" style="width:auto" id="share-usage"> Allow detailed analytics including my IP address</label>
-    <button type="button"></button>`;
-  const opt=privacy.querySelector('input'),btn=privacy.querySelector('button');
-  if(navigator.globalPrivacyControl || navigator.doNotTrack==='1'){
-    privacy.innerHTML='<summary>Visitor privacy</summary>Counting is off for this browser.';
+const skipCountingKey='ujire:skip-count';
+const detailedAnalyticsKey='ujire:details-v1';
+function browserBlocksCounting() {
+  return navigator.globalPrivacyControl || navigator.doNotTrack==='1';
+}
+
+function showPrivacySettings() {
+  const controls=document.querySelector('#privacy-controls');
+  if (!controls) return;
+  const status=document.querySelector('#privacy-status');
+  if (browserBlocksCounting()) {
+    status.textContent='Counting is off because this browser requests privacy protection.';
     return;
   }
-  const skip='ujire:skip-count',consent='ujire:details-v1';
-  function sync(){
-    opt.disabled=!!localStorage.getItem(skip);
-    opt.checked=!opt.disabled && localStorage.getItem(consent)==='yes';
-    btn.textContent=opt.disabled?'Allow basic counting':'Turn off all counting';
+  const opt=controls.querySelector('input');
+  const button=controls.querySelector('button');
+
+  function sync() {
+    const countingOff=Boolean(localStorage.getItem(skipCountingKey));
+    opt.disabled=countingOff;
+    opt.checked=!countingOff && localStorage.getItem(detailedAnalyticsKey)==='yes';
+    button.textContent=countingOff?'Allow basic counting':'Turn off all counting';
+    status.textContent=countingOff?'Counting is off for this browser.':'';
   }
-  opt.onchange=()=>{
-    if(opt.checked)localStorage.setItem(consent,'yes');
-    else localStorage.removeItem(consent);
+
+  opt.addEventListener('change',()=>{
+    if (opt.checked) localStorage.setItem(detailedAnalyticsKey,'yes');
+    else localStorage.removeItem(detailedAnalyticsKey);
     sessionStorage.removeItem('ujire:tab');
     sync();
-  };
-  btn.onclick=()=>{
-    if(localStorage.getItem(skip))localStorage.removeItem(skip);
-    else localStorage.setItem(skip,'1');
-    localStorage.removeItem(consent);
+  });
+  button.addEventListener('click',()=>{
+    if (localStorage.getItem(skipCountingKey)) localStorage.removeItem(skipCountingKey);
+    else localStorage.setItem(skipCountingKey,'1');
+    localStorage.removeItem(detailedAnalyticsKey);
     sessionStorage.removeItem('ujire:tab');
     sync();
-  };
+  });
   sync();
+  controls.hidden=false;
   window.addEventListener('storage',sync);
+}
+
+function countVisit(){
+  if(location.origin!=='https://nammaujire.com' || browserBlocksCounting())return;
+  const section={'':'Home',locations:'Explore',daily:'News',community:'Community',services:'Services',contacts:'Contacts',ask:'Search'}[path.split('/')[1]];
+  if(!section)return;
   recordActivity=action=>{
     try{
-      if(localStorage.getItem(skip)||navigator.webdriver)return;
+      if(localStorage.getItem(skipCountingKey)||navigator.webdriver)return;
       const today=Math.floor((Date.now()+19800000)/86400000);
       let [day,id]=(sessionStorage.getItem('ujire:tab')||'').split(':');
       if(Number(day)!==today||!id){
@@ -611,7 +620,7 @@ function countVisit(){
       }
       const page=section==='Explore'?location.pathname.split('/')[2]:undefined;
       const payload={id,section,page,action};
-      if(localStorage.getItem(consent)==='yes')payload.consent='details-v1';
+      if(localStorage.getItem(detailedAnalyticsKey)==='yes')payload.consent='details-v1';
       fetch(endpoint.replace('/board',action==='View'?'/visit':'/activity'),{method:'POST',credentials:'omit',
         referrerPolicy:'no-referrer',keepalive:true,body:JSON.stringify(payload)}).catch(()=>{});
     }catch{}
@@ -630,5 +639,9 @@ function countVisit(){
     if(e.target.matches('.finder input')&&e.target.value)recordActivity('Search');
   });
   document.addEventListener('submit',e=>{if(e.target.matches('form.search'))recordActivity('Search');});
+}
+try { showPrivacySettings(); } catch {
+  const status=document.querySelector('#privacy-status');
+  if (status) status.textContent='Settings are unavailable because this browser blocks local storage.';
 }
 try{countVisit();}catch{}
