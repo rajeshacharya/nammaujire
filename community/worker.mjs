@@ -25,11 +25,9 @@ export default {
         /^(?:[1-9][0-9]{0,3}|food|lodging|education|nature|falls|rivers|parks|historical|temples|jain|churches|mosques)$/.test(event.page)
         ? 'Explore/'+event.page : event.section;
       const cf=request.cf||{};
-      const ip=event.consent==='details-v1' && request.headers.get('Sec-GPC')!=='1' && request.headers.get('DNT')!=='1'
-        ? request.headers.get('CF-Connecting-IP') : null;
       const board=env.BOARD.get(env.BOARD.idFromName('ujire'));
       return board.fetch('https://internal/visit',{method:'POST',body:JSON.stringify({
-        id:event.id,action,page,ip,section:event.section,city:cf.city||'',region:cf.region||'',country:cf.country||''
+        id:event.id,action,page,section:event.section,city:cf.city||'',region:cf.region||'',country:cf.country||''
       })});
     }
     if (path !== '/board') return error('Not found',404);
@@ -54,10 +52,6 @@ export class Community extends DurableObject {
       CREATE TABLE IF NOT EXISTS usage_counts (
         day INTEGER, page TEXT, action TEXT, hits INTEGER, PRIMARY KEY(day,page,action)
       ) WITHOUT ROWID;
-      CREATE TABLE IF NOT EXISTS activity (
-        seen INTEGER, label TEXT, ip TEXT, city TEXT, region TEXT, country TEXT, page TEXT, action TEXT
-      );
-      CREATE INDEX IF NOT EXISTS activity_time ON activity(seen);
       CREATE TABLE IF NOT EXISTS visits (
         day INTEGER, session TEXT, city TEXT, region TEXT, country TEXT,
         section TEXT, seen INTEGER, views INTEGER, PRIMARY KEY(day,session)
@@ -75,6 +69,9 @@ export class Community extends DurableObject {
       );
       CREATE INDEX IF NOT EXISTS by_age ON limits(started);
     `);
+    // Remove only the legacy address field values, preserving activity and vote records.
+    const legacyActivity=this.sql.exec("SELECT name FROM sqlite_master WHERE type='table' AND name='activity'").toArray();
+    if (legacyActivity.length) this.sql.exec('UPDATE activity SET ip=NULL WHERE ip IS NOT NULL');
     this.salt = ctx.storage.kv.get('salt') || crypto.randomUUID();
     ctx.storage.kv.put('salt',this.salt);
   }
@@ -82,7 +79,8 @@ export class Community extends DurableObject {
   async alarm() {
     const now=Date.now();
     const today=Math.floor((now+19800000)/86400000);
-    this.sql.exec('DELETE FROM activity WHERE seen<=?',(today-6)*86400000-19800000-1);
+    const legacyActivity=this.sql.exec("SELECT name FROM sqlite_master WHERE type='table' AND name='activity'").toArray();
+    if (legacyActivity.length) this.sql.exec('DELETE FROM activity WHERE seen<=?',(today-6)*86400000-19800000-1);
     this.sql.exec('DELETE FROM usage_counts WHERE day<?',today-29);
     this.sql.exec('DELETE FROM visits WHERE day<?',today-29);
     if(this.sql.exec('SELECT 1 FROM usage_counts LIMIT 1').toArray().length)
@@ -109,10 +107,6 @@ export class Community extends DurableObject {
       const now=Date.now();
       this.sql.exec(`INSERT INTO usage_counts VALUES(?,?,?,1)
         ON CONFLICT(day,page,action) DO UPDATE SET hits=hits+1`,day,v.page,v.action);
-      if(v.ip){
-        this.sql.exec('INSERT INTO activity VALUES(?,?,?,?,?,?,?,?)',
-          now,v.id.slice(0,8),v.ip,v.city,v.region,v.country,v.page,v.action);
-      }
       if(v.action==='View') this.sql.exec(`INSERT INTO visits VALUES(?,?,?,?,?,?,?,1)
         ON CONFLICT(day,session) DO UPDATE SET seen=excluded.seen,
         section=excluded.section,views=views+1`,
@@ -161,9 +155,7 @@ export class Community extends DurableObject {
           FROM visits WHERE day>=? ORDER BY seen DESC LIMIT 50`,since).toArray();
         const usage=this.sql.exec(`SELECT page,action,sum(hits) hits FROM usage_counts
           WHERE day>=? GROUP BY page,action ORDER BY hits DESC LIMIT 100`,since).toArray();
-        const activity=this.sql.exec(`SELECT * FROM activity WHERE seen>=? ORDER BY seen DESC LIMIT 150`,
-          Math.max(since,day-6)*86400000-19800000).toArray();
-        return json({totals,locations,recent,usage,activity});
+        return json({totals,locations,recent,usage});
       }
       if (data.action==='admin-list') {
         const offset=data.offset??0;
