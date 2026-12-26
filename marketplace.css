@@ -58,6 +58,9 @@
 .market-report,.market-contact {margin-top:18px;}
 .market-report form,.market-recovery form {margin-top:12px;}
 .market-form,.market-conversation {max-width:740px;}
+.market-sell-fields {border:0;margin:0;padding:0;min-width:0;}
+.market-posting-notice {background:#fff0cb;border-radius:9px;padding:10px 14px;}
+#sell {scroll-margin-top:84px;}
 .market-empty,.market-recovery {margin-top:14px;}
 .market-empty h2 {margin:0 0 6px;}
 .market-listing-row {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin-bottom:12px;}

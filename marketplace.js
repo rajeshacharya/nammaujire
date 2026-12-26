@@ -9,7 +9,7 @@ const feedback=document.querySelector('#market-feedback');
 const keyStorage='ujire-market-key-v1';
 const savedStorage='ujire-market-saved-v1';
 let renderVersion=0;
-let enabled=false;
+let enabled=null;
 let filters={q:'',category:'',sort:'newest',sold:false,offset:0};
 
 function element(tag,attrs={},...children) {
@@ -160,18 +160,18 @@ async function saved(current) {
     :empty('No saved items','Save a listing while browsing to find it here later.',link('Browse listings','#browse','button')));
 }
 
-function submit(form,action) {
+function submit(form,action,report=say) {
   form.addEventListener('submit',async event=>{
     event.preventDefault();
     const submitButton=form.querySelector('button[type="submit"]');
-    if (submitButton.disabled) return;
+    if (submitButton.matches(':disabled')) return;
     const current=renderVersion;
     submitButton.disabled=true;
     try {
-      say('');
+      report('');
       await action();
     } catch(error) {
-      if (current===renderVersion) say(error.message);
+      if (current===renderVersion) report(error.message);
     } finally {
       submitButton.disabled=false;
     }
@@ -263,8 +263,8 @@ function listingForm(current,item) {
     photos.replaceChildren(...previewUrls.map((url,index)=>element('img',{src:url,alt:'Selected photo '+(index+1)})));
   });
   const titleText=item?'Edit listing':'Sell an item';
-  const form=element('form',{class:'panel market-form'},
-    element('h2',{},titleText),field('Listing title',title),
+  const fields=element('fieldset',{class:'market-sell-fields',disabled:enabled!==true},
+    field('Listing title',title),
     element('div',{class:'market-form-grid'},field('Category',category),field('Condition',condition),
       field('Price in rupees (0 for free)',price),field('Locality in Ujire',locality)),
     field('Description',description),field('Seller display name',seller),
@@ -272,10 +272,15 @@ function listingForm(current,item) {
     ...(item?.photoCount?[element('p',{},'Choose new photos to replace the existing set.')]:[]),
     element('p',{},'Leave phone numbers and exact addresses out of the listing. Buyers can message you privately.'),
     element('button',{type:'submit'},item?'Send changes for review':'Submit listing for review'));
+  const heading=element('h2',{tabindex:'-1'},titleText);
+  const status=element('p',{class:'market-sell-feedback',role:'status',tabindex:'-1'});
+  const form=element('form',{class:'panel market-form',id:item?null:'sell'},heading,fields,status);
+  const report=message=>{status.textContent=message;};
   const id=item?.id || crypto.randomUUID();
   submit(form,async()=>{
+    if (!enabled) return;
     if (files.files.length>4) throw Error('Choose up to four photos.');
-    say(item?'Saving changes…':'Preparing your listing…');
+    report(item?'Saving changes…':'Preparing your listing…');
     const images=[];
     for (const file of files.files) images.push(await encodePhoto(file));
     await api(item?'edit':'create',{
@@ -285,7 +290,7 @@ function listingForm(current,item) {
     },true);
     previewUrls.forEach(url=>URL.revokeObjectURL(url));
     if (current===renderVersion) location.hash='#mine';
-  });
+  },report);
   return form;
 }
 
@@ -368,8 +373,7 @@ async function conversation(id,current) {
   log.scrollTop=log.scrollHeight;
 }
 
-async function render() {
-  if (!enabled) return;
+async function render(focusSell=false) {
   const current=++renderVersion;
   const [view,id]=location.hash.slice(1).split('/');
   const active=['saved','mine','messages'].includes(view)?view:view==='message'?'messages':'browse';
@@ -377,11 +381,28 @@ async function render() {
     if (link.hash==='#'+active) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   }
+  if (view==='sell') {
+    say('');
+    const form=listingForm(current);
+    if (enabled!==true) form.insertBefore(
+      element('p',{class:'market-posting-notice',role:'status'},enabled===null
+        ? 'Checking whether new listings can be submitted…'
+        : 'New listings can’t be submitted right now.'),
+      form.querySelector('fieldset'));
+    if (enabled===false) form.append(button('Check availability',checkAvailability));
+    content.replaceChildren(form);
+    if (focusSell) form.querySelector('h2').focus();
+    return;
+  }
+  if (enabled!==true) {
+    say(enabled===null?'Connecting to the marketplace…':'Marketplace listings and messages are temporarily unavailable.');
+    content.replaceChildren(...(enabled===false?[button('Check availability',checkAvailability)]:[]));
+    return;
+  }
   say('Loading…');
   content.replaceChildren();
   try {
-    if (view==='sell') content.replaceChildren(listingForm(current));
-    else if (view==='saved') await saved(current);
+    if (view==='saved') await saved(current);
     else if (view==='mine') await mine(current);
     else if (view==='messages') await inbox(current);
     else if (view==='item' && id) await itemView(id,current);
@@ -399,11 +420,15 @@ async function render() {
   }
 }
 
-window.addEventListener('hashchange',render);
-try {
-  const response=await fetch(endpoint,{credentials:'omit',signal:AbortSignal.timeout(8000)});
-  const info=await response.json();
-  enabled=response.ok && info.available && info.version===1;
-} catch {enabled=false;}
-if (enabled) render();
-else say('Marketplace is not open yet.');
+async function checkAvailability() {
+  enabled=null;
+  render();
+  try {
+    const response=await fetch(endpoint,{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(8000)});
+    const info=await response.json();
+    enabled=response.ok && info.available && info.version===1;
+  } catch {enabled=false;}
+  render();
+}
+window.addEventListener('hashchange',()=>render(location.hash==='#sell'));
+checkAvailability();

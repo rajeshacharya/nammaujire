@@ -110,7 +110,7 @@ page('/services/request/',requestTitle,requestDescription,serviceRequestPage);
 page('/services/plumbing/',requestTitle,requestDescription,serviceRequestPage);
 page('/services/track/','Track a request | Namma Ujire','Check the latest status of your local service request.',trackingPage);
 page('/marketplace/','Ujire Marketplace | Namma Ujire','Buy and sell locally in Ujire. Browse listings, save items and message sellers privately.',`
-  <link rel="stylesheet" href="/marketplace.css?v=1">
+  <link rel="stylesheet" href="/marketplace.css?v=2">
   <div class="market-heading">
     <div><h1>Ujire Marketplace</h1><p>Buy and sell with people in Ujire.</p></div>
     <a class="button market-sell" href="#sell">＋ Sell an item</a>
@@ -121,7 +121,7 @@ page('/marketplace/','Ujire Marketplace | Namma Ujire','Buy and sell locally in 
   <p id="market-feedback" role="status">Connecting to the marketplace…</p>
   <div id="market-content"></div>
   <noscript>Enable JavaScript to browse listings or message sellers.</noscript>
-  <script type="module" src="/marketplace.js?v=1"></script>`);
+  <script type="module" src="/marketplace.js?v=2"></script>`);
 page('/contacts/','Emergency numbers for Ujire | Namma Ujire','Quick links to emergency, ambulance, fire and helpline numbers for residents and visitors in Ujire.',
   '<h1>Emergency numbers</h1><div class="panel">'+calls(contacts)+'</div>');
 page('/community/','Ujire community questions and answers | Namma Ujire','Ask Ujire residents about local services, transport and places to visit. Reply to neighbours and vote on answers.',
