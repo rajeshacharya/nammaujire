@@ -78,7 +78,7 @@ const serviceRequestPage=`
     </section>
   </div>
   <noscript>Enable JavaScript to send a booking request.</noscript>
-  <script type="module" src="/service-requests.js?v=5"></script>`;
+  <script type="module" src="/service-requests.js?v=6"></script>`;
 const trackingPage=`
   <div class="service-flow">
     <div class="service-nav"><a href="/services/">← All services</a></div>
@@ -87,7 +87,10 @@ const trackingPage=`
     <div class="panel">
       <form id="service-track" class="service-form" method="post">
         <label>Tracking code<input id="service-code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" required></label>
-        <button type="submit" disabled>Check status</button>
+        <div class="service-nav">
+          <button type="submit" disabled>Check status</button>
+          <button type="button" class="service-secondary" id="track-another" hidden>Track another request</button>
+        </div>
       </form>
       <p id="tracking-feedback" role="status"></p>
       <div id="tracking-result" hidden>
@@ -100,7 +103,7 @@ const trackingPage=`
     </div>
   </div>
   <noscript>Enable JavaScript to check the status of a request.</noscript>
-  <script type="module" src="/service-requests.js?v=5"></script>`;
+  <script type="module" src="/service-requests.js?v=6"></script>`;
 const requestTitle='Book a service in Ujire | Namma Ujire';
 const requestDescription='Send a booking request for a local service in Ujire.';
 page('/services/request/',requestTitle,requestDescription,serviceRequestPage);

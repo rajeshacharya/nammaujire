@@ -107,11 +107,26 @@ async function booking(form) {
 
 async function tracking(form,savedCode) {
   const input=get('service-code');
-  const button=form.querySelector('button');
+  const button=form.querySelector('button[type="submit"]');
+  const another=get('track-another');
   const feedback=get('tracking-feedback');
   const result=get('tracking-result');
   onCopy(get('copy-tracking'),feedback,()=>location.href);
-  if (savedCode) input.value=savedCode;
+  function lockCode(code) {
+    input.value=code;
+    input.readOnly=true;
+    another.hidden=false;
+  }
+  if (savedCode) lockCode(savedCode);
+  another.addEventListener('click',()=>{
+    history.replaceState(history.state,'',trackingPath);
+    input.readOnly=false;
+    input.value='';
+    result.hidden=true;
+    another.hidden=true;
+    if (!button.disabled) feedback.textContent='';
+    input.focus();
+  });
 
   async function check() {
     const code=input.value.trim().toLowerCase().replace(/[\s-]/g,'');
@@ -121,10 +136,13 @@ async function tracking(form,savedCode) {
       return;
     }
     button.disabled=true;
+    another.disabled=true;
+    const wasLocked=input.readOnly;
+    input.readOnly=true;
     feedback.textContent='Checking status…';
     try {
       const item=await call({action:'track',code});
-      input.value=code;
+      lockCode(code);
       history.replaceState(history.state,'',trackingLink(code));
       get('tracking-service').textContent=item.service;
       get('tracking-status').textContent=item.status;
@@ -132,10 +150,12 @@ async function tracking(form,savedCode) {
       result.hidden=false;
       feedback.textContent='';
     } catch (error) {
+      input.readOnly=wasLocked;
       feedback.textContent=error instanceof TypeError || error.name==='TimeoutError'
         ? 'Could not check the status. Please try again.' : error.message;
     } finally {
       button.disabled=false;
+      another.disabled=false;
     }
   }
   form.addEventListener('submit',event=>{
