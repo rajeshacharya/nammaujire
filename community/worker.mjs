@@ -10,9 +10,40 @@ const headers = {
 const json = (body, status=200) => Response.json(body, {status, headers});
 const error = (message, status=400) => json({error:message},status);
 
+const servicePath = '/service-requests';
+const requestStatuses = ['Pending','In progress','On hold','Completed'];
+const digest = text=>crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
+
+async function readServicePayload(request) {
+  const reader=request.body?.getReader();
+  if (!reader) return null;
+  const chunks=[];
+  let size=0;
+  for (;;) {
+    const {done,value}=await reader.read();
+    if (done) break;
+    size+=value.byteLength;
+    if (size>2048) {
+      await reader.cancel();
+      return null;
+    }
+    chunks.push(value);
+  }
+  return new Response(new Blob(chunks)).json().catch(()=>null);
+}
+
 export default {
   async fetch(request, env) {
     const path=new URL(request.url).pathname;
+    if (path===servicePath) {
+      if (request.method==='OPTIONS') return new Response(null,{status:204,headers});
+      if (request.method==='GET') return json({available:typeof env.ADMIN_KEY==='string' && env.ADMIN_KEY.length>=24});
+      if (request.method!=='POST') return error('Method not allowed',405);
+      if (request.headers.get('Origin')!==origin) return error('Open the secure Namma Ujire site.',403);
+      if (request.headers.get('Content-Type')?.split(';')[0]!=='application/json') return error('Expected JSON');
+      const board=env.BOARD.get(env.BOARD.idFromName('ujire'));
+      return board.fetch(request);
+    }
     if (path==='/visit' || path==='/activity') {
       if(request.method!=='POST' || request.headers.get('Origin')!==origin) return error('Forbidden',403);
       if(Number(request.headers.get('Content-Length') || Infinity)>320) return error('Invalid visit');
@@ -68,6 +99,17 @@ export class Community extends DurableObject {
         visitor TEXT PRIMARY KEY, started INTEGER, count INTEGER
       );
       CREATE INDEX IF NOT EXISTS by_age ON limits(started);
+      CREATE TABLE IF NOT EXISTS service_requests (
+        id INTEGER PRIMARY KEY,
+        tracking_digest TEXT NOT NULL UNIQUE,
+        phone TEXT NOT NULL,
+        locality TEXT NOT NULL,
+        status TEXT NOT NULL DEFAULT 'Pending',
+        created INTEGER NOT NULL,
+        updated INTEGER NOT NULL,
+        revision INTEGER NOT NULL DEFAULT 1
+      );
+      CREATE INDEX IF NOT EXISTS service_requests_created ON service_requests(created);
     `);
     // Remove only the legacy address field values, preserving activity and vote records.
     const legacyActivity=this.sql.exec("SELECT name FROM sqlite_master WHERE type='table' AND name='activity'").toArray();
@@ -100,7 +142,76 @@ export class Community extends DurableObject {
     return json({saved:true});
   }
 
+  async adminAuthorized(key) {
+    return typeof key==='string' && key.length<=256 &&
+      typeof this.adminKey==='string' && this.adminKey.length>=24 &&
+      crypto.subtle.timingSafeEqual(await digest(key),await digest(this.adminKey));
+  }
+
+  async serviceRequest(request) {
+    const data=await readServicePayload(request);
+    if (!data || typeof data!=='object') return error('Invalid request.');
+    if (typeof this.adminKey!=='string' || this.adminKey.length<24) {
+      return error('Plumbing requests are currently unavailable.',503);
+    }
+
+    if (data.action==='list' || data.action==='update') {
+      if (!await this.adminAuthorized(data.adminKey)) return error('Incorrect admin key.',403);
+      if (data.action==='list') {
+        const before=data.before ?? 0;
+        if (!Number.isSafeInteger(before) || before<0) return error('Invalid page.');
+        const all=data.status==='All';
+        if (!all && !requestStatuses.includes(data.status)) return error('Invalid status.');
+        const rows=this.sql.exec(
+          'SELECT id, phone, locality, status, created, updated, revision FROM service_requests '+
+          'WHERE (?=0 OR id<?) AND (?=1 OR status=?) ORDER BY id DESC LIMIT 26',
+          before,before,all?1:0,data.status).toArray();
+        const items=rows.slice(0,25);
+        return json({items,next:rows.length>25?items.at(-1).id:null});
+      }
+
+      if (!Number.isSafeInteger(data.id) || data.id<1 ||
+          !Number.isSafeInteger(data.revision) || data.revision<1 ||
+          !requestStatuses.includes(data.status)) return error('Invalid status update.');
+      const updated=this.sql.exec(
+        'UPDATE service_requests SET status=?, updated=?, revision=revision+1 '+
+        'WHERE id=? AND revision=? RETURNING id',
+        data.status,Date.now(),data.id,data.revision).toArray();
+      if (!updated.length) return error('This request changed. Refresh the queue before updating it.',409);
+      return json({saved:true});
+    }
+
+    if (data.action!=='track' && data.action!=='create') return error('Invalid action.');
+    if (typeof data.code!=='string' || !/^[a-f0-9]{32}$/.test(data.code)) return error('Enter a valid tracking code.');
+    const trackingDigest=Array.from(new Uint8Array(await digest(data.code)),
+      byte=>byte.toString(16).padStart(2,'0')).join('');
+    const track=()=>this.sql.exec(
+      'SELECT status, created, updated FROM service_requests WHERE tracking_digest=?',
+      trackingDigest).toArray()[0];
+    if (data.action==='track') {
+      const item=track();
+      return item?json({item}):error('Request not found. Check your tracking code.',404);
+    }
+
+    const phone=typeof data.phone==='string'?data.phone.trim().replace(/[ ()-]/g,''):'';
+    const number=phone.replace(/^\+91(?=[0-9]{10}$)/,'');
+    if (!/^[6-9][0-9]{9}$/.test(number)) return error('Enter a valid Indian mobile number.');
+    const locality=typeof data.locality==='string'?data.locality.trim().replace(/\s+/g,' '):'';
+    if (locality.length<2 || locality.length>120 || /[\u0000-\u001f\u007f]/u.test(locality)) {
+      return error('Enter a locality or landmark in 2 to 120 characters.');
+    }
+    const existing=track();
+    if (existing) return json({item:existing});
+    const now=Date.now();
+    const {count}=this.sql.exec('SELECT count(*) AS count FROM service_requests WHERE created>?',now-60000).one();
+    if (count>=25) return error('The request queue is busy. Please try again in a minute.',429);
+    this.sql.exec('INSERT INTO service_requests (tracking_digest,phone,locality,created,updated) VALUES (?,?,?,?,?)',
+      trackingDigest,'+91'+number,locality,now,now);
+    return json({item:track()},201);
+  }
+
   async fetch(request) {
+    if (new URL(request.url).pathname===servicePath) return this.serviceRequest(request);
     const day=Math.floor((Date.now()+19800000)/86400000); // IST
     if(new URL(request.url).pathname==='/visit'){
       const v=await request.json();
@@ -140,9 +251,7 @@ export class Community extends DurableObject {
     if (rate.count>20) return error('Please wait a minute before trying again.',429);
     if (admin) {
       if (!this.adminKey || this.adminKey.length<24) return error('Admin access is not configured.',503);
-      const digest = text=>crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
-      if (typeof data.adminKey!=='string' ||
-          !crypto.subtle.timingSafeEqual(await digest(data.adminKey),await digest(this.adminKey)))
+      if (!await this.adminAuthorized(data.adminKey))
         return error('Incorrect admin key.',403);
       if(data.action==='admin-stats'){
         const since=day-([1,7,30].includes(data.days)?data.days:7)+1;
