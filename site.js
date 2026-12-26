@@ -45,6 +45,13 @@ function search() {
 function calls(list) {
   return list.map(([title,number]) => `<a class="story row" href="tel:${number}">${title} <b>${number} ${icon("phone")}</b></a>`).join('');
 }
+function plumbingCard() {
+  return `<div class="panel tint plumbing-card">
+    <div><h2>Need a plumber?</h2><p>Send your mobile number and locality so we can help arrange service.</p></div>
+    <div class="plumbing-actions"><a class="button" href="/services/plumbing/">Request plumbing</a>
+    <a href="/services/plumbing/#track">Track a request</a></div>
+  </div>`;
+}
 function serviceCards(list) {
   return list.map(name => `<div class="panel service"><h3>${name}</h3><a class="more" href="https://www.google.com/maps/search/?api=1&query=${encode(name+' near Ujire Karnataka')}">Find on Maps ↗</a><a href="/community/?topic=${encode(name)}#ask">Ask for a recommendation →</a></div>`).join('');
 }
@@ -531,7 +538,8 @@ async function start() {
   } else if (area==='contacts') {
     main.innerHTML = '<h1>Emergency numbers</h1><p>Tap a number to open your phone dialler.</p><div class="panel">'+calls(contacts)+'</div>';
   } else if (area==='services') {
-    main.innerHTML = '<h1>Local services</h1><p>Browse nearby businesses on Google Maps or ask neighbours for a recommendation.</p><div class="grid">'+serviceCards(services)+'</div>';
+    if (path==='/services/plumbing/') return;
+    main.innerHTML = '<h1>Local services</h1><p>Browse nearby businesses on Google Maps or ask neighbours for a recommendation.</p>'+plumbingCard()+'<div class="grid">'+serviceCards(services)+'</div>';
   } else if (area==='locations') {
     if(!main.dataset.pageId) directory(await json(directoryUrl));
   } else if (area==='ask') {

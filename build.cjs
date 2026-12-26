@@ -9,11 +9,11 @@ const paths = new Set();
 const main = {}, newsBox = {};
 // Share the browser's card and guide renderers without network requests.
 const render = vm.runInNewContext(read('site.js').split('start().catch')[0]+
-  '\n({escapeText,types,inCategory,directoryHeading,home,socialLinks,placeCards,showPlace,calls,contacts,services,serviceCards,renderNews,search})',{
+  '\n({escapeText,types,inCategory,directoryHeading,home,socialLinks,placeCards,showPlace,calls,contacts,services,serviceCards,plumbingCard,renderNews,search})',{
   location:new URL(base), URLSearchParams,
   document:{addEventListener(){},querySelector(selector){return ({main,'#news':newsBox})[selector]}}
 });
-const {escapeText:esc,types,inCategory,directoryHeading,home,socialLinks,placeCards,showPlace,calls,contacts,services,serviceCards,renderNews,search}=render;
+const {escapeText:esc,types,inCategory,directoryHeading,home,socialLinks,placeCards,showPlace,calls,contacts,services,serviceCards,plumbingCard,renderNews,search}=render;
 function page(path,title,description,body,id) {
   if(paths.has(path)) throw Error(path);
   const url=base+path, name='Namma Ujire';
@@ -50,7 +50,37 @@ renderNews(stories,50);
 page('/daily/','Ujire news in Kannada | ಉಜಿರೆ ಸುದ್ದಿ | Namma Ujire','Read Ujire headlines in Kannada from local and regional newspapers. Follow links to the original local reporting.',
   '<h1>Ujire news</h1><p lang="kn">ಉಜಿರೆ ಸುದ್ದಿ</p><div class="panel" id="news">'+newsBox.innerHTML+'</div>');
 page('/services/','Local services in Ujire | Namma Ujire','Find plumbers, electricians, pharmacies, transport and shops in Ujire, or ask neighbours for a recommendation.',
-  '<h1>Local services in Ujire</h1><div class="grid">'+serviceCards(services)+'</div>');
+  '<h1>Local services in Ujire</h1>'+plumbingCard()+'<div class="grid">'+serviceCards(services)+'</div>');
+page('/services/plumbing/','Request plumbing in Ujire | Namma Ujire',
+  'Request plumbing service in Ujire or check the status of a request you already submitted.',`
+  <h1>Plumbing in Ujire</h1>
+  <p>Send a request and the Namma Ujire team can call you to help arrange a plumber.</p>
+  <div class="split service-forms">
+    <form class="panel" id="plumbing-request" method="post">
+      <h2>Request plumbing</h2>
+      <label>Mobile number<input id="plumbing-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit Indian mobile number" maxlength="20" required></label>
+      <label>Locality or nearby landmark<input id="plumbing-locality" type="text" placeholder="For example, near Ujire bus stand" minlength="2" maxlength="120" required></label>
+      <p>Your number and locality are private. The team uses them to contact you and arrange the service.</p>
+      <button type="submit" disabled>Send request</button>
+      <p id="plumbing-feedback" role="status"></p>
+    </form>
+    <div class="panel tint" id="track">
+      <form id="plumbing-track" method="post">
+        <h2>Track your request</h2>
+        <label>Tracking code<input id="plumbing-code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" required></label>
+        <button type="submit" disabled>Check status</button>
+      </form>
+      <p id="tracking-feedback" role="status"></p>
+      <div id="tracking-result" hidden>
+        <strong id="tracking-status" class="service-status"></strong>
+        <p id="tracking-updated"></p>
+        <p>Save your private tracking link to check for updates later.</p>
+        <button type="button" id="copy-tracking">Copy tracking link</button>
+      </div>
+    </div>
+  </div>
+  <noscript>Enable JavaScript to request or track plumbing service.</noscript>
+  <script type="module" src="/service-requests.js?v=1"></script>`);
 page('/contacts/','Emergency numbers for Ujire | Namma Ujire','Quick links to emergency, ambulance, fire and helpline numbers for residents and visitors in Ujire.',
   '<h1>Emergency numbers</h1><div class="panel">'+calls(contacts)+'</div>');
 page('/community/','Ujire community questions and answers | Namma Ujire','Ask Ujire residents about local services, transport and places to visit. Reply to neighbours and vote on answers.',

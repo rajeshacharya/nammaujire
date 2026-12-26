@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src https://nammaujire-board.rajeshacharya65.workers.dev/board https://nammaujire.com/explore.json; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src https://nammaujire-board.rajeshacharya65.workers.dev/board https://nammaujire-board.rajeshacharya65.workers.dev/service-requests https://nammaujire.com/explore.json; form-action 'none'; base-uri 'none'">
 <title>Community admin | Namma Ujire</title>
 <link rel="icon" href="/images/seal-32.png">
 <link rel="stylesheet" href="/site.css?v=guide1">
@@ -25,20 +25,35 @@ article button:hover{background:#fff1ea} .row{flex-wrap:wrap;gap:10px}#status{co
 #analytics small{display:block}
 #analytics{padding-bottom:64px}
 @media(max-width:560px){#analytics td{font-size:13px;padding:10px 5px}#analytics th{font-size:12px}#tabs button{padding:10px}}
-#usage table{table-layout:fixed}#analytics h2{margin-top:24px}</style>
-<script src="admin.js?v=activity3" defer></script></head>
+#usage table{table-layout:fixed}#analytics h2{margin-top:24px}
+#service-queue form{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+#service-queue select{padding:8px;max-width:100%}
+#request-cards{margin-top:18px}
+#service-queue article button{background:#203b63;color:white;border-color:#203b63}
+#service-queue article button:disabled{opacity:.5;cursor:default}
+</style>
+<script src="admin.js?v=plumbing1" defer></script></head>
 <body>
 <header><div class="wrap bar"><a class="brand" href="/"><img alt="" class="brand-logo" src="/images/seal-180.png">Namma Ujire</a><a href="/community/">Community</a></div></header>
 <main class="wrap">
 <form id="login" class="panel">
-<span class="source">Namma Ujire</span><h1>Community admin</h1>
-<p>Review community posts and visitor analytics. Sign in with your private admin key.</p>
+<span class="source">Namma Ujire</span><h1>Site admin</h1>
+<p>Manage community posts, plumbing requests and visitor analytics.</p>
 <label>Admin key<input id="key" required type="password" autocomplete="off" minlength="24" maxlength="256"></label>
 <button>Sign in</button></form>
 <p role="status" id="status"></p>
 <div id="panel" hidden>
 <div class="row"><h1>Site admin</h1><button id="logout">Sign out</button></div>
-<div id="tabs"><button id="moderate" aria-pressed="true">Community posts</button><button id="traffic" aria-pressed="false">Visitor analytics</button></div>
+<div id="tabs"><button id="moderate" aria-pressed="true">Community posts</button><button id="plumbing" aria-pressed="false">Plumbing requests</button><button id="traffic" aria-pressed="false">Visitor analytics</button></div>
+<section id="service-queue" hidden>
+<h2>Plumbing requests</h2>
+<div class="row">
+  <label>Status <select id="request-filter"><option>All</option><option>Pending</option><option>In progress</option><option>On hold</option><option>Completed</option></select></label>
+  <button type="button" id="request-refresh">Refresh</button>
+</div>
+<div id="request-cards"></div>
+<div class="row"><button type="button" id="request-prev" disabled>Previous</button><button type="button" id="request-next" disabled>Next</button></div>
+</section>
 <section id="analytics" hidden>
 <div class="row"><select id="period" aria-label="Report period"><option value="1">Today</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option></select><button id="updateStats">Refresh</button></div>
 <div class="metrics"><div>Tab sessions<b id="sessions"></b></div><div>Page views<b id="views"></b></div></div>

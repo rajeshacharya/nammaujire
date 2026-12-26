@@ -5,6 +5,8 @@ if(location.protocol!=='https:') {
 } else {
   const $=id=>document.getElementById(id);
   let key='',offset=0,timer,version=0;
+  let requestPages=[0], nextRequestPage=null;
+  const requestStatuses=['Pending','In progress','On hold','Completed'];
   function logout(message=''){
     clearTimeout(timer);
     version++;
@@ -12,17 +14,19 @@ if(location.protocol!=='https:') {
     offset=0;
     $('posts').replaceChildren();
     clearStats();
-    switchTab(false);
+    switchTab('moderate');
+    requestPages=[0];
+    $('request-filter').value='All';
     $('key').value='';
     $('panel').hidden=true;
     $('login').hidden=false;
     $('status').textContent=message;
   }
   window.addEventListener('pagehide',()=>logout());
-  async function request(action,fields){
+  async function request(action,fields,route='board'){
     clearTimeout(timer);
     timer=setTimeout(()=>logout('Session expired. Sign in again.'),15*60*1000);
-    const response=await fetch('https://nammaujire-board.rajeshacharya65.workers.dev/board',{
+    const response=await fetch('https://nammaujire-board.rajeshacharya65.workers.dev/'+route,{
       method:'POST',headers:{'Content-Type':'application/json'},redirect:'error',credentials:'omit',
       body:JSON.stringify({action,adminKey:key,...fields}),signal:AbortSignal.timeout(15000)
     });
@@ -83,11 +87,77 @@ if(location.protocol!=='https:') {
     $('key').value='';
     load(0);
   };
-  function switchTab(stats){
-    $('analytics').hidden=!stats;
-    $('moderation').hidden=stats;
-    $('traffic').setAttribute('aria-pressed',String(stats));
-    $('moderate').setAttribute('aria-pressed',String(!stats));
+  function switchTab(tab){
+    const sections={moderate:'moderation',plumbing:'service-queue',traffic:'analytics'};
+    for (const [button,section] of Object.entries(sections)) {
+      $(section).hidden=button!==tab;
+      $(button).setAttribute('aria-pressed',String(button===tab));
+    }
+    if (tab!=='plumbing') $('request-cards').replaceChildren();
+  }
+  function resetRequestPages(){
+    requestPages=[0];
+    return loadRequests();
+  }
+  function requestCard(item){
+    const article=document.createElement('article');
+    article.className='panel';
+    const heading=document.createElement('h3');
+    heading.textContent='Request #'+item.id+' · '+item.locality;
+    const phone=document.createElement('a');
+    phone.href='tel:'+item.phone;
+    phone.textContent='Call '+item.phone;
+    const date=document.createElement('p');
+    date.textContent='Received '+new Date(item.created).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})+' IST';
+    const form=document.createElement('form');
+    const label=document.createElement('label');
+    label.textContent='Status ';
+    const select=document.createElement('select');
+    for (const status of requestStatuses) select.add(new Option(status,status));
+    select.value=item.status;
+    label.append(select);
+    const button=document.createElement('button');
+    button.textContent='Save status';
+    button.disabled=true;
+    select.onchange=()=>{button.disabled=select.value===item.status;};
+    form.append(label,button);
+    article.append(heading,phone,date,form);
+    form.onsubmit=async event=>{
+      event.preventDefault();
+      const current=version;
+      button.disabled=true;
+      select.disabled=true;
+      try {
+        await request('update',{id:item.id,revision:item.revision,status:select.value},'service-requests');
+        if (current===version) await loadRequests('Status saved.');
+      } catch (error) {
+        if (current===version) $('status').textContent=error.message;
+      } finally {
+        select.disabled=false;
+        button.disabled=select.value===item.status;
+      }
+    };
+    return article;
+  }
+  async function loadRequests(message=''){
+    const current=++version;
+    switchTab('plumbing');
+    $('request-cards').replaceChildren();
+    $('request-prev').disabled=true;
+    $('request-next').disabled=true;
+    $('status').textContent='Loading plumbing requests…';
+    try {
+      const data=await request('list',{status:$('request-filter').value,before:requestPages.at(-1)},'service-requests');
+      if (current!==version) return;
+      nextRequestPage=data.next;
+      $('request-prev').disabled=requestPages.length===1;
+      $('request-next').disabled=!data.next;
+      $('request-cards').replaceChildren(...data.items.map(requestCard));
+      $('status').textContent=message || (data.items.length?'':'No plumbing requests match this status.');
+    } catch (error) {
+      if (current===version) $('status').textContent=error.message==='Not found'
+        ? 'Plumbing requests will be available after the Cloudflare Worker is updated.' : error.message;
+    }
   }
   function clearStats(){
     for(const id of ['usage','locations','recent','sessions','views']) $(id).replaceChildren();
@@ -112,7 +182,7 @@ if(location.protocol!=='https:') {
   const where=row=>[row.city,row.region,row.country].filter(Boolean).join(', ')||'Unknown';
   async function stats(){
     const current=++version;
-    switchTab(true);
+    switchTab('traffic');
     clearStats();
     $('status').textContent='Loading visits…';
     try {
@@ -141,7 +211,12 @@ if(location.protocol!=='https:') {
   $('traffic').onclick=stats;
   $('period').onchange=stats;
   $('updateStats').onclick=stats;
-  $('moderate').onclick=()=>{switchTab(false);clearStats();load(offset);};
+  $('moderate').onclick=()=>{switchTab('moderate');clearStats();load(offset);};
+  $('plumbing').onclick=resetRequestPages;
+  $('request-filter').onchange=resetRequestPages;
+  $('request-refresh').onclick=()=>loadRequests();
+  $('request-prev').onclick=()=>{requestPages.pop();return loadRequests();};
+  $('request-next').onclick=()=>{requestPages.push(nextRequestPage);return loadRequests();};
   $('logout').onclick=()=>logout();
   $('refresh').onclick=()=>load(offset);
   $('prev').onclick=()=>load(offset-25);

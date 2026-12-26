@@ -361,3 +361,13 @@ footer .brand-logo{width:44px}
   border-radius:50%;
 }
 .social-arrow {color:#455774;}
+
+/* Plumbing requests */
+.plumbing-card {display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; margin-bottom:24px;}
+.plumbing-card h2,.plumbing-card p {margin:0;}
+.plumbing-actions {display:flex; align-items:center; flex-wrap:wrap; gap:12px 18px;}
+.service-forms {align-items:start;}
+.service-forms button {margin-top:8px;}
+.service-forms label {overflow-wrap:anywhere;}
+.service-status {display:inline-block; padding:5px 12px; border-radius:12px; background:#fff0c4; color:#16294b;}
+#track {scroll-margin-top:100px;}
