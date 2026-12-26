@@ -54,7 +54,7 @@ export default {
     if (path===marketPath || path.startsWith(marketPath+'/photo/')) {
       if (request.method==='OPTIONS') return new Response(null,{status:204,headers});
       if (request.method==='GET' && path===marketPath) {
-        return json({available:typeof env.ADMIN_KEY==='string' && env.ADMIN_KEY.length>=24,version:1});
+        return json({available:typeof env.ADMIN_KEY==='string' && env.ADMIN_KEY.length>=24,version:1,unreadMessages:true});
       }
       const photo=request.method==='GET' && path.startsWith(marketPath+'/photo/');
       if (!photo && (path!==marketPath || request.method!=='POST' ||
@@ -298,7 +298,8 @@ export class Community extends DurableObject {
       );
       CREATE TABLE IF NOT EXISTS market_threads (
         id TEXT PRIMARY KEY, listing TEXT NOT NULL REFERENCES market_listings(id) ON DELETE CASCADE,
-        buyer TEXT NOT NULL, buyerName TEXT NOT NULL, updated INTEGER NOT NULL, UNIQUE(listing,buyer)
+        buyer TEXT NOT NULL, buyerName TEXT NOT NULL, updated INTEGER NOT NULL,
+        buyerRead INTEGER NOT NULL DEFAULT 0, sellerRead INTEGER NOT NULL DEFAULT 0, UNIQUE(listing,buyer)
       );
       CREATE INDEX IF NOT EXISTS market_buyer ON market_threads(buyer,updated);
       CREATE TABLE IF NOT EXISTS market_messages (
@@ -307,6 +308,13 @@ export class Community extends DurableObject {
       );
       CREATE INDEX IF NOT EXISTS market_thread_messages ON market_messages(thread,id);
     `);
+    const threadColumns=this.sql.exec('PRAGMA table_info(market_threads)').toArray();
+    if (!threadColumns.some(column=>column.name==='buyerRead')) {
+      this.sql.exec('ALTER TABLE market_threads ADD COLUMN buyerRead INTEGER NOT NULL DEFAULT 0');
+    }
+    if (!threadColumns.some(column=>column.name==='sellerRead')) {
+      this.sql.exec('ALTER TABLE market_threads ADD COLUMN sellerRead INTEGER NOT NULL DEFAULT 0');
+    }
     this.marketReady=true;
   }
 
@@ -435,16 +443,31 @@ export class Community extends DurableObject {
     return json({saved:true});
   }
 
+  marketUnread(owner) {
+    return this.sql.exec(`
+      SELECT count(*) AS count,coalesce(max(m.id),0) AS latest
+      FROM market_threads t JOIN market_listings l ON l.id=t.listing
+      JOIN market_messages m ON m.thread=t.id
+      WHERE (t.buyer=? AND m.side='seller' AND m.id>t.buyerRead)
+         OR (l.owner=? AND m.side='buyer' AND m.id>t.sellerRead)
+    `,owner,owner).one();
+  }
+
   marketMessage(data,owner) {
+    if (data.action==='unread') return json(this.marketUnread(owner));
     if (data.action==='inbox') {
       return json({items:this.sql.exec(`
         SELECT t.id,t.listing,l.title,t.updated,
-          CASE WHEN t.buyer=? THEN l.seller ELSE t.buyerName END AS contact
+          CASE WHEN t.buyer=? THEN l.seller ELSE t.buyerName END AS contact,
+          (SELECT count(*) FROM market_messages m WHERE m.thread=t.id AND (
+            (t.buyer=? AND m.side='seller' AND m.id>t.buyerRead)
+            OR (l.owner=? AND m.side='buyer' AND m.id>t.sellerRead)
+          )) AS unread
         FROM market_threads t JOIN market_listings l ON l.id=t.listing
         WHERE t.buyer=? OR l.owner=? ORDER BY t.updated DESC LIMIT 80
-      `,owner,owner,owner).toArray()});
+      `,owner,owner,owner,owner,owner).toArray()});
     }
-    if (data.action==='conversation' || data.action==='reply') {
+    if (data.action==='conversation' || data.action==='reply' || data.action==='read') {
       if (!marketId(data.thread)) return error('Conversation not found.',404);
       const thread=this.sql.exec(`
         SELECT t.id,t.listing,l.title,l.status,CASE WHEN t.buyer=? THEN 'buyer' ELSE 'seller' END AS side
@@ -454,9 +477,19 @@ export class Community extends DurableObject {
       if (!thread) return error('Conversation not found.',404);
       if (data.action==='conversation') {
         const messages=this.sql.exec(`
-          SELECT side,body,created FROM market_messages WHERE thread=? ORDER BY id DESC LIMIT 100
+          SELECT id,side,body,created FROM market_messages WHERE thread=? ORDER BY id DESC LIMIT 100
         `,thread.id).toArray().reverse();
         return json({thread,messages});
+      }
+      if (data.action==='read') {
+        if (!Number.isSafeInteger(data.through) || data.through<1) return error('Invalid read position.');
+        const {through}=this.sql.exec(`
+          SELECT coalesce(max(id),0) AS through FROM market_messages
+          WHERE thread=? AND side!=? AND id<=?
+        `,thread.id,thread.side,data.through).one();
+        const column=thread.side==='buyer'?'buyerRead':'sellerRead';
+        this.sql.exec(`UPDATE market_threads SET ${column}=max(${column},?) WHERE id=?`,through,thread.id);
+        return json(this.marketUnread(owner));
       }
       if (thread.status==='removed') return error('Messaging is closed for this listing.',409);
       return this.addMarketMessage(thread.id,thread.side,data.body,owner);
@@ -476,7 +509,8 @@ export class Community extends DurableObject {
         const count=this.sql.exec('SELECT count(*) AS hits FROM market_threads WHERE buyer=?',owner).one().hits;
         if (count>=100) return error('You have reached the conversation limit.',429);
         const result=this.addMarketMessage(id,'buyer',body,owner,()=>{
-          this.sql.exec('INSERT INTO market_threads VALUES (?,?,?,?,?)',id,data.listing,owner,buyerName,Date.now());
+          this.sql.exec('INSERT INTO market_threads (id,listing,buyer,buyerName,updated) VALUES (?,?,?,?,?)',
+            id,data.listing,owner,buyerName,Date.now());
         });
         return result;
       });
