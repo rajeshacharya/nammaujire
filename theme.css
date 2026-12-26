@@ -5,6 +5,18 @@
   gap:10px;
   flex-shrink:0;
 }
+.header-account {display:flex;align-items:center;gap:8px;position:relative;}
+.header-account[hidden],.market-signed-in .header-ask {display:none;}
+.header-account-name {
+  display:block;max-width:clamp(60px,9vw,126px);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650;
+}
+.header-account .header-logout {padding:9px 11px;min-height:40px;font-size:13px;white-space:nowrap;}
+.header-account [role=status] {
+  position:absolute;top:100%;right:0;z-index:11;width:190px;
+  margin:4px 0 0;padding:8px;background:var(--paper);color:var(--navy);border:1px solid var(--line);border-radius:8px;
+}
+.header-account [role=status]:empty {display:none;}
 .theme-toggle {
   position:relative;
   display:inline-grid;

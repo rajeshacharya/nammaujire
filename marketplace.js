@@ -1,4 +1,4 @@
-const endpoint='https://nammaujire-board.rajeshacharya65.workers.dev/marketplace';
+import {marketEndpoint as endpoint,getMarketAccount,setMarketAccount,marketAuth} from '/market-account.js?v=1';
 const categories=['Furniture','Electronics','Appliances','Vehicles & parts','Tools & garden','Clothing','Books & study','Sports & hobbies','Other'];
 const conditions=['New','Like new','Good','Fair','Needs repair'];
 const statuses={pending:'Awaiting review',available:'Available',reserved:'Reserved',sold:'Sold'};
@@ -6,10 +6,12 @@ const currency=new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',ma
 const stamp=new Intl.DateTimeFormat('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'});
 const content=document.querySelector('#market-content');
 const feedback=document.querySelector('#market-feedback');
-const keyStorage='ujire-market-key-v1';
+const legacyStorage='ujire-market-key-v1';
+let returnTo='#mine';
 const savedStorage='ujire-market-saved-v1';
 let renderVersion=0;
 let enabled=null;
+let emailReady=false;
 let filters={q:'',category:'',sort:'newest',sold:false,offset:0};
 let unreadSupported=false;
 let unreadVersion=0;
@@ -55,27 +57,23 @@ function say(message='') {
   feedback.textContent=message;
 }
 function savedIdentity() {
-  try {
-    const key=localStorage.getItem(keyStorage);
-    return /^[a-f0-9]{64}$/.test(key || '')?key:null;
-  } catch {return null;}
-}
-function identity() {
-  let key=savedIdentity();
-  if (!key) {
-    key=Array.from(crypto.getRandomValues(new Uint8Array(32)),byte=>byte.toString(16).padStart(2,'0')).join('');
-    localStorage.setItem(keyStorage,key);
-  }
-  return key;
+  return getMarketAccount()?.token;
 }
 async function api(action,data={},privateAction=false) {
   const body={action,...data};
-  if (privateAction) body.key=identity();
+  if (privateAction) {
+    body.session=savedIdentity();
+    if (!body.session) throw Error('Sign in with your email to continue.');
+  }
   const response=await fetch(endpoint,{
     method:'POST',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',
     signal:AbortSignal.timeout(15000),headers:{'Content-Type':'application/json'},body:JSON.stringify(body)
   });
   const result=await response.json().catch(()=>null);
+  if (response.status===401 && body.session && body.session===savedIdentity()) {
+    setMarketAccount(null);
+    signIn();
+  }
   if (!response.ok || !result) throw Error(result?.error || 'Marketplace is temporarily unavailable.');
   return result;
 }
@@ -111,7 +109,7 @@ async function refreshUnread() {
   lastUnreadCheck=Date.now();
   const version=++unreadVersion;
   try {
-    const state=await api('unread',{key});
+    const state=await api('unread',{session:key});
     if (version===unreadVersion && key===savedIdentity() && !document.hidden) updateUnread(state,true);
   } catch {}
 }
@@ -122,7 +120,7 @@ async function markVisibleConversationRead() {
   const version=++unreadVersion;
   readsInFlight++;
   try {
-    const state=await api('read',{thread:read.thread,through:read.through,key:read.key});
+    const state=await api('read',{thread:read.thread,through:read.through,session:read.key});
     if (version===unreadVersion && read.key===savedIdentity()) updateUnread(state,true);
   } catch {}
   finally {
@@ -276,8 +274,9 @@ async function itemView(id,current) {
     element('p',{},[item.locality,item.category,item.condition].join(' · ')),
     element('p',{class:'market-description'},item.description),element('p',{},'Seller: '+item.seller),
     element('div',{class:'market-actions'},element('span',{class:'market-badge'},statuses[item.status]),saveButton(id)));
-  if (item.status==='available' || item.status==='reserved') {
+  if ((item.status==='available' || item.status==='reserved') && getMarketAccount()) {
     const name=element('input',{name:'name',required:true,minlength:2,maxlength:40,autocomplete:'nickname'});
+    name.value=getMarketAccount().username;
     const body=element('textarea',{name:'message',required:true,maxlength:700,rows:3,placeholder:'Hi, is this still available?'});
     const contact=element('form',{class:'market-contact'},element('h3',{},'Message seller'),
       field('Your display name',name),field('Private message',body),element('button',{type:'submit'},'Send message'));
@@ -286,6 +285,13 @@ async function itemView(id,current) {
       if (renderVersion===current) location.hash='#message/'+thread;
     });
     detail.append(contact);
+  }
+  if ((item.status==='available' || item.status==='reserved') && !getMarketAccount()) {
+    detail.append(button('Sign in to message the seller',signIn,'button'));
+  }
+  if (!getMarketAccount()) {
+    content.replaceChildren(link('← Back to listings','#browse'),element('div',{class:'market-item'},gallery,detail));
+    return;
   }
   const reasons=['Misleading listing','Prohibited item','Spam','Other concern'];
   const reason=select('reason',reasons,'','Choose a reason');
@@ -338,6 +344,7 @@ function listingForm(current,item) {
     photos.replaceChildren(...previewUrls.map((url,index)=>element('img',{src:url,alt:'Selected photo '+(index+1)})));
   });
   const titleText=item?'Edit listing':'Sell an item';
+  if (!item && getMarketAccount()) seller.value=getMarketAccount().username;
   const fields=element('fieldset',{class:'market-sell-fields',disabled:enabled!==true},
     field('Listing title',title),
     element('div',{class:'market-form-grid'},field('Category',category),field('Condition',condition),
@@ -369,25 +376,110 @@ function listingForm(current,item) {
   return form;
 }
 
-function recoveryBox() {
-  const output=element('input',{readonly:true,'aria-label':'Your private recovery code'});
-  const reveal=button('Show my recovery code',()=>{
-    try {output.value=identity();output.hidden=false;output.select();} catch {say('This browser cannot save marketplace access.');}
+function signIn() {
+  if (location.hash!=='#sign-in') {
+    returnTo=location.hash || '#browse';
+    location.hash='#sign-in';
+  }
+}
+
+function oldAccessCode() {
+  try {return localStorage.getItem(legacyStorage) || '';} catch {return '';}
+}
+
+async function linkOldAccess(recovery) {
+  const session=getMarketAccount()?.token;
+  if (!session) return;
+  await marketAuth('auth-claim',{session,recovery});
+  try {
+    if (oldAccessCode()===recovery) localStorage.removeItem(legacyStorage);
+  } catch {}
+}
+
+function signInForm() {
+  const email=element('input',{type:'email',required:true,maxlength:254,autocomplete:'email',placeholder:'name@example.com'});
+  const code=element('input',{type:'text',required:true,inputmode:'numeric',autocomplete:'one-time-code',maxlength:6,pattern:'[0-9]{6}'});
+  const send=element('button',{type:'submit'},'Send one-time code');
+  const verify=element('button',{type:'submit'},'Verify and sign in');
+  const note=element('p',{role:'status',class:'market-sell-feedback'});
+  const form=element('form',{class:'panel market-form'},
+    element('h2',{},'Sign in to Marketplace'),element('p',{},'Enter your email to get a six-digit sign-in code. Your email stays private.'),
+    field('Email address',email),send,note);
+  const codeStep=element('fieldset',{class:'market-sell-fields',hidden:true,disabled:true},
+    field('One-time code',code),verify,button('Change email',()=>{
+      challenge=null;
+      email.readOnly=false;
+      codeStep.hidden=true;
+      codeStep.disabled=true;
+      code.value='';
+      send.hidden=false;
+      resend.hidden=true;
+      report('');
+      email.focus();
+    }));
+  const resend=button('Resend code',()=>sendCode(resend));
+  resend.hidden=true;
+  form.append(codeStep,resend);
+  let challenge=null;
+  let busy=false;
+  const report=message=>{note.textContent=message;};
+
+  async function sendCode(control) {
+    if (busy || !email.reportValidity()) return;
+    busy=true;
+    control.disabled=true;
+    report('Sending your code…');
+    try {
+      const response=await marketAuth('auth-send',{email:email.value});
+      challenge=response.challenge;
+      email.readOnly=true;
+      codeStep.hidden=false;
+      codeStep.disabled=false;
+      send.hidden=true;
+      resend.hidden=false;
+      code.value='';
+      report('Code sent. Check your inbox or spam folder.');
+      code.focus();
+    } catch(error) {report(error.message);}
+    finally {busy=false;control.disabled=false;}
+  }
+
+  form.addEventListener('submit',async event=>{
+    event.preventDefault();
+    if (busy) return;
+    if (!challenge) {await sendCode(send);return;}
+    busy=true;
+    verify.disabled=true;
+    report('Checking your code…');
+    try {
+      const account=await marketAuth('auth-verify',{email:email.value,challenge,code:code.value});
+      const prior=oldAccessCode();
+      setMarketAccount(account);
+      if (/^[a-f0-9]{64}$/.test(prior)) {
+        try {await linkOldAccess(prior);} catch {}
+      }
+      location.hash=returnTo==='#sign-in'?'#mine':returnTo;
+      lastUnreadCheck=0;
+      refreshUnread();
+    } catch(error) {report(error.message);}
+    finally {busy=false;verify.disabled=false;}
   });
-  output.hidden=true;
+  return form;
+}
+
+function transferBox() {
   const input=element('input',{maxlength:64,autocomplete:'off',spellcheck:false,type:'password',required:true});
-  const restore=element('form',{},field('Recovery code from another browser',input),element('button',{type:'submit'},'Restore access'));
-  submit(restore,async()=>{
+  const form=element('form',{},field('Earlier Marketplace access code',input),element('button',{type:'submit'},'Link earlier listings and messages'));
+  submit(form,async()=>{
     const value=input.value.trim().toLowerCase();
-    if (!/^[a-f0-9]{64}$/.test(value)) throw Error('Enter the complete recovery code.');
-    if (localStorage.getItem(keyStorage)!==value && !confirm('Switch marketplace access to this recovery code? Save your current code first if you use it.')) return;
-    localStorage.setItem(keyStorage,value);
-    resetUnread();
+    if (!/^[a-f0-9]{64}$/.test(value)) throw Error('Enter the complete earlier access code.');
+    await linkOldAccess(value);
     await render();
+    say('Earlier listings and messages are now linked to your email account.');
     refreshUnread();
   });
-  return element('details',{class:'panel market-recovery'},element('summary',{},'Marketplace access and recovery'),
-    element('p',{},'Keep your code private. It lets you access your listings and messages on another device.'),reveal,output,restore);
+  return element('details',{class:'panel market-recovery'},element('summary',{},'Link earlier listings and messages'),
+    element('p',{},'Use your saved access code from before email sign-in. You’ll only need it once.'),form);
 }
 
 async function mine(current) {
@@ -415,7 +507,7 @@ async function mine(current) {
   });
   content.replaceChildren(
     ...(items.length?rows:[empty('No listings yet','Items you submit will appear here, even while awaiting review.',link('Sell an item','#sell','button'))]),
-    recoveryBox());
+    transferBox());
 }
 
 async function inbox(current) {
@@ -431,7 +523,7 @@ async function inbox(current) {
       return row;
     })
       :[empty('No messages yet','When you contact a seller or a buyer contacts you, the conversation will appear here.')]),
-    recoveryBox());
+    transferBox());
 }
 
 async function conversation(id,current) {
@@ -467,10 +559,23 @@ async function conversation(id,current) {
 async function render(focusSell=false) {
   const current=++renderVersion;
   const [view,id]=location.hash.slice(1).split('/');
+  document.querySelector('#market-sign-in').hidden=Boolean(getMarketAccount());
   const active=['saved','mine','messages'].includes(view)?view:view==='message'?'messages':'browse';
   for (const link of document.querySelectorAll('.market-tabs a')) {
     if (link.hash==='#'+active) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
+  }
+  if (view==='sign-in') {
+    say('');
+    if (getMarketAccount()) location.hash=returnTo==='#sign-in'?'#mine':returnTo;
+    else if (emailReady) content.replaceChildren(signInForm());
+    else content.replaceChildren(empty('Email sign-in is not available yet',
+      'You can browse listings while sign-in is being set up.',link('Browse listings','#browse','button')));
+    return;
+  }
+  if (['sell','mine','messages','message','edit'].includes(view) && !getMarketAccount()) {
+    signIn();
+    return;
   }
   if (view==='sell') {
     say('');
@@ -519,6 +624,7 @@ async function checkAvailability() {
     const info=await response.json();
     enabled=response.ok && info.available && info.version===1;
     unreadSupported=enabled && info.unreadMessages===true;
+    emailReady=enabled && info.emailSignIn===true;
   } catch {enabled=false;}
   render();
   refreshUnread();
@@ -533,12 +639,10 @@ function syncVisibleMessages() {
 }
 document.addEventListener('visibilitychange',syncVisibleMessages);
 window.addEventListener('focus',syncVisibleMessages);
-window.addEventListener('storage',event=>{
-  if (event.key===keyStorage || event.key===null) {
-    resetUnread();
-    render();
-    refreshUnread();
-  }
+window.addEventListener('market-account-change',()=>{
+  resetUnread();
+  if (location.hash!=='#sign-in') render();
+  refreshUnread();
 });
 setInterval(syncVisibleMessages,60000);
 checkAvailability();

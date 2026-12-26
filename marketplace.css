@@ -13,6 +13,9 @@
 .market-heading h1 {margin:0;color:white;font-size:clamp(36px,6vw,64px);}
 .market-heading p {margin:8px 0 0;color:#f3e6cb;}
 .market-heading .market-sell {background:#ffd47c;color:#14294a;}
+.market-heading .market-sign-in {background:transparent;border:1px solid #b9c8de;color:#fff;}
+.market-heading .market-sign-in[hidden],.market-form fieldset[hidden],.market-form button[hidden] {display:none;}
+.market-sell-feedback:empty {display:none;}
 .market-tabs,.market-actions {display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;}
 .market-tabs {margin:18px 0;padding:0 0 12px;border-bottom:1px solid #e7d9bd;}
 .market-tabs a,.market-secondary {

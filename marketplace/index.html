@@ -17,21 +17,25 @@
 <link rel="apple-touch-icon" href="/images/seal-180.png">
 <script src="/theme.js?v=1"></script>
 <link rel="stylesheet" href="/site.css?v=theme1">
-<link rel="stylesheet" href="/theme.css?v=1">
+<link rel="stylesheet" href="/theme.css?v=email1">
 <script src="/site.js?v=theme1" defer></script>
+<script type="module" src="/market-account.js?v=1"></script>
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
 <header><div class="wrap bar">
 <a class="brand" href="/"><img class="brand-logo" src="/images/seal-180.png" alt="">Namma Ujire</a>
 <nav aria-label="Main"><a href="/">Home</a><a href="/daily/">News</a><a href="/locations/">Explore</a><a href="/services/">Services</a><a href="/community/">Community</a><a href="/marketplace/" aria-label="Marketplace"><span class="market-nav-desktop">Marketplace</span><span class="market-nav-mobile" aria-hidden="true">Market</span></a></nav>
-<div class="header-actions"><button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" data-theme-toggle hidden><span class="theme-moon" aria-hidden="true">☾</span><span class="theme-sun" aria-hidden="true">☀</span></button><a class="button header-ask" href="/community/#ask" aria-label="Ask a question"><span aria-hidden="true">＋</span><span class="header-ask-caption">Ask<span class="header-ask-full"> a question</span></span></a></div>
+<div class="header-actions"><button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" data-theme-toggle hidden><span class="theme-moon" aria-hidden="true">☾</span><span class="theme-sun" aria-hidden="true">☀</span></button><a class="button header-ask" href="/community/#ask" aria-label="Ask a question"><span aria-hidden="true">＋</span><span class="header-ask-caption">Ask<span class="header-ask-full"> a question</span></span></a><div class="header-account" data-market-account hidden><a class="header-account-name" data-market-username href="/marketplace/#mine"></a><button class="header-logout" type="button" data-market-logout>Log out</button><p role="status" data-market-account-message></p></div></div>
 </div></header>
 <main class="wrap" id="main">
-  <link rel="stylesheet" href="/marketplace.css?v=3">
+  <link rel="stylesheet" href="/marketplace.css?v=email1">
   <div class="market-heading">
     <div><h1>Ujire Marketplace</h1><p>Buy and sell with people in Ujire.</p></div>
-    <a class="button market-sell" href="#sell">＋ Sell an item</a>
+    <div class="market-actions">
+      <a class="button market-sell" href="#sell">＋ Sell an item</a>
+      <a class="button market-sign-in" id="market-sign-in" href="#sign-in" hidden>Sign in</a>
+    </div>
   </div>
   <div class="market-tabs" role="navigation" aria-label="Marketplace">
     <a href="#browse">Browse</a><a href="#saved">Saved</a><a href="#mine">My listings</a>
@@ -45,7 +49,7 @@
   <p id="market-feedback" role="status">Connecting to the marketplace…</p>
   <div id="market-content"></div>
   <noscript>Enable JavaScript to browse listings or message sellers.</noscript>
-  <script type="module" src="/marketplace.js?v=3"></script></main>
+  <script type="module" src="/marketplace.js?v=email1"></script></main>
 <footer class="wrap"><a href="/" class="brand"><img class="brand-logo" src="/images/seal-180.png" alt="">Namma Ujire</a><a href="/contacts/">Emergency numbers</a><a href="/community/">Community</a><a href="/daily/">Local news</a><div class="social-links" role="group" aria-label="Namma Ujire social media">
     <a class="social-link social-link--facebook" href="https://www.facebook.com/nammellaraujire"
       target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)">
