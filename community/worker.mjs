@@ -17,6 +17,11 @@ const requestServices = new Set([
   'Plywood Cupboards & Carpentry','Inverter and Battery Service','AC Service','Appliance Repair'
 ]);
 const digest = text=>crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
+const isTrackingCode = code=>typeof code==='string' && /^[a-f0-9]{32}$/.test(code);
+async function trackingDigestOf(code) {
+  const bytes=new Uint8Array(await digest(code));
+  return Array.from(bytes,byte=>byte.toString(16).padStart(2,'0')).join('');
+}
 
 async function readServicePayload(request) {
   const reader=request.body?.getReader();
@@ -45,7 +50,8 @@ export default {
         return json({
           version:2,
           available:typeof env.ADMIN_KEY==='string' && env.ADMIN_KEY.length>=24,
-          services:[...requestServices]
+          services:[...requestServices],
+          trackingIds:true
         });
       }
       if (request.method!=='POST') return error('Method not allowed',405);
@@ -118,13 +124,17 @@ export class Community extends DurableObject {
         created INTEGER NOT NULL,
         updated INTEGER NOT NULL,
         revision INTEGER NOT NULL DEFAULT 1,
-        service TEXT NOT NULL DEFAULT 'Plumber'
+        service TEXT NOT NULL DEFAULT 'Plumber',
+        tracking_code TEXT
       );
       CREATE INDEX IF NOT EXISTS service_requests_created ON service_requests(created);
     `);
     const requestColumns=this.sql.exec('PRAGMA table_info(service_requests)').toArray();
     if (!requestColumns.some(column=>column.name==='service')) {
       this.sql.exec("ALTER TABLE service_requests ADD COLUMN service TEXT NOT NULL DEFAULT 'Plumber'");
+    }
+    if (!requestColumns.some(column=>column.name==='tracking_code')) {
+      this.sql.exec('ALTER TABLE service_requests ADD COLUMN tracking_code TEXT');
     }
     // Remove only the legacy address field values, preserving activity and vote records.
     const legacyActivity=this.sql.exec("SELECT name FROM sqlite_master WHERE type='table' AND name='activity'").toArray();
@@ -177,12 +187,20 @@ export class Community extends DurableObject {
         if (!Number.isSafeInteger(before) || before<0) return error('Invalid page.');
         const all=data.status==='All';
         if (!all && !requestStatuses.includes(data.status)) return error('Invalid status.');
+        const code=data.code ?? '';
+        if (code!=='' && !isTrackingCode(code)) return error('Enter a valid tracking ID.');
+        const targetDigest=code?await trackingDigestOf(code):'';
         const rows=this.sql.exec(
-          'SELECT id, service, phone, locality, status, created, updated, revision FROM service_requests '+
-          'WHERE (?=0 OR id<?) AND (?=1 OR status=?) ORDER BY id DESC LIMIT 26',
-          before,before,all?1:0,data.status).toArray();
+          'SELECT id, service, phone, locality, status, created, updated, revision, tracking_code AS trackingId '+
+          'FROM service_requests WHERE (?=0 OR id<?) AND (?=1 OR status=?) '+
+          "AND (?='' OR tracking_digest=?) ORDER BY id DESC LIMIT 26",
+          before,before,all?1:0,data.status,targetDigest,targetDigest).toArray();
         const items=rows.slice(0,25);
-        return json({items,next:rows.length>25?items.at(-1).id:null});
+        if (code && items.length) {
+          this.saveTrackingCode(targetDigest,code);
+          items[0].trackingId=code;
+        }
+        return json({items,next:rows.length>25?items.at(-1).id:null,trackingLookup:true});
       }
 
       if (!Number.isSafeInteger(data.id) || data.id<1 ||
@@ -197,14 +215,14 @@ export class Community extends DurableObject {
     }
 
     if (data.action!=='track' && data.action!=='create') return error('Invalid action.');
-    if (typeof data.code!=='string' || !/^[a-f0-9]{32}$/.test(data.code)) return error('Enter a valid tracking code.');
-    const trackingDigest=Array.from(new Uint8Array(await digest(data.code)),
-      byte=>byte.toString(16).padStart(2,'0')).join('');
+    if (!isTrackingCode(data.code)) return error('Enter a valid tracking code.');
+    const trackingDigest=await trackingDigestOf(data.code);
     const track=()=>this.sql.exec(
       'SELECT service, status, created, updated FROM service_requests WHERE tracking_digest=?',
       trackingDigest).toArray()[0];
     if (data.action==='track') {
       const item=track();
+      if (item) this.saveTrackingCode(trackingDigest,data.code);
       return item?json({item}):error('Request not found. Check your tracking code.',404);
     }
 
@@ -220,13 +238,22 @@ export class Community extends DurableObject {
       return error('Enter a locality or landmark in 2 to 120 characters.');
     }
     const existing=track();
-    if (existing) return json({item:existing});
+    if (existing) {
+      this.saveTrackingCode(trackingDigest,data.code);
+      return json({item:existing});
+    }
     const now=Date.now();
     const {count}=this.sql.exec('SELECT count(*) AS count FROM service_requests WHERE created>?',now-60000).one();
     if (count>=25) return error('The request queue is busy. Please try again in a minute.',429);
-    this.sql.exec('INSERT INTO service_requests (tracking_digest,service,phone,locality,created,updated) VALUES (?,?,?,?,?,?)',
-      trackingDigest,service,'+91'+number,locality,now,now);
+    this.sql.exec('INSERT INTO service_requests (tracking_digest,tracking_code,service,phone,locality,created,updated) VALUES (?,?,?,?,?,?,?)',
+      trackingDigest,data.code,service,'+91'+number,locality,now,now);
     return json({item:track()},201);
+  }
+
+  saveTrackingCode(digestValue,code) {
+    // Legacy bookings only stored a digest. Record the matching code when it is used.
+    this.sql.exec('UPDATE service_requests SET tracking_code=? WHERE tracking_digest=? AND tracking_code IS NULL',
+      code,digestValue);
   }
 
   async fetch(request) {
