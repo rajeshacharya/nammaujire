@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src blob: 'self'; connect-src https://nammaujire-board.rajeshacharya65.workers.dev/marketplace; form-action 'none'; base-uri 'none'">
+  <title>Marketplace moderation | Namma Ujire</title>
+  <link rel="stylesheet" href="/site.css?v=market1">
+  <link rel="stylesheet" href="/marketplace.css?v=1">
+  <script type="module" src="/admin/marketplace/review.js?v=1"></script>
+</head>
+<body>
+  <main class="wrap">
+    <p><a href="/admin/">← Site admin</a></p>
+    <h1>Marketplace moderation</h1>
+    <form class="panel market-form" id="market-login">
+      <label>Admin key<input id="market-admin-key" type="password" autocomplete="off" minlength="24" maxlength="256" required></label>
+      <button type="submit">Sign in</button>
+    </form>
+    <p id="market-feedback" role="status"></p>
+    <div id="market-admin-panel" hidden>
+      <div class="market-actions">
+        <button type="button" id="market-refresh">Refresh queue</button>
+        <button type="button" id="market-signout" class="market-secondary">Sign out</button>
+      </div>
+      <section id="market-review" aria-label="Listings to review"></section>
+    </div>
+  </main>
+</body>
+</html>

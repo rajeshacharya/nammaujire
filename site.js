@@ -22,6 +22,7 @@ const paths = {
   news:'M5 5H2v14a2 2 0 0 0 2 2h15a2 2 0 0 0 2-2V3H6v16a2 2 0 0 1-2 2M10 7h7v5h-7zM10 16h7',
   chat:'M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4v-4a2 2 0 0 1-1-2V6a2 2 0 0 1 2-2zM7 9h10M7 13h6',
   service:'M3 7h18v13H3zM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 11q9 5 18 0M12 12v3',
+  market:'M4 9h16l1 11H3L4 9zM8 9V7a4 4 0 0 1 8 0v2',
   phone:'M6 3H4a2 2 0 0 0-2 2c1 9 8 16 17 17a2 2 0 0 0 2-2v-4l-5-2-2 2a16 16 0 0 1-6-6l2-2-2-5z',
   explore:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0zM16 8l-2.5 5.5L8 16l2.5-5.5z',
   search:'M18 10.5A7.5 7.5 0 1 1 3 10.5a7.5 7.5 0 0 1 15 0zM16 16l5 5',
@@ -520,10 +521,10 @@ async function start() {
   const area = path.split('/')[1];
   main.dataset.area = area;
   document.querySelectorAll('nav a').forEach((a,index)=>{
-    a.insertAdjacentHTML('afterbegin',icon(['home','news','explore','service','chat'][index]));
+    a.insertAdjacentHTML('afterbegin',icon(['home','news','explore','service','chat','market'][index]));
     if (a.pathname==='/'+(area?area+'/':'')) a.setAttribute('aria-current','page');
   });
-  if (area==='privacy') return;
+  if (area==='privacy' || area==='marketplace') return;
   if(area==='locations' && params.has('place') && /^\d+$/.test(params.get('place'))) {
     const id=params.get('place');
     if (main.dataset.pageId!==id) {

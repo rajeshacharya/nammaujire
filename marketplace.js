@@ -1,0 +1,409 @@
+const endpoint='https://nammaujire-board.rajeshacharya65.workers.dev/marketplace';
+const categories=['Furniture','Electronics','Appliances','Vehicles & parts','Tools & garden','Clothing','Books & study','Sports & hobbies','Other'];
+const conditions=['New','Like new','Good','Fair','Needs repair'];
+const statuses={pending:'Awaiting review',available:'Available',reserved:'Reserved',sold:'Sold'};
+const currency=new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0});
+const stamp=new Intl.DateTimeFormat('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'});
+const content=document.querySelector('#market-content');
+const feedback=document.querySelector('#market-feedback');
+const keyStorage='ujire-market-key-v1';
+const savedStorage='ujire-market-saved-v1';
+let renderVersion=0;
+let enabled=false;
+let filters={q:'',category:'',sort:'newest',sold:false,offset:0};
+
+function element(tag,attrs={},...children) {
+  const node=document.createElement(tag);
+  for (const [name,value] of Object.entries(attrs)) {
+    if (name.startsWith('on')) node.addEventListener(name.slice(2),value);
+    else if (value!==false && value!==null && value!==undefined) node.setAttribute(name,value===true?'':value);
+  }
+  node.append(...children);
+  return node;
+}
+function button(label,fn,style='market-secondary') {
+  return element('button',{type:'button',class:style,onclick:fn},label);
+}
+function link(label,href,style='') {
+  return element('a',{href,class:style},label);
+}
+function select(name,options,value,firstText) {
+  const choices=options.map(option=>Array.isArray(option)?option:[option,option]);
+  if (firstText) choices.unshift(['',firstText]);
+  const control=element('select',{name,required:!firstText},...choices.map(([key,label])=>new Option(label,key,false,key===value)));
+  return control;
+}
+function field(label,control) {
+  if (control.tagName==='SELECT') control.setAttribute('aria-label',label);
+  return element('label',{},label,control);
+}
+function empty(title,description,...actions) {
+  return element('div',{class:'market-empty panel'},element('h2',{},title),element('p',{},description),...actions);
+}
+function say(message='') {
+  feedback.textContent=message;
+}
+function identity() {
+  let key=localStorage.getItem(keyStorage);
+  if (!/^[a-f0-9]{64}$/.test(key || '')) {
+    key=Array.from(crypto.getRandomValues(new Uint8Array(32)),byte=>byte.toString(16).padStart(2,'0')).join('');
+    localStorage.setItem(keyStorage,key);
+  }
+  return key;
+}
+async function api(action,data={},privateAction=false) {
+  const body={action,...data};
+  if (privateAction) body.key=identity();
+  const response=await fetch(endpoint,{
+    method:'POST',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',
+    signal:AbortSignal.timeout(15000),headers:{'Content-Type':'application/json'},body:JSON.stringify(body)
+  });
+  const result=await response.json().catch(()=>null);
+  if (!response.ok || !result) throw Error(result?.error || 'Marketplace is temporarily unavailable.');
+  return result;
+}
+function savedIds() {
+  try {
+    const values=JSON.parse(localStorage.getItem(savedStorage) || '[]');
+    return Array.isArray(values)?values.filter(value=>typeof value==='string').slice(0,40):[];
+  } catch {
+    return [];
+  }
+}
+function saveButton(id) {
+  const control=button('',()=>{
+    const ids=savedIds();
+    try {
+      localStorage.setItem(savedStorage,JSON.stringify(ids.includes(id)?ids.filter(item=>item!==id):[id,...ids].slice(0,40)));
+      sync();
+    } catch {say('This browser could not save the listing.');}
+  });
+  function sync() {
+    const saved=savedIds().includes(id);
+    control.textContent=saved?'Saved':'Save';
+    control.setAttribute('aria-pressed',String(saved));
+  }
+  sync();
+  return control;
+}
+function photoUrl(item,position) {
+  return endpoint+'/photo/'+item.id+'/'+position+'?v='+item.updated;
+}
+function photo(item,position=0,lazy=true) {
+  return element('img',{
+    src:photoUrl(item,position),alt:item.title,loading:lazy?'lazy':'eager',
+    decoding:'async',referrerpolicy:'no-referrer'
+  });
+}
+function card(item) {
+  const url='#item/'+item.id;
+  const visual=link('',url,'market-photo');
+  visual.setAttribute('aria-label','View '+item.title);
+  visual.append(item.photoCount?photo(item):element('span',{class:'market-no-photo'},item.category));
+  const article=element('article',{class:'market-card'},visual,
+    element('div',{class:'market-card-info'},
+      element('div',{class:'market-price-line'},element('strong',{},item.price===0?'Free':currency.format(item.price)),saveButton(item.id)),
+      element('h2',{},link(item.title,url)),
+      element('p',{},[item.locality,item.condition].filter(Boolean).join(' · '))));
+  if (item.status!=='available') article.querySelector('.market-card-info').append(element('small',{class:'market-badge'},statuses[item.status]));
+  return article;
+}
+function results(items) {
+  return element('div',{class:'market-grid'},...items.map(card));
+}
+async function browse(current) {
+  const search=element('input',{type:'search',name:'q',placeholder:'Try bicycle, sofa or phone',maxlength:80});
+  search.value=filters.q;
+  const category=select('category',categories,filters.category,'All categories');
+  const sort=select('sort',[['newest','Newest first'],['low','Lowest price'],['high','Highest price']],filters.sort);
+  const sold=element('input',{type:'checkbox',name:'sold'});
+  sold.checked=filters.sold;
+  const form=element('form',{class:'market-filters'},
+    field('Search listings',search),field('Category',category),field('Sort by',sort),
+    element('button',{type:'submit'},'Search'),element('label',{class:'market-checkbox'},sold,' Show sold items'));
+  const listings=element('div',{class:'market-results'});
+  content.replaceChildren(form,listings);
+  let queryVersion=0;
+  async function load(offset=0) {
+    const requestVersion=++queryVersion;
+    filters={q:search.value,category:category.value,sort:sort.value,sold:sold.checked,offset};
+    say('Loading listings…');
+    try {
+      const {items,next}=await api('browse',filters);
+      if (current!==renderVersion || requestVersion!==queryVersion) return;
+      say('');
+      if (!items.length) {
+        listings.replaceChildren(empty('No listings found',filters.q || filters.category
+          ? 'Try a different search or category.' : 'Have something to sell in Ujire?',link('Sell an item','#sell','button')));
+        return;
+      }
+      const pagination=element('div',{class:'market-actions'});
+      if (offset) pagination.append(button('Previous page',()=>load(offset-24)));
+      if (next!==null) pagination.append(button('Next page',()=>load(next)));
+      listings.replaceChildren(results(items),pagination);
+    } catch(error) {
+      if (current===renderVersion && requestVersion===queryVersion) say(error.message);
+    }
+  }
+  form.addEventListener('submit',event=>{event.preventDefault();load();});
+  category.addEventListener('change',()=>load());
+  sort.addEventListener('change',()=>load());
+  sold.addEventListener('change',()=>load());
+  await load(filters.offset);
+}
+
+async function saved(current) {
+  const ids=savedIds();
+  const {items}=ids.length?await api('saved',{ids}):{items:[]};
+  if (current!==renderVersion) return;
+  content.replaceChildren(items.length?results(items)
+    :empty('No saved items','Save a listing while browsing to find it here later.',link('Browse listings','#browse','button')));
+}
+
+function submit(form,action) {
+  form.addEventListener('submit',async event=>{
+    event.preventDefault();
+    const submitButton=form.querySelector('button[type="submit"]');
+    if (submitButton.disabled) return;
+    const current=renderVersion;
+    submitButton.disabled=true;
+    try {
+      say('');
+      await action();
+    } catch(error) {
+      if (current===renderVersion) say(error.message);
+    } finally {
+      submitButton.disabled=false;
+    }
+  });
+}
+
+async function itemView(id,current) {
+  const {item}=await api('detail',{id});
+  if (current!==renderVersion) return;
+  const gallery=element('div',{class:'market-gallery'});
+  if (item.photoCount) {
+    const main=photo(item,0,false);
+    gallery.append(main);
+    if (item.photoCount>1) {
+      const thumbnails=element('div',{class:'market-thumbnails'});
+      for (let index=0;index<item.photoCount;index++) {
+        const thumb=button('',()=>{main.src=photoUrl(item,index);});
+        thumb.setAttribute('aria-label','Show photo '+(index+1));
+        thumb.append(photo(item,index));
+        thumbnails.append(thumb);
+      }
+      gallery.append(thumbnails);
+    }
+  } else gallery.append(element('div',{class:'market-no-photo'},'No photo'));
+  const detail=element('div',{class:'panel market-detail'},
+    element('h2',{},item.title),element('p',{class:'market-item-price'},item.price===0?'Free':currency.format(item.price)),
+    element('p',{},[item.locality,item.category,item.condition].join(' · ')),
+    element('p',{class:'market-description'},item.description),element('p',{},'Seller: '+item.seller),
+    element('div',{class:'market-actions'},element('span',{class:'market-badge'},statuses[item.status]),saveButton(id)));
+  if (item.status==='available' || item.status==='reserved') {
+    const name=element('input',{name:'name',required:true,minlength:2,maxlength:40,autocomplete:'nickname'});
+    const body=element('textarea',{name:'message',required:true,maxlength:700,rows:3,placeholder:'Hi, is this still available?'});
+    const contact=element('form',{class:'market-contact'},element('h3',{},'Message seller'),
+      field('Your display name',name),field('Private message',body),element('button',{type:'submit'},'Send message'));
+    submit(contact,async()=>{
+      const {thread}=await api('contact',{listing:id,name:name.value,body:body.value},true);
+      if (renderVersion===current) location.hash='#message/'+thread;
+    });
+    detail.append(contact);
+  }
+  const reasons=['Misleading listing','Prohibited item','Spam','Other concern'];
+  const reason=select('reason',reasons,'','Choose a reason');
+  const report=element('form',{},field('Reason',reason),element('button',{type:'submit',class:'market-secondary'},'Send report'));
+  submit(report,async()=>{
+    await api('report',{id,reason:reason.value},true);
+    if (current===renderVersion) say('Report sent for review.');
+  });
+  detail.append(element('details',{class:'market-report'},element('summary',{},'Report this listing'),report));
+  content.replaceChildren(link('← Back to listings','#browse'),element('div',{class:'market-item'},gallery,detail));
+}
+
+async function encodePhoto(file) {
+  if (!file.type.startsWith('image/') || file.size>15*1024*1024) throw Error('Choose image files under 15 MB.');
+  const bitmap=await createImageBitmap(file).catch(()=>{throw Error('That photo format could not be opened.');});
+  try {
+    const canvas=document.createElement('canvas');
+    const factor=Math.min(1,800/Math.max(bitmap.width,bitmap.height));
+    canvas.width=Math.max(1,Math.round(bitmap.width*factor));
+    canvas.height=Math.max(1,Math.round(bitmap.height*factor));
+    const ctx=canvas.getContext('2d',{alpha:false});
+    ctx.fillStyle='#ffffff';
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+    for (const quality of [.78,.62,.45,.30]) {
+      const jpeg=canvas.toDataURL('image/jpeg',quality).split(',')[1];
+      if (jpeg && jpeg.length<=190000) return jpeg;
+    }
+    throw Error('This photo is too detailed. Try a smaller image.');
+  } finally {bitmap.close();}
+}
+
+function listingForm(current,item) {
+  const title=element('input',{name:'title',required:true,minlength:4,maxlength:85});
+  const seller=element('input',{name:'seller',required:true,minlength:2,maxlength:40});
+  const locality=element('input',{name:'locality',required:true,minlength:2,maxlength:65,placeholder:'Example: near Ujire bus stand'});
+  const price=element('input',{type:'number',name:'price',min:0,max:100000000,step:1,required:true});
+  const category=select('category',categories,item?.category,'Choose a category');
+  category.required=true;
+  const condition=select('condition',conditions,item?.condition,'Choose a condition');
+  condition.required=true;
+  const description=element('textarea',{name:'description',required:true,minlength:10,maxlength:1200,rows:5});
+  for (const input of [title,seller,locality,price,description]) input.value=item?.[input.name] ?? '';
+  const files=element('input',{type:'file',multiple:true,accept:'image/*'});
+  const photos=element('div',{class:'market-thumbnails'});
+  let previewUrls=[];
+  files.addEventListener('change',()=>{
+    previewUrls.forEach(url=>URL.revokeObjectURL(url));
+    previewUrls=[...files.files].slice(0,4).map(file=>URL.createObjectURL(file));
+    photos.replaceChildren(...previewUrls.map((url,index)=>element('img',{src:url,alt:'Selected photo '+(index+1)})));
+  });
+  const titleText=item?'Edit listing':'Sell an item';
+  const form=element('form',{class:'panel market-form'},
+    element('h2',{},titleText),field('Listing title',title),
+    element('div',{class:'market-form-grid'},field('Category',category),field('Condition',condition),
+      field('Price in rupees (0 for free)',price),field('Locality in Ujire',locality)),
+    field('Description',description),field('Seller display name',seller),
+    field('Photos (up to four)',files),photos,
+    ...(item?.photoCount?[element('p',{},'Choose new photos to replace the existing set.')]:[]),
+    element('p',{},'Leave phone numbers and exact addresses out of the listing. Buyers can message you privately.'),
+    element('button',{type:'submit'},item?'Send changes for review':'Submit listing for review'));
+  const id=item?.id || crypto.randomUUID();
+  submit(form,async()=>{
+    if (files.files.length>4) throw Error('Choose up to four photos.');
+    say(item?'Saving changes…':'Preparing your listing…');
+    const images=[];
+    for (const file of files.files) images.push(await encodePhoto(file));
+    await api(item?'edit':'create',{
+      id,revision:item?.revision,title:title.value,seller:seller.value,locality:locality.value,
+      price:Number(price.value),category:category.value,condition:condition.value,description:description.value,
+      photos:!item || images.length?images:undefined
+    },true);
+    previewUrls.forEach(url=>URL.revokeObjectURL(url));
+    if (current===renderVersion) location.hash='#mine';
+  });
+  return form;
+}
+
+function recoveryBox() {
+  const output=element('input',{readonly:true,'aria-label':'Your private recovery code'});
+  const reveal=button('Show my recovery code',()=>{
+    try {output.value=identity();output.hidden=false;output.select();} catch {say('This browser cannot save marketplace access.');}
+  });
+  output.hidden=true;
+  const input=element('input',{maxlength:64,autocomplete:'off',spellcheck:false,type:'password',required:true});
+  const restore=element('form',{},field('Recovery code from another browser',input),element('button',{type:'submit'},'Restore access'));
+  submit(restore,async()=>{
+    const value=input.value.trim().toLowerCase();
+    if (!/^[a-f0-9]{64}$/.test(value)) throw Error('Enter the complete recovery code.');
+    if (localStorage.getItem(keyStorage)!==value && !confirm('Switch marketplace access to this recovery code? Save your current code first if you use it.')) return;
+    localStorage.setItem(keyStorage,value);
+    await render();
+  });
+  return element('details',{class:'panel market-recovery'},element('summary',{},'Marketplace access and recovery'),
+    element('p',{},'Keep your code private. It lets you access your listings and messages on another device.'),reveal,output,restore);
+}
+
+async function mine(current) {
+  const {items}=await api('mine',{},true);
+  if (current!==renderVersion) return;
+  const rows=items.map(item=>{
+    const actions=element('div',{class:'market-actions'});
+    if (['pending','available','reserved'].includes(item.status)) actions.append(link('Edit','#edit/'+item.id,'market-secondary'));
+    const next={available:['reserved','sold'],reserved:['available','sold'],sold:['available']}[item.status] || [];
+    for (const status of [...next,'removed']) {
+      const labels={available:'Mark available',reserved:'Reserve',sold:'Mark sold',removed:'Remove'};
+      const control=button(labels[status],async()=>{
+        if (status==='removed' && !confirm('Remove this listing from the marketplace?')) return;
+        control.disabled=true;
+        try {
+          await api('status',{id:item.id,revision:item.revision,status},true);
+          if (current===renderVersion) await render();
+        } catch(error) {if (current===renderVersion) say(error.message);}
+        finally {control.disabled=false;}
+      });
+      actions.append(control);
+    }
+    return element('article',{class:'panel market-listing-row'},
+      element('div',{},element('h2',{},item.title),element('p',{},statuses[item.status])),actions);
+  });
+  content.replaceChildren(
+    ...(items.length?rows:[empty('No listings yet','Items you submit will appear here, even while awaiting review.',link('Sell an item','#sell','button'))]),
+    recoveryBox());
+}
+
+async function inbox(current) {
+  const {items}=await api('inbox',{},true);
+  if (current!==renderVersion) return;
+  content.replaceChildren(
+    ...(items.length?items.map(item=>link(item.title+' · '+item.contact,'#message/'+item.id,'panel market-inbox-row'))
+      :[empty('No messages yet','When you contact a seller or a buyer contacts you, the conversation will appear here.')]),
+    recoveryBox());
+}
+
+async function conversation(id,current) {
+  const {thread,messages}=await api('conversation',{thread:id},true);
+  if (current!==renderVersion) return;
+  const log=element('div',{class:'market-messages'},...messages.map(message=>
+    element('article',{class:'market-message'+(message.side===thread.side?' market-message-own':'')},
+      element('small',{},(message.side===thread.side?'You':message.side==='buyer'?'Buyer':'Seller')+' · '+stamp.format(message.created)),
+      element('p',{},message.body))));
+  const panel=element('div',{class:'panel market-conversation'},
+    element('div',{class:'market-actions'},link('← All messages','#messages'),button('Refresh',()=>render())),
+    element('h2',{},thread.title),log);
+  if (thread.status!=='removed') {
+    const body=element('textarea',{required:true,maxlength:700,rows:3});
+    const form=element('form',{},field('Reply',body),element('button',{type:'submit'},'Send reply'));
+    submit(form,async()=>{
+      await api('reply',{thread:id,body:body.value},true);
+      if (current===renderVersion) await render();
+    });
+    panel.append(form);
+  } else panel.append(element('p',{},'This listing was removed. The conversation is closed.'));
+  content.replaceChildren(panel);
+  log.scrollTop=log.scrollHeight;
+}
+
+async function render() {
+  if (!enabled) return;
+  const current=++renderVersion;
+  const [view,id]=location.hash.slice(1).split('/');
+  const active=['saved','mine','messages'].includes(view)?view:view==='message'?'messages':'browse';
+  for (const link of document.querySelectorAll('.market-tabs a')) {
+    if (link.hash==='#'+active) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  say('Loading…');
+  content.replaceChildren();
+  try {
+    if (view==='sell') content.replaceChildren(listingForm(current));
+    else if (view==='saved') await saved(current);
+    else if (view==='mine') await mine(current);
+    else if (view==='messages') await inbox(current);
+    else if (view==='item' && id) await itemView(id,current);
+    else if (view==='message' && id) await conversation(id,current);
+    else if (view==='edit' && id) {
+      const {items}=await api('mine',{},true);
+      if (current!==renderVersion) return;
+      const item=items.find(item=>item.id===id);
+      if (!item) throw Error('This listing is unavailable.');
+      content.replaceChildren(listingForm(current,item));
+    } else {await browse(current);return;}
+    if (current===renderVersion) say('');
+  } catch(error) {
+    if (current===renderVersion) say(error.message);
+  }
+}
+
+window.addEventListener('hashchange',render);
+try {
+  const response=await fetch(endpoint,{credentials:'omit',signal:AbortSignal.timeout(8000)});
+  const info=await response.json();
+  enabled=response.ok && info.available && info.version===1;
+} catch {enabled=false;}
+if (enabled) render();
+else say('Marketplace is not open yet.');
