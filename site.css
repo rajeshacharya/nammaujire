@@ -363,13 +363,21 @@ footer .brand-logo{width:44px}
 .social-arrow {color:#455774;}
 
 /* Service requests */
-.service-request-intro {display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; margin-bottom:24px;}
+.service-request-intro {display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px 24px; margin:0 0 24px; padding:14px 16px; border:1px solid #e7d5b2; border-radius:14px; background:#fff8e7;}
 .service-request-intro p {margin:0;}
-.service-request-intro a {flex-shrink:0;}
-.service .service-request-cta {display:inline-flex;}
-.service-forms select {display:block; width:100%; margin-top:5px; padding:12px;}
-.service-forms {align-items:start;}
-.service-forms button {margin-top:8px;}
-.service-forms label {overflow-wrap:anywhere;}
+.service-track-link {display:inline-flex; align-items:center; min-height:44px; font-weight:700;}
+.service {display:flex; align-items:center; justify-content:space-between; gap:14px; padding:16px;}
+.service h3 {margin:0; overflow-wrap:anywhere;}
+.service .service-request-cta {display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; min-height:44px; min-width:78px; margin:0;}
+.service-flow {max-width:640px; margin-inline:auto;}
+.service-nav {display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px 16px; margin-bottom:16px;}
+.service-nav a {display:inline-flex; align-items:center; min-height:44px;}
+.service-form select {display:block; width:100%; margin:5px 0 14px; padding:12px;}
+.service-form button {margin-top:8px;}
+.service-form label {overflow-wrap:anywhere;}
+.service-confirmation,#tracking-result {margin-top:20px;}
+.service-confirmation .service-nav {justify-content:flex-start; margin:0;}
+.service-secondary {background:#fff; color:#182b4b; border:1px solid #cbbd9f;}
+.service-secondary:hover {background:#f9ebca;}
+.service-flow [role=status]:empty {display:none;}
 .service-status {display:inline-block; padding:5px 12px; border-radius:12px; background:#fff0c4; color:#16294b;}
-#track {scroll-margin-top:100px;}

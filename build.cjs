@@ -32,7 +32,7 @@ function page(path,title,description,body,id) {
     const site={'@context':'https://schema.org','@type':'WebSite',name,alternateName:['ನಮ್ಮ ಉಜಿರೆ','NammaUjire'],url,inLanguage:['en-IN','kn-IN'],description};
     head.push('<script type="application/ld+json">'+JSON.stringify(site)+'</script>');
   }
-  if(path==='/ask/' || path==='/services/plumbing/') head.push('<meta name="robots" content="noindex,follow">');
+  if(['/ask/','/services/plumbing/','/services/track/'].includes(path)) head.push('<meta name="robots" content="noindex,follow">');
   else paths.add(path);
   const root='.'+path;
   fs.mkdirSync(root,{recursive:true});
@@ -49,14 +49,14 @@ page('/','Namma Ujire (ನಮ್ಮ ಉಜಿರೆ) | Ujire news and local guid
 renderNews(stories,50);
 page('/daily/','Ujire news in Kannada | ಉಜಿರೆ ಸುದ್ದಿ | Namma Ujire','Read Ujire headlines in Kannada from local and regional newspapers. Follow links to the original local reporting.',
   '<h1>Ujire news</h1><p lang="kn">ಉಜಿರೆ ಸುದ್ದಿ</p><div class="panel" id="news">'+newsBox.innerHTML+'</div>');
-page('/services/','Local services in Ujire | Namma Ujire','Find plumbers, electricians, pharmacies, transport and shops in Ujire, or ask neighbours for a recommendation.',
+page('/services/','Local services in Ujire | Namma Ujire','Book local services in Ujire and track your request. The Namma Ujire team helps connect you with a provider.',
   '<h1>Local services in Ujire</h1>'+serviceRequestIntro()+'<div class="grid">'+serviceCards(services)+'</div>');
 const serviceRequestPage=`
-  <h1>Request a service in Ujire</h1>
-  <p>Choose a service and share where you need it. The Namma Ujire team will call you to coordinate.</p>
-  <div class="split service-forms">
-    <form class="panel" id="service-request" method="post">
-      <h2>Send a request</h2>
+  <div class="service-flow">
+    <div class="service-nav"><a href="/services/">← All services</a><a href="/services/track/">Track a request →</a></div>
+    <h1>Book a service</h1>
+    <p>Share your number and locality. The team will call you to help arrange the service.</p>
+    <form class="panel service-form" id="service-request" method="post">
       <label for="requested-service">Service</label>
       <select id="requested-service" required>
         <option value="">Choose a service</option>
@@ -64,13 +64,27 @@ const serviceRequestPage=`
       </select>
       <label>Mobile number<input id="service-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit Indian mobile number" maxlength="20" required></label>
       <label>Locality or nearby landmark<input id="service-locality" type="text" placeholder="For example, near Ujire bus stand" minlength="2" maxlength="120" required></label>
-      <p>Your number and locality are private. The team uses them to contact you and arrange the service.</p>
-      <button type="submit" disabled>Send request</button>
+      <button type="submit" disabled>Send booking request</button>
       <p id="service-feedback" role="status"></p>
     </form>
-    <div class="panel tint" id="track">
-      <form id="service-track" method="post">
-        <h2>Track your request</h2>
+    <section class="panel tint service-confirmation" id="booking-confirmation" hidden aria-labelledby="booking-received">
+      <h2 id="booking-received" tabindex="-1">Request received</h2>
+      <p id="booking-summary"></p>
+      <p>Save your private tracking link to check for updates.</p>
+      <div class="service-nav"><a class="button" id="booking-track" href="/services/track/">Track this request</a>
+      <button type="button" class="service-secondary" id="booking-copy">Copy tracking link</button></div>
+      <p id="booking-copy-feedback" role="status"></p>
+    </section>
+  </div>
+  <noscript>Enable JavaScript to send a booking request.</noscript>
+  <script type="module" src="/service-requests.js?v=3"></script>`;
+const trackingPage=`
+  <div class="service-flow">
+    <div class="service-nav"><a href="/services/">← All services</a></div>
+    <h1>Track a request</h1>
+    <p>Enter the tracking code from your booking, or open the private link you saved.</p>
+    <div class="panel">
+      <form id="service-track" class="service-form" method="post">
         <label>Tracking code<input id="service-code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" required></label>
         <button type="submit" disabled>Check status</button>
       </form>
@@ -80,16 +94,17 @@ const serviceRequestPage=`
         <strong id="tracking-status" class="service-status"></strong>
         <p id="tracking-updated"></p>
         <p>Save your private tracking link to check for updates later.</p>
-        <button type="button" id="copy-tracking">Copy tracking link</button>
+        <button type="button" class="service-secondary" id="copy-tracking">Copy tracking link</button>
       </div>
     </div>
   </div>
-  <noscript>Enable JavaScript to request a service or track a request.</noscript>
-  <script type="module" src="/service-requests.js?v=2"></script>`;
-const requestTitle='Request a service in Ujire | Namma Ujire';
-const requestDescription='Request help arranging a local service in Ujire or check the status of a past request.';
+  <noscript>Enable JavaScript to check the status of a request.</noscript>
+  <script type="module" src="/service-requests.js?v=3"></script>`;
+const requestTitle='Book a service in Ujire | Namma Ujire';
+const requestDescription='Send a booking request for a local service in Ujire.';
 page('/services/request/',requestTitle,requestDescription,serviceRequestPage);
 page('/services/plumbing/',requestTitle,requestDescription,serviceRequestPage);
+page('/services/track/','Track a request | Namma Ujire','Check the latest status of your local service request.',trackingPage);
 page('/contacts/','Emergency numbers for Ujire | Namma Ujire','Quick links to emergency, ambulance, fire and helpline numbers for residents and visitors in Ujire.',
   '<h1>Emergency numbers</h1><div class="panel">'+calls(contacts)+'</div>');
 page('/community/','Ujire community questions and answers | Namma Ujire','Ask Ujire residents about local services, transport and places to visit. Reply to neighbours and vote on answers.',

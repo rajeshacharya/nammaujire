@@ -46,18 +46,16 @@ function calls(list) {
   return list.map(([title,number]) => `<a class="story row" href="tel:${number}">${title} <b>${number} ${icon("phone")}</b></a>`).join('');
 }
 function serviceRequestIntro() {
-  return `<div class="panel tint service-request-intro">
-    <p>Choose a service below and send your mobile number and locality. The Namma Ujire team will follow up.</p>
-    <a href="/services/request/#track">Track a request →</a>
+  return `<div class="service-request-intro">
+    <p>Choose a service. The Namma Ujire team will call you to help find a local provider.</p>
+    <a class="service-track-link" href="/services/track/">Track a request →</a>
   </div>`;
 }
 function serviceCards(list) {
   return list.map(name => `<div class="panel service">
     <h3>${escapeText(name)}</h3>
     <a class="button service-request-cta" href="/services/request/?service=${encode(name)}"
-      aria-label="Request service: ${escapeText(name)}">Request service</a>
-    <a class="more" href="https://www.google.com/maps/search/?api=1&query=${encode(name+' near Ujire Karnataka')}">Find on Maps ↗</a>
-    <a href="/community/?topic=${encode(name)}#ask">Ask for a recommendation →</a>
+      aria-label="Book ${escapeText(name)}">Book</a>
   </div>`).join('');
 }
 async function json(url) {
@@ -543,8 +541,8 @@ async function start() {
   } else if (area==='contacts') {
     main.innerHTML = '<h1>Emergency numbers</h1><p>Tap a number to open your phone dialler.</p><div class="panel">'+calls(contacts)+'</div>';
   } else if (area==='services') {
-    if (path==='/services/request/' || path==='/services/plumbing/') return;
-    main.innerHTML = '<h1>Local services</h1>'+serviceRequestIntro()+'<div class="grid">'+serviceCards(services)+'</div>';
+    if (['/services/request/','/services/plumbing/','/services/track/'].includes(path)) return;
+    main.innerHTML = '<h1>Local services in Ujire</h1>'+serviceRequestIntro()+'<div class="grid">'+serviceCards(services)+'</div>';
   } else if (area==='locations') {
     if(!main.dataset.pageId) directory(await json(directoryUrl));
   } else if (area==='ask') {
