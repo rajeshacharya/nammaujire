@@ -1,0 +1,130 @@
+/* Header theme control */
+.header-actions {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-shrink:0;
+}
+.theme-toggle {
+  position:relative;
+  display:inline-grid;
+  place-items:center;
+  flex:0 0 44px;
+  width:44px;
+  height:44px;
+  padding:0;
+  color:#233b62;
+  background:#fff7e8;
+  border:1px solid #e5d9c2;
+  border-radius:50%;
+}
+.theme-toggle[hidden],.theme-sun,.theme-toggle[aria-pressed=true] .theme-moon {display:none;}
+.theme-toggle[aria-pressed=true] .theme-sun {display:block;}
+.theme-toggle:hover {background:#fbe9c4;color:#203553;}
+.theme-toggle span {font:25px/1 "Segoe UI Symbol","Segoe UI",sans-serif;}
+.header-ask {white-space:nowrap;}
+.bar .header-ask .header-ask-caption,.bar .header-ask .header-ask-full {
+  color:inherit;
+  font-size:inherit;
+}
+@media (min-width:951px) and (max-width:1130px) {
+  .bar nav {gap:clamp(10px,1.35vw,16px);}
+  .bar .brand {font-size:22px;}
+  .bar .brand-logo {width:48px;}
+  .header-actions {gap:7px;}
+}
+@media (max-width:430px) {
+  .header-actions {gap:7px;}
+  .header-ask-full {display:none;}
+}
+
+/* Dark palette */
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --navy:#f2eee7;
+  --ink-muted:#b8c5d8;
+  --muted:var(--ink-muted);
+  --accent:#f1c97b;
+  --paper:#101824;
+  --line:#344459;
+  --surface:#192638;
+  --surface-highlight:#223248;
+  --field:#101b2a;
+  --field-border:#596a81;
+  --warm-surface:#332a21;
+  --warm-border:#725634;
+  --button-bg:#304c74;
+  --button-hover:#3c5b85;
+}
+:root[data-theme=dark] body {background:var(--paper);}
+:root[data-theme=dark] header {background:#111c2c;}
+:root[data-theme=dark] a:hover {color:#ffe2a1;}
+:root[data-theme=dark] :focus-visible {outline-color:#f2bf66;}
+:root[data-theme=dark] nav [aria-current] {color:#f5ce85;}
+:root[data-theme=dark] :is(.panel,.tile,.card,.shortcuts,.search,.skip,#food-options) {
+  background:var(--surface);
+  border-color:var(--line);
+}
+:root[data-theme=dark] :is(.panel.tint,.service-request-intro,.social-strip,.service .more,.story b,.market-posting-notice,.market-badge,.service-status,#market-feedback:not(:empty)) {
+  background:var(--warm-surface);
+  border-color:var(--warm-border);
+  color:#f7dcab;
+}
+:root[data-theme=dark] .home-feed .tint {background:radial-gradient(ellipse at top right,#304b79,#142949);color:#fff;}
+:root[data-theme=dark] .tile:hover {background:var(--surface-highlight);}
+:root[data-theme=dark] .tile .icon {background:#263957;color:#c7dcff;}
+:root[data-theme=dark] .tile:nth-child(2) .icon {background:#3f3023;color:#ffd18a;}
+:root[data-theme=dark] .tile:nth-child(3) .icon {background:#233e3c;color:#a9e7d6;}
+:root[data-theme=dark] .tile:nth-child(4) .icon {background:#432b2b;color:#ffc4b0;}
+:root[data-theme=dark] :is(input,textarea,select) {
+  background:var(--field);
+  color:var(--navy);
+  border-color:var(--field-border);
+}
+:root[data-theme=dark] .search input {background:transparent;}
+:root[data-theme=dark] :is(input,textarea)::placeholder {color:#a5b2c5;opacity:1;}
+:root[data-theme=dark] input[type=checkbox] {accent-color:#f0c479;}
+:root[data-theme=dark] .search svg {color:var(--muted);}
+:root[data-theme=dark] :is(button,.button) {background:var(--button-bg);color:#fff;}
+:root[data-theme=dark] :is(button,.button):hover {background:var(--button-hover);color:#fff;}
+:root[data-theme=dark] :is(.search button,.home-feed .button,.market-heading .market-sell) {background:#ffce73;color:#172944;}
+:root[data-theme=dark] :is(.search button,.home-feed .button,.market-heading .market-sell):hover {background:#ffdd96;}
+:root[data-theme=dark] .theme-toggle {background:#263347;color:#ffd78d;border-color:#4b5970;}
+:root[data-theme=dark] .theme-toggle:hover {background:#39475d;}
+:root[data-theme=dark] :is(.chips a,.actions a,.actions button[data-score],.gallery-controls button,#diet-filters button,.service-secondary,.market-secondary,.market-tabs a,.social-link,#tabs button[aria-pressed=false]) {
+  background:var(--surface-highlight);
+  color:var(--navy);
+  border-color:var(--line);
+}
+:root[data-theme=dark] :is(.chips .selected,.actions button[aria-pressed=true],#diet-filters button[aria-pressed=true],.market-tabs a[aria-current],.market-secondary[aria-pressed=true]) {
+  background:#503b20;
+  color:#ffe4b1;
+  border-color:#b68544;
+}
+:root[data-theme=dark] :is(.social-link,.gallery-controls button:enabled,.market-secondary,.service-secondary):hover {background:#394a62;color:var(--navy);}
+:root[data-theme=dark] :is(.reply,.market-message) {background:var(--surface-highlight);}
+:root[data-theme=dark] .market-message-own {background:#423322;color:#f9e2bb;}
+:root[data-theme=dark] :is(.social-arrow,.place-card .scene,.market-card-info p) {color:var(--muted);}
+:root[data-theme=dark] :is(.market-card,.market-filters,#analytics table) {background:var(--surface);border-color:var(--line);}
+:root[data-theme=dark] :is(.guide-detail img.cover,.market-gallery>img,.market-photo) {background:#111e30;}
+:root[data-theme=dark] :is(.market-no-photo,.metrics div) {background:var(--warm-surface);color:#f7dcab;}
+:root[data-theme=dark] .metrics b {color:#ffe1a7;}
+:root[data-theme=dark] :is(.guide-logo,.card img.preview-missing,.guide-detail img.preview-missing,.place-card .guide-logo img,.place-card img.preview-missing) {
+  background:radial-gradient(ellipse at center,#383144,#202a3b);
+}
+:root[data-theme=dark] #places .card {background:#122346;}
+:root[data-theme=dark] .diet {background:#263449;color:#e2e9f4;}
+:root[data-theme=dark] .diet.veg {background:#20392e;color:#b3ebca;}
+:root[data-theme=dark] .diet.nonveg {background:#432e2a;color:#ffbfac;}
+:root[data-theme=dark] .diet.egg {background:#473721;color:#ffe0a0;}
+:root[data-theme=dark] :is(.food-info strong,#status) {color:#f3bdae;}
+:root[data-theme=dark] :is(.actions .remove-post,#moderation article button) {
+  background:#3f282b;
+  color:#ffc2b7;
+  border-color:#875252;
+}
+:root[data-theme=dark] :is(.actions .remove-post,#moderation article button):hover {background:#573337;}
+:root[data-theme=dark] #analytics :is(th,td) {border-color:var(--line);}
+@media(max-width:950px) {
+  :root[data-theme=dark] header nav {background:#111c2c;}
+}

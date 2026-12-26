@@ -7,13 +7,15 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src blob: 'self'; connect-src https://nammaujire-board.rajeshacharya65.workers.dev/marketplace; form-action 'none'; base-uri 'none'">
   <title>Marketplace moderation | Namma Ujire</title>
-  <link rel="stylesheet" href="/site.css?v=market1">
+  <script src="/theme.js?v=1"></script>
+<link rel="stylesheet" href="/site.css?v=theme1">
+<link rel="stylesheet" href="/theme.css?v=1">
   <link rel="stylesheet" href="/marketplace.css?v=1">
   <script type="module" src="/admin/marketplace/review.js?v=1"></script>
 </head>
 <body>
   <main class="wrap">
-    <p><a href="/admin/">← Site admin</a></p>
+    <div class="row"><a href="/admin/">← Site admin</a><button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" data-theme-toggle hidden><span class="theme-moon" aria-hidden="true">☾</span><span class="theme-sun" aria-hidden="true">☀</span></button></div>
     <h1>Marketplace moderation</h1>
     <form class="panel market-form" id="market-login">
       <label>Admin key<input id="market-admin-key" type="password" autocomplete="off" minlength="24" maxlength="256" required></label>

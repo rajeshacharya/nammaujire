@@ -398,7 +398,7 @@ function entry(item,isReply=false,reload) {
     const del=document.createElement('button');
     del.type='button';
     del.textContent='Delete';
-    del.style.cssText='background:white;color:#982e22;border:1px solid #e0b8b2';
+    del.className='remove-post';
     del.onclick=async()=>{
       if(!confirm(isReply?'Delete this reply permanently?':'Delete your question and name? Existing replies will remain.')) return;
       del.disabled=true;

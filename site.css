@@ -82,6 +82,7 @@ footer.wrap{gap:12px}
 }
 
 .actions button{padding:9px 14px}
+.actions .remove-post{background:white;color:#982e22;border:1px solid #e0b8b2}
 .actions button[data-score]{background:white;color:var(--navy);border:1px solid var(--line)}
 .actions button[aria-pressed=true]{background:#ffe6a8;border-color:var(--accent)}
 button:disabled{opacity:.65;cursor:wait}
