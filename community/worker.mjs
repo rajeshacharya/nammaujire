@@ -13,8 +13,8 @@ const error = (message, status=400) => json({error:message},status);
 const servicePath = '/service-requests';
 const requestStatuses = ['Pending','In progress','On hold','Completed'];
 const requestServices = new Set([
-  'Plumber','Electrician','Auto rickshaw','Barber','Pharmacy','Hospital',
-  'Bus stand','ATM','Mobile repair','Petrol pump','Restaurant','Grocery store'
+  'Plumber','Electrician','Auto Rickshaw','Barber','Aluminium Cupboards & Fabrication',
+  'Plywood Cupboards & Carpentry','Inverter and Battery Service','AC Service','Appliance Repair'
 ]);
 const digest = text=>crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
 
@@ -42,7 +42,11 @@ export default {
     if (path===servicePath) {
       if (request.method==='OPTIONS') return new Response(null,{status:204,headers});
       if (request.method==='GET') {
-        return json({version:2,available:typeof env.ADMIN_KEY==='string' && env.ADMIN_KEY.length>=24});
+        return json({
+          version:2,
+          available:typeof env.ADMIN_KEY==='string' && env.ADMIN_KEY.length>=24,
+          services:[...requestServices]
+        });
       }
       if (request.method!=='POST') return error('Method not allowed',405);
       if (request.headers.get('Origin')!==origin) return error('Open the secure Namma Ujire site.',403);
@@ -205,7 +209,8 @@ export class Community extends DurableObject {
     }
 
     // The original plumbing form did not send a service name.
-    const service=data.service ?? 'Plumber';
+    const requestedService=data.service ?? 'Plumber';
+    const service=requestedService==='Auto rickshaw'?'Auto Rickshaw':requestedService;
     if (!requestServices.has(service)) return error('Choose a service from the list.');
     const phone=typeof data.phone==='string'?data.phone.trim().replace(/[ ()-]/g,''):'';
     const number=phone.replace(/^\+91(?=[0-9]{10}$)/,'');
