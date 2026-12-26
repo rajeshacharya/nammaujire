@@ -29,20 +29,9 @@ const requestServices = new Set([
   'Plywood Cupboards & Carpentry','Inverter and Battery Service','AC Service','Appliance Repair'
 ]);
 const digest = text=>crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
-const marketEmailReady = env=>Boolean(env.RESEND_API_KEY && marketEmail(env.MARKET_FROM_EMAIL) &&
-  typeof env.MARKET_OTP_SECRET==='string' && env.MARKET_OTP_SECRET.length>=32);
+const marketPasswordReady = env=>typeof env.DESCOPE_PROJECT_ID==='string' && /^[a-zA-Z0-9]{15,64}$/.test(env.DESCOPE_PROJECT_ID);
 const randomToken = ()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),
   byte=>byte.toString(16).padStart(2,'0')).join('');
-function emailCode() {
-  const sample=new Uint32Array(1);
-  do {crypto.getRandomValues(sample);} while (sample[0]>=4294000000);
-  return String(sample[0]%1000000).padStart(6,'0');
-}
-async function signEmailCode(secret,email,challenge,code) {
-  const encoder=new TextEncoder();
-  const key=await crypto.subtle.importKey('raw',encoder.encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']);
-  return crypto.subtle.sign('HMAC',key,encoder.encode(JSON.stringify([email,challenge,code])));
-}
 const isTrackingCode = code=>typeof code==='string' && /^[a-f0-9]{32}$/.test(code);
 async function trackingDigestOf(code) {
   const bytes=new Uint8Array(await digest(code));
@@ -75,7 +64,7 @@ export default {
       if (request.method==='GET' && path===marketPath) {
         return json({
           available:typeof env.ADMIN_KEY==='string' && env.ADMIN_KEY.length>=24,version:1,
-          unreadMessages:true,emailSignIn:marketEmailReady(env)
+          unreadMessages:true,passwordSignIn:marketPasswordReady(env)
         });
       }
       const photo=request.method==='GET' && path.startsWith(marketPath+'/photo/');
@@ -336,11 +325,13 @@ export class Community extends DurableObject {
       CREATE TABLE IF NOT EXISTS market_sessions (
         digest TEXT PRIMARY KEY, account TEXT NOT NULL REFERENCES market_accounts(id), created INTEGER NOT NULL
       );
-      CREATE TABLE IF NOT EXISTS market_email_codes (
-        email TEXT PRIMARY KEY, challenge TEXT NOT NULL, digest TEXT NOT NULL,
-        sent INTEGER NOT NULL, window INTEGER NOT NULL, sends INTEGER NOT NULL, attempts INTEGER NOT NULL
+      CREATE TABLE IF NOT EXISTS market_email_challenges (
+        email TEXT PRIMARY KEY, challenge TEXT NOT NULL, purpose TEXT NOT NULL, first_name TEXT NOT NULL,
+        sent INTEGER NOT NULL, window INTEGER NOT NULL, sends INTEGER NOT NULL,
+        attempts INTEGER NOT NULL DEFAULT 0, busy_until INTEGER NOT NULL DEFAULT 0
       );
       CREATE TABLE IF NOT EXISTS market_email_budget (day INTEGER PRIMARY KEY, sends INTEGER NOT NULL);
+      CREATE TABLE IF NOT EXISTS market_password_attempts (email TEXT PRIMARY KEY, window INTEGER NOT NULL, attempts INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS market_claims (
         legacy TEXT PRIMARY KEY, account TEXT NOT NULL REFERENCES market_accounts(id)
       );
@@ -357,6 +348,11 @@ export class Community extends DurableObject {
     if (!threadColumns.some(column=>column.name==='sellerRead')) {
       this.sql.exec('ALTER TABLE market_threads ADD COLUMN sellerRead INTEGER NOT NULL DEFAULT 0');
     }
+    const accountColumns=this.sql.exec('PRAGMA table_info(market_accounts)').toArray();
+    if (!accountColumns.some(column=>column.name==='descope_id')) {
+      this.sql.exec('ALTER TABLE market_accounts ADD COLUMN descope_id TEXT');
+    }
+    this.sql.exec('CREATE UNIQUE INDEX IF NOT EXISTS market_descope_account ON market_accounts(descope_id)');
     this.marketReady=true;
   }
 
@@ -611,6 +607,7 @@ export class Community extends DurableObject {
     }
     if (data.action==='auth-send') return this.sendMarketCode(data);
     if (data.action==='auth-verify') return this.verifyMarketCode(data);
+    if (data.action==='auth-password') return this.signInMarketPassword(data);
     const account=await this.marketSession(data.session);
     if (data.action==='auth-me') return account?json({username:account.username}):error('Sign in to Marketplace.',401);
     if (data.action==='auth-logout') {
@@ -658,7 +655,7 @@ export class Community extends DurableObject {
     const sessionDigest=await trackingDigestOf(token);
     const row=this.sql.exec(`
       SELECT a.id,a.username FROM market_sessions s JOIN market_accounts a ON a.id=s.account
-      WHERE s.digest=?
+      WHERE s.digest=? AND a.descope_id IS NOT NULL
     `,sessionDigest).toArray()[0];
     return row?{...row,sessionDigest}:null;
   }
@@ -676,85 +673,166 @@ export class Community extends DurableObject {
     });
   }
 
+  async descope(path,body,refresh) {
+    const project=this.marketEmailSettings.DESCOPE_PROJECT_ID;
+    const response=await fetch('https://api.descope.com'+path,{
+      method:'POST',redirect:'error',signal:AbortSignal.timeout(10000),
+      headers:{'Content-Type':'application/json',Authorization:'Bearer '+project+(refresh?':'+refresh:'')},
+      body:JSON.stringify(body)
+    });
+    if (response.status>=500) throw Error('Identity provider unavailable');
+    return {ok:response.ok,status:response.status,data:await response.json().catch(()=>null)};
+  }
+
+  authAccount(email) {
+    return this.sql.exec('SELECT id,username,descope_id FROM market_accounts WHERE email=?',email).toArray()[0];
+  }
+
+  async startMarketSession(account) {
+    const token=randomToken();
+    const sessionDigest=await trackingDigestOf(token);
+    this.sql.exec('INSERT INTO market_sessions VALUES (?,?,?)',sessionDigest,account.id,Date.now());
+    return json({token,username:account.username});
+  }
+
   async sendMarketCode(data) {
-    const env=this.marketEmailSettings;
-    if (!marketEmailReady(env)) return error('Email sign-in is not configured yet.',503);
+    if (!marketPasswordReady(this.marketEmailSettings)) return error('Email verification is not configured yet.',503);
     const email=marketEmail(data.email);
-    if (!email) return error('Enter a valid email address.');
+    const firstName=marketText(data.firstName,40);
+    const purpose=data.mode;
+    if (!email || !['signup','reset'].includes(purpose)) return error('Enter a valid email address.');
+    if (purpose==='signup' && (!firstName || /[\u0000-\u001f\u007f]/u.test(firstName))) {
+      return error('Enter your first name.');
+    }
     const now=Date.now();
     const day=Math.floor(now/86400000);
     const challenge=crypto.randomUUID();
-    const code=emailCode();
-    const signed=await signEmailCode(env.MARKET_OTP_SECRET,email,challenge,code);
     const reserved=this.storage.transactionSync(()=>{
-      const previous=this.sql.exec('SELECT sent,window,sends FROM market_email_codes WHERE email=?',email).toArray()[0];
+      const previous=this.sql.exec('SELECT sent,window,sends,busy_until FROM market_email_challenges WHERE email=?',email).toArray()[0];
       const sameHour=previous && now-previous.window<3600000;
-      if (previous && (now-previous.sent<60000 || (sameHour && previous.sends>=3))) return false;
+      if (previous && (previous.busy_until>now || now-previous.sent<60000 || (sameHour && previous.sends>=3))) return false;
       const total=this.sql.exec('SELECT sends FROM market_email_budget WHERE day=?',day).toArray()[0]?.sends ?? 0;
-      if (total>=80) return false;
-      this.sql.exec('DELETE FROM market_email_codes WHERE sent<?',now-86400000);
+      if (total>=300) return false;
+      this.sql.exec('DELETE FROM market_email_challenges WHERE sent<?',now-86400000);
       this.sql.exec('DELETE FROM market_email_budget WHERE day<?',day-2);
       this.sql.exec(`
         INSERT INTO market_email_budget VALUES (?,1) ON CONFLICT(day) DO UPDATE SET sends=sends+1
       `,day);
       this.sql.exec(`
-        INSERT INTO market_email_codes VALUES (?,?,?,?,?,?,0)
-        ON CONFLICT(email) DO UPDATE SET challenge=excluded.challenge,digest=excluded.digest,
-          sent=excluded.sent,window=excluded.window,sends=excluded.sends,attempts=0
-      `,email,challenge,signed,now,sameHour?previous.window:now,sameHour?previous.sends+1:1);
+        INSERT INTO market_email_challenges (email,challenge,purpose,first_name,sent,window,sends,busy_until)
+        VALUES (?,?,?,?,?,?,?,?)
+        ON CONFLICT(email) DO UPDATE SET challenge=excluded.challenge,purpose=excluded.purpose,
+          first_name=excluded.first_name,sent=excluded.sent,window=excluded.window,sends=excluded.sends,
+          attempts=0,busy_until=excluded.busy_until
+      `,email,challenge,purpose,purpose==='signup'?firstName:'',now,sameHour?previous.window:now,
+        sameHour?previous.sends+1:1,now+15000);
       return true;
     });
     if (!reserved) return error('Please wait before requesting another code.',429);
+    const existing=this.authAccount(email)?.descope_id;
+    let sent=false;
     try {
-      const response=await fetch('https://api.resend.com/emails',{
-        method:'POST',redirect:'error',signal:AbortSignal.timeout(10000),
-        headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':'market-signin/'+challenge},
-        body:JSON.stringify({
-          from:'Namma Ujire <'+marketEmail(env.MARKET_FROM_EMAIL)+'>',
-          to:[email],subject:'Your Namma Ujire sign-in code',
-          text:'Your Marketplace sign-in code is '+code+'. It expires in 10 minutes. If you did not request it, ignore this email.'
-        })
-      });
-      if (!response.ok) throw Error('Email not sent');
+      if (purpose==='signup'?!existing:Boolean(existing)) {
+        const route=purpose==='signup'?'/v1/auth/otp/signup-in/email':'/v1/auth/otp/signin/email';
+        const result=await this.descope(route,{loginId:email});
+        if (result.status===429) return error('Please wait before requesting another code.',429);
+        sent=result.ok;
+      }
     } catch {
-      this.sql.exec('UPDATE market_email_codes SET attempts=5 WHERE email=? AND challenge=?',email,challenge);
-      return error('We could not send a code. Please try again in a minute.',503);
+      return error('We could not send a code right now. Please try again later.',503);
+    } finally {
+      this.sql.exec('UPDATE market_email_challenges SET busy_until=0,attempts=? WHERE email=? AND challenge=?',
+        sent?0:5,email,challenge);
     }
+    // Give the same response for registered and unregistered addresses.
     return json({challenge});
   }
 
   async verifyMarketCode(data) {
-    const env=this.marketEmailSettings;
-    if (!marketEmailReady(env)) return error('Email sign-in is not configured yet.',503);
+    if (!marketPasswordReady(this.marketEmailSettings)) return error('Email verification is not configured yet.',503);
     const email=marketEmail(data.email);
     if (!email || !marketId(data.challenge) || typeof data.code!=='string' || !/^[0-9]{6}$/.test(data.code)) {
       return error('Enter the six-digit code from your email.');
     }
-    const invalid=()=>error('The code is incorrect or expired. Try again or request a new code.',400);
-    const request=this.sql.exec(`
-      SELECT digest,sent FROM market_email_codes WHERE email=? AND challenge=? AND attempts<5
-    `,email,data.challenge).toArray()[0];
-    if (!request || request.sent<Date.now()-600000) return invalid();
-    const signed=await signEmailCode(env.MARKET_OTP_SECRET,email,data.challenge,data.code);
-    if (!crypto.subtle.timingSafeEqual(signed,request.digest)) {
-      this.sql.exec('UPDATE market_email_codes SET attempts=attempts+1 WHERE email=? AND challenge=? AND attempts<5',
-        email,data.challenge);
-      return invalid();
+    if (typeof data.password!=='string' || data.password.length<12 || data.password.length>128) {
+      return error('Use a password between 12 and 128 characters.');
     }
-    const token=randomToken();
-    const sessionDigest=await trackingDigestOf(token);
-    return this.storage.transactionSync(()=>{
-      const used=this.sql.exec(`
-        UPDATE market_email_codes SET attempts=5
-        WHERE email=? AND challenge=? AND attempts<5 AND sent>=? RETURNING email
-      `,email,data.challenge,Date.now()-600000).toArray();
-      if (!used.length) return invalid();
-      const username=email.split('@')[0].slice(0,32);
-      this.sql.exec('INSERT OR IGNORE INTO market_accounts VALUES (?,?,?)','acct:'+crypto.randomUUID(),email,username);
-      const account=this.sql.exec('SELECT id,username FROM market_accounts WHERE email=?',email).one();
-      this.sql.exec('INSERT INTO market_sessions VALUES (?,?,?)',sessionDigest,account.id,Date.now());
-      return json({token,username:account.username});
+    const invalid=()=>error('The code is incorrect or expired. Try again or request a new code.');
+    const now=Date.now();
+    const challenge=this.sql.exec(`
+      UPDATE market_email_challenges SET attempts=attempts+1,busy_until=?
+      WHERE email=? AND challenge=? AND attempts<5 AND sent>=? AND busy_until<=?
+      RETURNING purpose,first_name
+    `,now+35000,email,data.challenge,now-600000,now).toArray()[0];
+    if (!challenge) return invalid();
+    let used=false;
+    try {
+      const verified=await this.descope('/v1/auth/otp/verify/email',{loginId:email,code:data.code});
+      if (!verified.ok) return invalid();
+      used=true;
+      const profile=verified.data?.user;
+      if (profile?.verifiedEmail!==true || profile.test===true || marketEmail(profile.email)!==email ||
+          typeof profile.userId!=='string' || !profile.userId || !verified.data.refreshJwt) return invalid();
+      const existing=this.authAccount(email);
+      if (challenge.purpose==='reset' && existing?.descope_id!==profile.userId) return invalid();
+      if (challenge.purpose==='signup' && existing?.descope_id) return error('This address already has a Marketplace account. Please log in.',409);
+      const changed=await this.descope('/v1/auth/password/update',
+        {loginId:email,newPassword:data.password},verified.data.refreshJwt);
+      if (!changed.ok) return error('The password was not accepted. Request a new code and choose a stronger password.');
+      if (challenge.purpose==='reset') {
+        if (data.logoutOtherSessions===true) this.sql.exec('DELETE FROM market_sessions WHERE account=?',existing.id);
+        return json({reset:true});
+      }
+      const account=this.storage.transactionSync(()=>{
+        const current=this.authAccount(email);
+        if (current?.descope_id && current.descope_id!==profile.userId) return null;
+        if (current) this.sql.exec('UPDATE market_accounts SET username=?,descope_id=? WHERE id=?',
+          challenge.first_name,profile.userId,current.id);
+        else this.sql.exec('INSERT INTO market_accounts(id,email,username,descope_id) VALUES (?,?,?,?)',
+          'acct:'+crypto.randomUUID(),email,challenge.first_name,profile.userId);
+        return this.authAccount(email);
+      });
+      if (!account) return error('Could not link this Marketplace account.',409);
+      return this.startMarketSession(account);
+    } catch {
+      return error('Could not finish verification. Try again or request a new code.',503);
+    } finally {
+      this.sql.exec(`
+        UPDATE market_email_challenges SET busy_until=0,attempts=CASE WHEN ? THEN 5 ELSE attempts END
+        WHERE email=? AND challenge=?
+      `,used?1:0,email,data.challenge);
+    }
+  }
+
+  async signInMarketPassword(data) {
+    if (!marketPasswordReady(this.marketEmailSettings)) return error('Marketplace login is not configured yet.',503);
+    const email=marketEmail(data.email);
+    if (!email || typeof data.password!=='string' || !data.password || data.password.length>128) {
+      return error('Enter your email address and password.');
+    }
+    const now=Date.now();
+    const allowed=this.storage.transactionSync(()=>{
+      this.sql.exec('DELETE FROM market_password_attempts WHERE window<?',now-900000);
+      const previous=this.sql.exec('SELECT attempts FROM market_password_attempts WHERE email=?',email).toArray()[0];
+      if (previous?.attempts>=10) return false;
+      this.sql.exec(`
+        INSERT INTO market_password_attempts VALUES (?,?,1)
+        ON CONFLICT(email) DO UPDATE SET attempts=attempts+1
+      `,email,now);
+      return true;
     });
+    if (!allowed) return error('Too many login attempts. Please try again in 15 minutes.',429);
+    const account=this.authAccount(email);
+    try {
+      const result=await this.descope('/v1/auth/password/signin',{loginId:email,password:data.password});
+      const profile=result.data?.user;
+      if (!result.ok || profile?.verifiedEmail!==true || profile.test===true ||
+          marketEmail(profile.email)!==email || !account?.descope_id || account.descope_id!==profile.userId) {
+        return error('Email or password is incorrect. Have you verified your email?',401);
+      }
+    } catch {return error('Marketplace login is temporarily unavailable. Please try again.',503);}
+    this.sql.exec('DELETE FROM market_password_attempts WHERE email=?',email);
+    return this.startMarketSession(account);
   }
 
   async fetch(request) {
