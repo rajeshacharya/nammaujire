@@ -17,6 +17,11 @@ const marketConditions = ['New','Like new','Good','Fair','Needs repair'];
 const marketVisible = "'available','reserved','sold'";
 const marketId = value=>typeof value==='string' && /^[a-f0-9-]{36}$/.test(value);
 const marketKey = value=>typeof value==='string' && /^[a-f0-9]{64}$/.test(value);
+const marketEmail = value=>{
+  if (typeof value!=='string') return '';
+  const email=value.trim().toLowerCase();
+  return email.length<=254 && /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email)?email:'';
+};
 const marketText = (value,max)=>typeof value==='string' && value.trim().length<=max?value.trim():'';
 const requestStatuses = ['Pending','In progress','On hold','Completed'];
 const requestServices = new Set([
@@ -24,6 +29,20 @@ const requestServices = new Set([
   'Plywood Cupboards & Carpentry','Inverter and Battery Service','AC Service','Appliance Repair'
 ]);
 const digest = text=>crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
+const marketEmailReady = env=>Boolean(env.RESEND_API_KEY && marketEmail(env.MARKET_FROM_EMAIL) &&
+  typeof env.MARKET_OTP_SECRET==='string' && env.MARKET_OTP_SECRET.length>=32);
+const randomToken = ()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),
+  byte=>byte.toString(16).padStart(2,'0')).join('');
+function emailCode() {
+  const sample=new Uint32Array(1);
+  do {crypto.getRandomValues(sample);} while (sample[0]>=4294000000);
+  return String(sample[0]%1000000).padStart(6,'0');
+}
+async function signEmailCode(secret,email,challenge,code) {
+  const encoder=new TextEncoder();
+  const key=await crypto.subtle.importKey('raw',encoder.encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+  return crypto.subtle.sign('HMAC',key,encoder.encode(JSON.stringify([email,challenge,code])));
+}
 const isTrackingCode = code=>typeof code==='string' && /^[a-f0-9]{32}$/.test(code);
 async function trackingDigestOf(code) {
   const bytes=new Uint8Array(await digest(code));
@@ -54,7 +73,10 @@ export default {
     if (path===marketPath || path.startsWith(marketPath+'/photo/')) {
       if (request.method==='OPTIONS') return new Response(null,{status:204,headers});
       if (request.method==='GET' && path===marketPath) {
-        return json({available:typeof env.ADMIN_KEY==='string' && env.ADMIN_KEY.length>=24,version:1,unreadMessages:true});
+        return json({
+          available:typeof env.ADMIN_KEY==='string' && env.ADMIN_KEY.length>=24,version:1,
+          unreadMessages:true,emailSignIn:marketEmailReady(env)
+        });
       }
       const photo=request.method==='GET' && path.startsWith(marketPath+'/photo/');
       if (!photo && (path!==marketPath || request.method!=='POST' ||
@@ -113,6 +135,7 @@ export class Community extends DurableObject {
   constructor(ctx,env) {
     super(ctx,env);
     this.adminKey = env.ADMIN_KEY;
+    this.marketEmailSettings = env;
     this.storage=ctx.storage;
     this.sql = ctx.storage.sql;
     this.sql.exec(`
@@ -307,6 +330,25 @@ export class Community extends DurableObject {
         side TEXT NOT NULL, body TEXT NOT NULL, created INTEGER NOT NULL
       );
       CREATE INDEX IF NOT EXISTS market_thread_messages ON market_messages(thread,id);
+      CREATE TABLE IF NOT EXISTS market_accounts (
+        id TEXT PRIMARY KEY, email TEXT UNIQUE NOT NULL, username TEXT NOT NULL
+      );
+      CREATE TABLE IF NOT EXISTS market_sessions (
+        digest TEXT PRIMARY KEY, account TEXT NOT NULL REFERENCES market_accounts(id), created INTEGER NOT NULL
+      );
+      CREATE TABLE IF NOT EXISTS market_email_codes (
+        email TEXT PRIMARY KEY, challenge TEXT NOT NULL, digest TEXT NOT NULL,
+        sent INTEGER NOT NULL, window INTEGER NOT NULL, sends INTEGER NOT NULL, attempts INTEGER NOT NULL
+      );
+      CREATE TABLE IF NOT EXISTS market_email_budget (day INTEGER PRIMARY KEY, sends INTEGER NOT NULL);
+      CREATE TABLE IF NOT EXISTS market_claims (
+        legacy TEXT PRIMARY KEY, account TEXT NOT NULL REFERENCES market_accounts(id)
+      );
+      CREATE INDEX IF NOT EXISTS market_claims_account ON market_claims(account);
+      CREATE VIEW IF NOT EXISTS market_owned_listings AS SELECT l.*,coalesce(c.account,l.owner) AS principal
+        FROM market_listings l LEFT JOIN market_claims c ON c.legacy=l.owner;
+      CREATE VIEW IF NOT EXISTS market_owned_threads AS SELECT t.*,coalesce(c.account,t.buyer) AS buyerPrincipal
+        FROM market_threads t LEFT JOIN market_claims c ON c.legacy=t.buyer;
     `);
     const threadColumns=this.sql.exec('PRAGMA table_info(market_threads)').toArray();
     if (!threadColumns.some(column=>column.name==='buyerRead')) {
@@ -390,7 +432,8 @@ export class Community extends DurableObject {
         const edited=this.sql.exec(`
           UPDATE market_listings SET title=?,description=?,category=?,condition=?,price=?,locality=?,seller=?,
             status='pending',updated=?,revision=revision+1,photoCount=coalesce(?,photoCount)
-          WHERE id=? AND owner=? AND revision=? AND status IN ('pending','available','reserved') RETURNING id
+          WHERE id=? AND id IN (SELECT id FROM market_owned_listings WHERE principal=?)
+            AND revision=? AND status IN ('pending','available','reserved') RETURNING id
         `,title,description,data.category,data.condition,data.price,locality,seller,now,photos?.length??null,
           data.id,owner,data.revision).toArray();
         if (!edited.length) return error('This listing changed. Refresh your listings.',409);
@@ -402,10 +445,10 @@ export class Community extends DurableObject {
       });
     }
     if (!marketId(data.id)) return error('Invalid listing.');
-    const existing=this.sql.exec('SELECT id,status FROM market_listings WHERE id=? AND owner=?',data.id,owner).toArray()[0];
+    const existing=this.sql.exec('SELECT id,status FROM market_owned_listings WHERE id=? AND principal=?',data.id,owner).toArray()[0];
     if (existing) return json(existing);
     const recent=this.sql.exec(`
-      SELECT count(*) AS hits FROM market_listings WHERE owner=? AND created>?
+      SELECT count(*) AS hits FROM market_owned_listings WHERE principal=? AND created>?
     `,owner,now-86400000).one().hits;
     if (recent>=8) return error('Please wait before posting more listings.',429);
     this.storage.transactionSync(()=>{
@@ -446,10 +489,10 @@ export class Community extends DurableObject {
   marketUnread(owner) {
     return this.sql.exec(`
       SELECT count(*) AS count,coalesce(max(m.id),0) AS latest
-      FROM market_threads t JOIN market_listings l ON l.id=t.listing
+      FROM market_owned_threads t JOIN market_owned_listings l ON l.id=t.listing
       JOIN market_messages m ON m.thread=t.id
-      WHERE (t.buyer=? AND m.side='seller' AND m.id>t.buyerRead)
-         OR (l.owner=? AND m.side='buyer' AND m.id>t.sellerRead)
+      WHERE (t.buyerPrincipal=? AND m.side='seller' AND m.id>t.buyerRead)
+         OR (l.principal=? AND m.side='buyer' AND m.id>t.sellerRead)
     `,owner,owner).one();
   }
 
@@ -458,21 +501,21 @@ export class Community extends DurableObject {
     if (data.action==='inbox') {
       return json({items:this.sql.exec(`
         SELECT t.id,t.listing,l.title,t.updated,
-          CASE WHEN t.buyer=? THEN l.seller ELSE t.buyerName END AS contact,
+          CASE WHEN t.buyerPrincipal=? THEN l.seller ELSE t.buyerName END AS contact,
           (SELECT count(*) FROM market_messages m WHERE m.thread=t.id AND (
-            (t.buyer=? AND m.side='seller' AND m.id>t.buyerRead)
-            OR (l.owner=? AND m.side='buyer' AND m.id>t.sellerRead)
+            (t.buyerPrincipal=? AND m.side='seller' AND m.id>t.buyerRead)
+            OR (l.principal=? AND m.side='buyer' AND m.id>t.sellerRead)
           )) AS unread
-        FROM market_threads t JOIN market_listings l ON l.id=t.listing
-        WHERE t.buyer=? OR l.owner=? ORDER BY t.updated DESC LIMIT 80
+        FROM market_owned_threads t JOIN market_owned_listings l ON l.id=t.listing
+        WHERE t.buyerPrincipal=? OR l.principal=? ORDER BY t.updated DESC LIMIT 80
       `,owner,owner,owner,owner,owner).toArray()});
     }
     if (data.action==='conversation' || data.action==='reply' || data.action==='read') {
       if (!marketId(data.thread)) return error('Conversation not found.',404);
       const thread=this.sql.exec(`
-        SELECT t.id,t.listing,l.title,l.status,CASE WHEN t.buyer=? THEN 'buyer' ELSE 'seller' END AS side
-        FROM market_threads t JOIN market_listings l ON l.id=t.listing
-        WHERE t.id=? AND (t.buyer=? OR l.owner=?)
+        SELECT t.id,t.listing,l.title,l.status,CASE WHEN t.buyerPrincipal=? THEN 'buyer' ELSE 'seller' END AS side
+        FROM market_owned_threads t JOIN market_owned_listings l ON l.id=t.listing
+        WHERE t.id=? AND (t.buyerPrincipal=? OR l.principal=?)
       `,owner,data.thread,owner,owner).toArray()[0];
       if (!thread) return error('Conversation not found.',404);
       if (data.action==='conversation') {
@@ -499,10 +542,10 @@ export class Community extends DurableObject {
       const body=marketText(data.body,700);
       if (buyerName.length<2 || !marketId(data.listing) || !body) return error('Enter your name and a message.');
       const listing=this.sql.exec(`
-        SELECT owner FROM market_listings WHERE id=? AND status IN ('available','reserved')
+        SELECT principal FROM market_owned_listings WHERE id=? AND status IN ('available','reserved')
       `,data.listing).toArray()[0];
-      if (!listing || listing.owner===owner) return error('You cannot contact the seller for this listing.');
-      const thread=this.sql.exec('SELECT id FROM market_threads WHERE listing=? AND buyer=?',data.listing,owner).toArray()[0];
+      if (!listing || listing.principal===owner) return error('You cannot contact the seller for this listing.');
+      const thread=this.sql.exec('SELECT id FROM market_owned_threads WHERE listing=? AND buyerPrincipal=? ORDER BY updated DESC LIMIT 1',data.listing,owner).toArray()[0];
       if (thread) return this.addMarketMessage(thread.id,'buyer',body,owner);
       const id=crypto.randomUUID();
       return this.storage.transactionSync(()=>{
@@ -566,13 +609,26 @@ export class Community extends DurableObject {
       }
       return this.marketAdmin(data);
     }
-    if (!marketKey(data.key)) return error('Open Marketplace and try again.',403);
-    const owner=await trackingDigestOf(data.key);
+    if (data.action==='auth-send') return this.sendMarketCode(data);
+    if (data.action==='auth-verify') return this.verifyMarketCode(data);
+    const account=await this.marketSession(data.session);
+    if (data.action==='auth-me') return account?json({username:account.username}):error('Sign in to Marketplace.',401);
+    if (data.action==='auth-logout') {
+      if (account) this.sql.exec('DELETE FROM market_sessions WHERE digest=?',account.sessionDigest);
+      return json({saved:true});
+    }
+    if (data.action==='auth-claim') {
+      if (!account) return error('Sign in to Marketplace.',401);
+      if (!marketKey(data.recovery)) return error('Enter the complete recovery code.');
+      return this.claimMarketplace(account.id,await trackingDigestOf(data.recovery));
+    }
+    const owner=account?.id;
+    if (!owner) return error('Sign in with your email to continue.',401);
     if (data.action==='create' || data.action==='edit') return this.saveMarketListing(data,owner);
     if (data.action==='mine') {
       return json({items:this.sql.exec(`
         SELECT id,title,description,category,condition,price,locality,seller,status,photoCount,revision
-        FROM market_listings WHERE owner=? AND status!='removed' ORDER BY updated DESC LIMIT 80
+        FROM market_owned_listings WHERE principal=? AND status!='removed' ORDER BY updated DESC LIMIT 80
       `,owner).toArray()});
     }
     if (data.action==='status') {
@@ -580,7 +636,8 @@ export class Community extends DurableObject {
           !['available','reserved','sold','removed'].includes(data.status)) return error('Invalid listing update.');
       const updated=this.sql.exec(`
         UPDATE market_listings SET status=?,updated=?,revision=revision+1
-        WHERE id=? AND owner=? AND revision=? AND status!='removed' AND (status!='pending' OR ?='removed')
+        WHERE id=? AND id IN (SELECT id FROM market_owned_listings WHERE principal=?)
+          AND revision=? AND status!='removed' AND (status!='pending' OR ?='removed')
         RETURNING id
       `,data.status,Date.now(),data.id,owner,data.revision,data.status).toArray();
       return updated.length?json({saved:true}):error('This listing changed. Refresh your listings.',409);
@@ -594,6 +651,110 @@ export class Community extends DurableObject {
       return json({saved:true});
     }
     return this.marketMessage(data,owner);
+  }
+
+  async marketSession(token) {
+    if (!marketKey(token)) return null;
+    const sessionDigest=await trackingDigestOf(token);
+    const row=this.sql.exec(`
+      SELECT a.id,a.username FROM market_sessions s JOIN market_accounts a ON a.id=s.account
+      WHERE s.digest=?
+    `,sessionDigest).toArray()[0];
+    return row?{...row,sessionDigest}:null;
+  }
+
+  claimMarketplace(account,legacy) {
+    return this.storage.transactionSync(()=>{
+      const claim=this.sql.exec('SELECT account FROM market_claims WHERE legacy=?',legacy).toArray()[0];
+      if (claim) return claim.account===account?json({linked:true}):error('This access code was already linked to another account.',409);
+      const records=this.sql.exec(`
+        SELECT 1 FROM market_listings WHERE owner=? UNION ALL SELECT 1 FROM market_threads WHERE buyer=? LIMIT 1
+      `,legacy,legacy).toArray();
+      if (!records.length) return error('No earlier listings or messages were found for this access code.',404);
+      this.sql.exec('INSERT INTO market_claims VALUES (?,?)',legacy,account);
+      return json({linked:true});
+    });
+  }
+
+  async sendMarketCode(data) {
+    const env=this.marketEmailSettings;
+    if (!marketEmailReady(env)) return error('Email sign-in is not configured yet.',503);
+    const email=marketEmail(data.email);
+    if (!email) return error('Enter a valid email address.');
+    const now=Date.now();
+    const day=Math.floor(now/86400000);
+    const challenge=crypto.randomUUID();
+    const code=emailCode();
+    const signed=await signEmailCode(env.MARKET_OTP_SECRET,email,challenge,code);
+    const reserved=this.storage.transactionSync(()=>{
+      const previous=this.sql.exec('SELECT sent,window,sends FROM market_email_codes WHERE email=?',email).toArray()[0];
+      const sameHour=previous && now-previous.window<3600000;
+      if (previous && (now-previous.sent<60000 || (sameHour && previous.sends>=3))) return false;
+      const total=this.sql.exec('SELECT sends FROM market_email_budget WHERE day=?',day).toArray()[0]?.sends ?? 0;
+      if (total>=80) return false;
+      this.sql.exec('DELETE FROM market_email_codes WHERE sent<?',now-86400000);
+      this.sql.exec('DELETE FROM market_email_budget WHERE day<?',day-2);
+      this.sql.exec(`
+        INSERT INTO market_email_budget VALUES (?,1) ON CONFLICT(day) DO UPDATE SET sends=sends+1
+      `,day);
+      this.sql.exec(`
+        INSERT INTO market_email_codes VALUES (?,?,?,?,?,?,0)
+        ON CONFLICT(email) DO UPDATE SET challenge=excluded.challenge,digest=excluded.digest,
+          sent=excluded.sent,window=excluded.window,sends=excluded.sends,attempts=0
+      `,email,challenge,signed,now,sameHour?previous.window:now,sameHour?previous.sends+1:1);
+      return true;
+    });
+    if (!reserved) return error('Please wait before requesting another code.',429);
+    try {
+      const response=await fetch('https://api.resend.com/emails',{
+        method:'POST',redirect:'error',signal:AbortSignal.timeout(10000),
+        headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':'market-signin/'+challenge},
+        body:JSON.stringify({
+          from:'Namma Ujire <'+marketEmail(env.MARKET_FROM_EMAIL)+'>',
+          to:[email],subject:'Your Namma Ujire sign-in code',
+          text:'Your Marketplace sign-in code is '+code+'. It expires in 10 minutes. If you did not request it, ignore this email.'
+        })
+      });
+      if (!response.ok) throw Error('Email not sent');
+    } catch {
+      this.sql.exec('UPDATE market_email_codes SET attempts=5 WHERE email=? AND challenge=?',email,challenge);
+      return error('We could not send a code. Please try again in a minute.',503);
+    }
+    return json({challenge});
+  }
+
+  async verifyMarketCode(data) {
+    const env=this.marketEmailSettings;
+    if (!marketEmailReady(env)) return error('Email sign-in is not configured yet.',503);
+    const email=marketEmail(data.email);
+    if (!email || !marketId(data.challenge) || typeof data.code!=='string' || !/^[0-9]{6}$/.test(data.code)) {
+      return error('Enter the six-digit code from your email.');
+    }
+    const invalid=()=>error('The code is incorrect or expired. Try again or request a new code.',400);
+    const request=this.sql.exec(`
+      SELECT digest,sent FROM market_email_codes WHERE email=? AND challenge=? AND attempts<5
+    `,email,data.challenge).toArray()[0];
+    if (!request || request.sent<Date.now()-600000) return invalid();
+    const signed=await signEmailCode(env.MARKET_OTP_SECRET,email,data.challenge,data.code);
+    if (!crypto.subtle.timingSafeEqual(signed,request.digest)) {
+      this.sql.exec('UPDATE market_email_codes SET attempts=attempts+1 WHERE email=? AND challenge=? AND attempts<5',
+        email,data.challenge);
+      return invalid();
+    }
+    const token=randomToken();
+    const sessionDigest=await trackingDigestOf(token);
+    return this.storage.transactionSync(()=>{
+      const used=this.sql.exec(`
+        UPDATE market_email_codes SET attempts=5
+        WHERE email=? AND challenge=? AND attempts<5 AND sent>=? RETURNING email
+      `,email,data.challenge,Date.now()-600000).toArray();
+      if (!used.length) return invalid();
+      const username=email.split('@')[0].slice(0,32);
+      this.sql.exec('INSERT OR IGNORE INTO market_accounts VALUES (?,?,?)','acct:'+crypto.randomUUID(),email,username);
+      const account=this.sql.exec('SELECT id,username FROM market_accounts WHERE email=?',email).one();
+      this.sql.exec('INSERT INTO market_sessions VALUES (?,?,?)',sessionDigest,account.id,Date.now());
+      return json({token,username:account.username});
+    });
   }
 
   async fetch(request) {
