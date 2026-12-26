@@ -11,6 +11,13 @@ const json = (body, status=200) => Response.json(body, {status, headers});
 const error = (message, status=400) => json({error:message},status);
 
 const servicePath = '/service-requests';
+const marketPath = '/marketplace';
+const marketCategories = ['Furniture','Electronics','Appliances','Vehicles & parts','Tools & garden','Clothing','Books & study','Sports & hobbies','Other'];
+const marketConditions = ['New','Like new','Good','Fair','Needs repair'];
+const marketVisible = "'available','reserved','sold'";
+const marketId = value=>typeof value==='string' && /^[a-f0-9-]{36}$/.test(value);
+const marketKey = value=>typeof value==='string' && /^[a-f0-9]{64}$/.test(value);
+const marketText = (value,max)=>typeof value==='string' && value.trim().length<=max?value.trim():'';
 const requestStatuses = ['Pending','In progress','On hold','Completed'];
 const requestServices = new Set([
   'Plumber','Electrician','Auto Rickshaw','Barber','Aluminium Cupboards & Fabrication',
@@ -23,7 +30,7 @@ async function trackingDigestOf(code) {
   return Array.from(bytes,byte=>byte.toString(16).padStart(2,'0')).join('');
 }
 
-async function readServicePayload(request) {
+async function readServicePayload(request,maxBytes=2048) {
   const reader=request.body?.getReader();
   if (!reader) return null;
   const chunks=[];
@@ -32,7 +39,7 @@ async function readServicePayload(request) {
     const {done,value}=await reader.read();
     if (done) break;
     size+=value.byteLength;
-    if (size>2048) {
+    if (size>maxBytes) {
       await reader.cancel();
       return null;
     }
@@ -44,6 +51,19 @@ async function readServicePayload(request) {
 export default {
   async fetch(request, env) {
     const path=new URL(request.url).pathname;
+    if (path===marketPath || path.startsWith(marketPath+'/photo/')) {
+      if (request.method==='OPTIONS') return new Response(null,{status:204,headers});
+      if (request.method==='GET' && path===marketPath) {
+        return json({available:typeof env.ADMIN_KEY==='string' && env.ADMIN_KEY.length>=24,version:1});
+      }
+      const photo=request.method==='GET' && path.startsWith(marketPath+'/photo/');
+      if (!photo && (path!==marketPath || request.method!=='POST' ||
+          request.headers.get('Origin')!==origin ||
+          request.headers.get('Content-Type')?.split(';')[0]!=='application/json')) {
+        return error('Open the secure Namma Ujire marketplace.',403);
+      }
+      return env.BOARD.get(env.BOARD.idFromName('ujire-marketplace')).fetch(request);
+    }
     if (path===servicePath) {
       if (request.method==='OPTIONS') return new Response(null,{status:204,headers});
       if (request.method==='GET') {
@@ -256,7 +276,294 @@ export class Community extends DurableObject {
       code,digestValue);
   }
 
+  setupMarket() {
+    if (this.marketReady) return;
+    this.sql.exec(`
+      CREATE TABLE IF NOT EXISTS market_listings (
+        id TEXT PRIMARY KEY, owner TEXT NOT NULL, title TEXT NOT NULL, description TEXT NOT NULL,
+        category TEXT NOT NULL, condition TEXT NOT NULL, price INTEGER NOT NULL, locality TEXT NOT NULL,
+        seller TEXT NOT NULL, status TEXT NOT NULL, photoCount INTEGER NOT NULL, created INTEGER NOT NULL,
+        updated INTEGER NOT NULL, revision INTEGER NOT NULL DEFAULT 1
+      );
+      CREATE INDEX IF NOT EXISTS market_public ON market_listings(status,created);
+      CREATE INDEX IF NOT EXISTS market_owner ON market_listings(owner,created);
+      CREATE TABLE IF NOT EXISTS market_photos (
+        listing TEXT NOT NULL REFERENCES market_listings(id) ON DELETE CASCADE,
+        position INTEGER NOT NULL, jpeg BLOB NOT NULL, PRIMARY KEY(listing,position)
+      );
+      CREATE TABLE IF NOT EXISTS market_reports (
+        listing TEXT NOT NULL REFERENCES market_listings(id) ON DELETE CASCADE,
+        reporter TEXT NOT NULL, reason TEXT NOT NULL, created INTEGER NOT NULL,
+        PRIMARY KEY(listing,reporter)
+      );
+      CREATE TABLE IF NOT EXISTS market_threads (
+        id TEXT PRIMARY KEY, listing TEXT NOT NULL REFERENCES market_listings(id) ON DELETE CASCADE,
+        buyer TEXT NOT NULL, buyerName TEXT NOT NULL, updated INTEGER NOT NULL, UNIQUE(listing,buyer)
+      );
+      CREATE INDEX IF NOT EXISTS market_buyer ON market_threads(buyer,updated);
+      CREATE TABLE IF NOT EXISTS market_messages (
+        id INTEGER PRIMARY KEY, thread TEXT NOT NULL REFERENCES market_threads(id) ON DELETE CASCADE,
+        side TEXT NOT NULL, body TEXT NOT NULL, created INTEGER NOT NULL
+      );
+      CREATE INDEX IF NOT EXISTS market_thread_messages ON market_messages(thread,id);
+    `);
+    this.marketReady=true;
+  }
+
+  marketPhoto(path) {
+    const [,listing,position]=path.match(/^\/marketplace\/photo\/([a-f0-9-]{36})\/([0-3])$/) || [];
+    if (!listing) return error('Photo not found.',404);
+    const row=this.sql.exec(`
+      SELECT p.jpeg FROM market_photos p JOIN market_listings l ON l.id=p.listing
+      WHERE p.listing=? AND p.position=? AND l.status IN (${marketVisible})
+    `,listing,Number(position)).toArray()[0];
+    if (!row) return error('Photo not found.',404);
+    return new Response(row.jpeg,{
+      headers:{'Content-Type':'image/jpeg','Cache-Control':'public, max-age=60','X-Content-Type-Options':'nosniff'}
+    });
+  }
+
+  marketBrowse(data) {
+    const clauses=[data.sold?"status='sold'":"status IN ('available','reserved')"];
+    const params=[];
+    const keyword=marketText(data.q,80).toLowerCase();
+    if (keyword) {
+      clauses.push("instr(lower(title || ' ' || locality || ' ' || description), ?) > 0");
+      params.push(keyword);
+    }
+    if (marketCategories.includes(data.category)) {
+      clauses.push('category=?');
+      params.push(data.category);
+    }
+    const sorts={newest:'created DESC,id DESC',low:'price ASC,created DESC,id DESC',high:'price DESC,created DESC,id DESC'};
+    const sort=Object.hasOwn(sorts,data.sort)?sorts[data.sort]:sorts.newest;
+    const offset=Number.isSafeInteger(data.offset) && data.offset>=0 && data.offset<=240?data.offset:0;
+    const rows=this.sql.exec(`
+      SELECT id,title,category,condition,price,locality,status,photoCount,created,updated FROM market_listings
+      WHERE ${clauses.join(' AND ')} ORDER BY ${sort} LIMIT 25 OFFSET ?
+    `,...params,offset).toArray();
+    return json({items:rows.slice(0,24),next:rows.length>24 && offset<240?offset+24:null});
+  }
+
+  marketPhotos(photos) {
+    if (!Array.isArray(photos) || photos.length>4) return null;
+    const jpeg=[];
+    for (const photo of photos) {
+      if (typeof photo!=='string' || photo.length>190000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(photo)) return null;
+      try {
+        const bytes=Uint8Array.from(atob(photo),char=>char.charCodeAt(0));
+        if (bytes[0]!==255 || bytes[1]!==216 || bytes[2]!==255 ||
+            bytes.at(-2)!==255 || bytes.at(-1)!==217) return null;
+        jpeg.push(bytes.buffer);
+      } catch {
+        return null;
+      }
+    }
+    return jpeg;
+  }
+
+  saveMarketListing(data,owner) {
+    const title=marketText(data.title,85);
+    const description=marketText(data.description,1200);
+    const locality=marketText(data.locality,65);
+    const seller=marketText(data.seller,40);
+    if (title.length<4 || description.length<10 || locality.length<2 || seller.length<2 ||
+        !marketCategories.includes(data.category) || !marketConditions.includes(data.condition) ||
+        !Number.isSafeInteger(data.price) || data.price<0 || data.price>100000000 ||
+        /https?:\/\/|www\.|(?:\+91[ -]?)?[6-9]\d{9}\b/i.test([title,description,locality,seller].join(' '))) {
+      return error('Check the listing details. Leave out phone numbers and links.');
+    }
+    const now=Date.now();
+    const photos=data.photos===undefined && data.action==='edit'?undefined:this.marketPhotos(data.photos);
+    if (photos===null) return error('Choose up to four supported photos.');
+    if (data.action==='edit') {
+      if (!marketId(data.id) || !Number.isSafeInteger(data.revision)) return error('Invalid listing.');
+      return this.storage.transactionSync(()=>{
+        const edited=this.sql.exec(`
+          UPDATE market_listings SET title=?,description=?,category=?,condition=?,price=?,locality=?,seller=?,
+            status='pending',updated=?,revision=revision+1,photoCount=coalesce(?,photoCount)
+          WHERE id=? AND owner=? AND revision=? AND status IN ('pending','available','reserved') RETURNING id
+        `,title,description,data.category,data.condition,data.price,locality,seller,now,photos?.length??null,
+          data.id,owner,data.revision).toArray();
+        if (!edited.length) return error('This listing changed. Refresh your listings.',409);
+        if (photos) {
+          this.sql.exec('DELETE FROM market_photos WHERE listing=?',data.id);
+          photos.forEach((jpeg,position)=>this.sql.exec('INSERT INTO market_photos VALUES (?,?,?)',data.id,position,jpeg));
+        }
+        return json({id:data.id,status:'pending'});
+      });
+    }
+    if (!marketId(data.id)) return error('Invalid listing.');
+    const existing=this.sql.exec('SELECT id,status FROM market_listings WHERE id=? AND owner=?',data.id,owner).toArray()[0];
+    if (existing) return json(existing);
+    const recent=this.sql.exec(`
+      SELECT count(*) AS hits FROM market_listings WHERE owner=? AND created>?
+    `,owner,now-86400000).one().hits;
+    if (recent>=8) return error('Please wait before posting more listings.',429);
+    this.storage.transactionSync(()=>{
+      this.sql.exec(`
+        INSERT INTO market_listings
+          (id,owner,title,description,category,condition,price,locality,seller,status,photoCount,created,updated)
+        VALUES (?,?,?,?,?,?,?,?,?,'pending',?,?,?)
+      `,data.id,owner,title,description,data.category,data.condition,data.price,locality,seller,photos.length,now,now);
+      photos.forEach((jpeg,position)=>this.sql.exec('INSERT INTO market_photos VALUES (?,?,?)',data.id,position,jpeg));
+    });
+    return json({id:data.id,status:'pending'},201);
+  }
+
+  marketAdmin(data) {
+    if (data.action==='admin-list') {
+      return json({items:this.sql.exec(`
+        SELECT l.id,l.title,l.description,l.seller,l.price,l.locality,l.status,l.photoCount,l.created,
+          (SELECT count(*) FROM market_reports WHERE listing=l.id) AS reports,
+          (SELECT group_concat(DISTINCT reason) FROM market_reports WHERE listing=l.id) AS reasons
+        FROM market_listings l WHERE l.status='pending' OR EXISTS (SELECT 1 FROM market_reports WHERE listing=l.id)
+        ORDER BY l.updated DESC LIMIT 60
+      `).toArray()});
+    }
+    if (!marketId(data.id) || !['approve','remove','dismiss'].includes(data.decision)) return error('Invalid moderation action.');
+    const existing=this.sql.exec('SELECT status FROM market_listings WHERE id=?',data.id).toArray()[0];
+    if (!existing) return error('Listing not found.',404);
+    if (data.decision==='approve' && existing.status!=='pending') return error('This listing is no longer pending.',409);
+    this.storage.transactionSync(()=>{
+      if (data.decision!=='dismiss') {
+        this.sql.exec('UPDATE market_listings SET status=?,updated=?,revision=revision+1 WHERE id=?',
+          data.decision==='approve'?'available':'removed',Date.now(),data.id);
+      }
+      this.sql.exec('DELETE FROM market_reports WHERE listing=?',data.id);
+    });
+    return json({saved:true});
+  }
+
+  marketMessage(data,owner) {
+    if (data.action==='inbox') {
+      return json({items:this.sql.exec(`
+        SELECT t.id,t.listing,l.title,t.updated,
+          CASE WHEN t.buyer=? THEN l.seller ELSE t.buyerName END AS contact
+        FROM market_threads t JOIN market_listings l ON l.id=t.listing
+        WHERE t.buyer=? OR l.owner=? ORDER BY t.updated DESC LIMIT 80
+      `,owner,owner,owner).toArray()});
+    }
+    if (data.action==='conversation' || data.action==='reply') {
+      if (!marketId(data.thread)) return error('Conversation not found.',404);
+      const thread=this.sql.exec(`
+        SELECT t.id,t.listing,l.title,l.status,CASE WHEN t.buyer=? THEN 'buyer' ELSE 'seller' END AS side
+        FROM market_threads t JOIN market_listings l ON l.id=t.listing
+        WHERE t.id=? AND (t.buyer=? OR l.owner=?)
+      `,owner,data.thread,owner,owner).toArray()[0];
+      if (!thread) return error('Conversation not found.',404);
+      if (data.action==='conversation') {
+        const messages=this.sql.exec(`
+          SELECT side,body,created FROM market_messages WHERE thread=? ORDER BY id DESC LIMIT 100
+        `,thread.id).toArray().reverse();
+        return json({thread,messages});
+      }
+      if (thread.status==='removed') return error('Messaging is closed for this listing.',409);
+      return this.addMarketMessage(thread.id,thread.side,data.body,owner);
+    }
+    if (data.action==='contact') {
+      const buyerName=marketText(data.name,40);
+      const body=marketText(data.body,700);
+      if (buyerName.length<2 || !marketId(data.listing) || !body) return error('Enter your name and a message.');
+      const listing=this.sql.exec(`
+        SELECT owner FROM market_listings WHERE id=? AND status IN ('available','reserved')
+      `,data.listing).toArray()[0];
+      if (!listing || listing.owner===owner) return error('You cannot contact the seller for this listing.');
+      const thread=this.sql.exec('SELECT id FROM market_threads WHERE listing=? AND buyer=?',data.listing,owner).toArray()[0];
+      if (thread) return this.addMarketMessage(thread.id,'buyer',body,owner);
+      const id=crypto.randomUUID();
+      return this.storage.transactionSync(()=>{
+        const count=this.sql.exec('SELECT count(*) AS hits FROM market_threads WHERE buyer=?',owner).one().hits;
+        if (count>=100) return error('You have reached the conversation limit.',429);
+        const result=this.addMarketMessage(id,'buyer',body,owner,()=>{
+          this.sql.exec('INSERT INTO market_threads VALUES (?,?,?,?,?)',id,data.listing,owner,buyerName,Date.now());
+        });
+        return result;
+      });
+    }
+    return error('Unknown marketplace action.');
+  }
+
+  addMarketMessage(thread,side,value,owner,initializeThread) {
+    const body=marketText(value,700);
+    if (!body) return error('Enter a message of up to 700 characters.');
+    const now=Date.now();
+    this.sql.exec('DELETE FROM limits WHERE started<?',now-60000);
+    const rate=this.sql.exec(`
+      INSERT INTO limits VALUES(?,?,1) ON CONFLICT(visitor) DO UPDATE SET count=count+1 RETURNING count
+    `,'market-chat:'+owner,now).one().count;
+    if (rate>12) return error('Please wait before sending another message.',429);
+    initializeThread?.();
+    this.sql.exec('INSERT INTO market_messages(thread,side,body,created) VALUES (?,?,?,?)',thread,side,body,now);
+    this.sql.exec('UPDATE market_threads SET updated=? WHERE id=?',now,thread);
+    return json({saved:true,thread});
+  }
+
+  async marketRequest(request) {
+    this.setupMarket();
+    if (request.method==='GET') return this.marketPhoto(new URL(request.url).pathname);
+    const data=await readServicePayload(request,790000);
+    if (!data || typeof data!=='object') return error('Invalid marketplace request.');
+    if (data.action==='browse') return this.marketBrowse(data);
+    if (data.action==='saved') {
+      if (!Array.isArray(data.ids) || data.ids.length>40 || !data.ids.every(marketId)) return error('Invalid saved listings.');
+      if (!data.ids.length) return json({items:[]});
+      const rows=this.sql.exec(`
+        SELECT id,title,category,condition,price,locality,status,photoCount,created,updated
+        FROM market_listings WHERE status IN (${marketVisible}) AND id IN (${data.ids.map(()=>'?').join(',')})
+      `,...data.ids).toArray();
+      const byId=new Map(rows.map(row=>[row.id,row]));
+      return json({items:[...new Set(data.ids)].map(id=>byId.get(id)).filter(Boolean)});
+    }
+    if (data.action==='detail') {
+      if (!marketId(data.id)) return error('Listing not found.',404);
+      const item=this.sql.exec(`
+        SELECT id,title,description,category,condition,price,locality,seller,status,photoCount,created,updated
+        FROM market_listings WHERE id=? AND status IN (${marketVisible})
+      `,data.id).toArray()[0];
+      return item?json({item}):error('Listing not found.',404);
+    }
+    if (data.action==='admin-list' || data.action==='admin-review' || data.action==='admin-photo') {
+      if (!await this.adminAuthorized(data.adminKey)) return error('Incorrect admin key.',403);
+      if (data.action==='admin-photo') {
+        if (!marketId(data.id) || !Number.isInteger(data.position) || data.position<0 || data.position>3) return error('Invalid photo.');
+        const row=this.sql.exec('SELECT jpeg FROM market_photos WHERE listing=? AND position=?',data.id,data.position).toArray()[0];
+        return row?new Response(row.jpeg,{headers:{...headers,'Content-Type':'image/jpeg'}}):error('Photo not found.',404);
+      }
+      return this.marketAdmin(data);
+    }
+    if (!marketKey(data.key)) return error('Open Marketplace and try again.',403);
+    const owner=await trackingDigestOf(data.key);
+    if (data.action==='create' || data.action==='edit') return this.saveMarketListing(data,owner);
+    if (data.action==='mine') {
+      return json({items:this.sql.exec(`
+        SELECT id,title,description,category,condition,price,locality,seller,status,photoCount,revision
+        FROM market_listings WHERE owner=? AND status!='removed' ORDER BY updated DESC LIMIT 80
+      `,owner).toArray()});
+    }
+    if (data.action==='status') {
+      if (!marketId(data.id) || !Number.isSafeInteger(data.revision) ||
+          !['available','reserved','sold','removed'].includes(data.status)) return error('Invalid listing update.');
+      const updated=this.sql.exec(`
+        UPDATE market_listings SET status=?,updated=?,revision=revision+1
+        WHERE id=? AND owner=? AND revision=? AND status!='removed' AND (status!='pending' OR ?='removed')
+        RETURNING id
+      `,data.status,Date.now(),data.id,owner,data.revision,data.status).toArray();
+      return updated.length?json({saved:true}):error('This listing changed. Refresh your listings.',409);
+    }
+    if (data.action==='report') {
+      if (!marketId(data.id) || !['Misleading listing','Prohibited item','Spam','Other concern'].includes(data.reason)) return error('Choose a report reason.');
+      this.sql.exec(`
+        INSERT OR IGNORE INTO market_reports(listing,reporter,reason,created)
+        SELECT id,?,?,? FROM market_listings WHERE id=? AND status IN (${marketVisible})
+      `,owner,data.reason,Date.now(),data.id);
+      return json({saved:true});
+    }
+    return this.marketMessage(data,owner);
+  }
+
   async fetch(request) {
+    if (new URL(request.url).pathname.startsWith(marketPath)) return this.marketRequest(request);
     if (new URL(request.url).pathname===servicePath) return this.serviceRequest(request);
     const day=Math.floor((Date.now()+19800000)/86400000); // IST
     if(new URL(request.url).pathname==='/visit'){
