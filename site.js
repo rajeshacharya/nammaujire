@@ -445,6 +445,20 @@ function board(limit=100) {
 const newsPanel = '<div class="panel" id="news">Loading headlines…</div>';
 const questions = '<div id="questions">Loading questions…</div>';
 const explore = '<div class="row"><h2>Explore Ujire</h2><a href="/locations/">All places →</a></div>';
+const socialProfiles = [
+  {name:'Facebook', style:'facebook', url:'https://www.facebook.com/nammellaraujire'},
+  {name:'Instagram', style:'instagram', url:'https://www.instagram.com/namma.ujire/'}
+];
+
+function socialLinks() {
+  return `<div class="social-links" role="group" aria-label="Namma Ujire social media">
+    ${socialProfiles.map(({name, style, url}) => `<a class="social-link social-link--${style}" href="${url}"
+      target="_blank" rel="noopener noreferrer" aria-label="${name} (opens in a new tab)">
+      <span class="social-mark" aria-hidden="true"></span><span>${name}</span><span class="social-arrow" aria-hidden="true">↗</span>
+    </a>`).join('')}
+  </div>`;
+}
+
 function home() {
   return `<div class="hero">
     <div class="town-scene" aria-hidden="true">
@@ -469,6 +483,10 @@ function home() {
     </div>
   </div>
   ${shortcuts()}
+  <section class="social-strip" aria-labelledby="follow-title">
+    <h2 id="follow-title">Follow Namma Ujire</h2>
+    ${socialLinks()}
+  </section>
   <section class="discover">
     <div class="row">${explore}
       <div class="gallery-controls"><button aria-label="Previous place">${icon('next')}</button><button aria-label="Next place">${icon('next')}</button></div>

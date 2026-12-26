@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#16294b">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/seal-32.png">
 <link rel="apple-touch-icon" href="/images/seal-180.png">
-<link rel="stylesheet" href="/site.css?v=temple2">
-<script src="/site.js?v=privacy2" defer></script>
+<link rel="stylesheet" href="/site.css?v=social1">
+<script src="/site.js?v=social1" defer></script>
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
@@ -18,5 +18,5 @@
 <a class="button" href="/community/#ask"><span aria-hidden="true">＋</span> Ask a question</a>
 </div></header>
 {{MAIN}}
-<footer class="wrap"><a href="/" class="brand"><img class="brand-logo" src="/images/seal-180.png" alt="">Namma Ujire</a><a href="/contacts/">Emergency numbers</a><a href="/community/">Community</a><a href="/daily/">Local news</a></footer>
+<footer class="wrap"><a href="/" class="brand"><img class="brand-logo" src="/images/seal-180.png" alt="">Namma Ujire</a><a href="/contacts/">Emergency numbers</a><a href="/community/">Community</a><a href="/daily/">Local news</a>{{SOCIAL}}</footer>
 </body></html>

@@ -9,11 +9,11 @@ const paths = new Set();
 const main = {}, newsBox = {};
 // Share the browser's card and guide renderers without network requests.
 const render = vm.runInNewContext(read('site.js').split('start().catch')[0]+
-  '\n({escapeText,types,inCategory,directoryHeading,home,placeCards,showPlace,calls,contacts,services,serviceCards,renderNews,search})',{
+  '\n({escapeText,types,inCategory,directoryHeading,home,socialLinks,placeCards,showPlace,calls,contacts,services,serviceCards,renderNews,search})',{
   location:new URL(base), URLSearchParams,
   document:{addEventListener(){},querySelector(selector){return ({main,'#news':newsBox})[selector]}}
 });
-const {escapeText:esc,types,inCategory,directoryHeading,home,placeCards,showPlace,calls,contacts,services,serviceCards,renderNews,search}=render;
+const {escapeText:esc,types,inCategory,directoryHeading,home,socialLinks,placeCards,showPlace,calls,contacts,services,serviceCards,renderNews,search}=render;
 function page(path,title,description,body,id) {
   if(paths.has(path)) throw Error(path);
   const url=base+path, name='Namma Ujire';
@@ -37,9 +37,8 @@ function page(path,title,description,body,id) {
   const root='.'+path;
   fs.mkdirSync(root,{recursive:true});
   const content='<main class="wrap'+(path==='/'?' home':'')+'" id="main"'+(id?' data-page-id="'+id+'"':'')+'>'+body+'</main>';
-  const template=['/','/community/','/ask/','/daily/'].includes(path)
-    ? layout : layout.replace('/site.css?v=temple2','/site.css?v=guide1');
-  fs.writeFileSync(root+'index.html',template.replace('{{HEAD}}',()=>head.join('\n')).replace('{{MAIN}}',()=>content));
+  fs.writeFileSync(root+'index.html',layout.replace('{{HEAD}}',()=>head.join('\n'))
+    .replace('{{MAIN}}',()=>content).replace('{{SOCIAL}}',socialLinks));
 }
 const stories=JSON.parse(read('news.json'));
 renderNews(stories,4);
