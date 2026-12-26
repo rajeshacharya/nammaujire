@@ -88,12 +88,12 @@ if(location.protocol!=='https:') {
     load(0);
   };
   function switchTab(tab){
-    const sections={moderate:'moderation',plumbing:'service-queue',traffic:'analytics'};
+    const sections={moderate:'moderation','service-requests':'service-queue',traffic:'analytics'};
     for (const [button,section] of Object.entries(sections)) {
       $(section).hidden=button!==tab;
       $(button).setAttribute('aria-pressed',String(button===tab));
     }
-    if (tab!=='plumbing') $('request-cards').replaceChildren();
+    if (tab!=='service-requests') $('request-cards').replaceChildren();
   }
   function resetRequestPages(){
     requestPages=[0];
@@ -103,7 +103,7 @@ if(location.protocol!=='https:') {
     const article=document.createElement('article');
     article.className='panel';
     const heading=document.createElement('h3');
-    heading.textContent='Request #'+item.id+' · '+item.locality;
+    heading.textContent='Request #'+item.id+' · '+(item.service ?? 'Plumber')+' · '+item.locality;
     const phone=document.createElement('a');
     phone.href='tel:'+item.phone;
     phone.textContent='Call '+item.phone;
@@ -141,11 +141,11 @@ if(location.protocol!=='https:') {
   }
   async function loadRequests(message=''){
     const current=++version;
-    switchTab('plumbing');
+    switchTab('service-requests');
     $('request-cards').replaceChildren();
     $('request-prev').disabled=true;
     $('request-next').disabled=true;
-    $('status').textContent='Loading plumbing requests…';
+    $('status').textContent='Loading service requests…';
     try {
       const data=await request('list',{status:$('request-filter').value,before:requestPages.at(-1)},'service-requests');
       if (current!==version) return;
@@ -153,10 +153,10 @@ if(location.protocol!=='https:') {
       $('request-prev').disabled=requestPages.length===1;
       $('request-next').disabled=!data.next;
       $('request-cards').replaceChildren(...data.items.map(requestCard));
-      $('status').textContent=message || (data.items.length?'':'No plumbing requests match this status.');
+      $('status').textContent=message || (data.items.length?'':'No service requests match this status.');
     } catch (error) {
       if (current===version) $('status').textContent=error.message==='Not found'
-        ? 'Plumbing requests will be available after the Cloudflare Worker is updated.' : error.message;
+        ? 'Service requests will be available after the Cloudflare Worker is updated.' : error.message;
     }
   }
   function clearStats(){
@@ -212,7 +212,7 @@ if(location.protocol!=='https:') {
   $('period').onchange=stats;
   $('updateStats').onclick=stats;
   $('moderate').onclick=()=>{switchTab('moderate');clearStats();load(offset);};
-  $('plumbing').onclick=resetRequestPages;
+  $('service-requests').onclick=resetRequestPages;
   $('request-filter').onchange=resetRequestPages;
   $('request-refresh').onclick=()=>loadRequests();
   $('request-prev').onclick=()=>{requestPages.pop();return loadRequests();};

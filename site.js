@@ -45,15 +45,20 @@ function search() {
 function calls(list) {
   return list.map(([title,number]) => `<a class="story row" href="tel:${number}">${title} <b>${number} ${icon("phone")}</b></a>`).join('');
 }
-function plumbingCard() {
-  return `<div class="panel tint plumbing-card">
-    <div><h2>Need a plumber?</h2><p>Send your mobile number and locality so we can help arrange service.</p></div>
-    <div class="plumbing-actions"><a class="button" href="/services/plumbing/">Request plumbing</a>
-    <a href="/services/plumbing/#track">Track a request</a></div>
+function serviceRequestIntro() {
+  return `<div class="panel tint service-request-intro">
+    <p>Choose a service below and send your mobile number and locality. The Namma Ujire team will follow up.</p>
+    <a href="/services/request/#track">Track a request →</a>
   </div>`;
 }
 function serviceCards(list) {
-  return list.map(name => `<div class="panel service"><h3>${name}</h3><a class="more" href="https://www.google.com/maps/search/?api=1&query=${encode(name+' near Ujire Karnataka')}">Find on Maps ↗</a><a href="/community/?topic=${encode(name)}#ask">Ask for a recommendation →</a></div>`).join('');
+  return list.map(name => `<div class="panel service">
+    <h3>${escapeText(name)}</h3>
+    <a class="button service-request-cta" href="/services/request/?service=${encode(name)}"
+      aria-label="Request service: ${escapeText(name)}">Request service</a>
+    <a class="more" href="https://www.google.com/maps/search/?api=1&query=${encode(name+' near Ujire Karnataka')}">Find on Maps ↗</a>
+    <a href="/community/?topic=${encode(name)}#ask">Ask for a recommendation →</a>
+  </div>`).join('');
 }
 async function json(url) {
   const response = await fetch(url,{signal:AbortSignal.timeout(9000)});
@@ -538,8 +543,8 @@ async function start() {
   } else if (area==='contacts') {
     main.innerHTML = '<h1>Emergency numbers</h1><p>Tap a number to open your phone dialler.</p><div class="panel">'+calls(contacts)+'</div>';
   } else if (area==='services') {
-    if (path==='/services/plumbing/') return;
-    main.innerHTML = '<h1>Local services</h1><p>Browse nearby businesses on Google Maps or ask neighbours for a recommendation.</p>'+plumbingCard()+'<div class="grid">'+serviceCards(services)+'</div>';
+    if (path==='/services/request/' || path==='/services/plumbing/') return;
+    main.innerHTML = '<h1>Local services</h1>'+serviceRequestIntro()+'<div class="grid">'+serviceCards(services)+'</div>';
   } else if (area==='locations') {
     if(!main.dataset.pageId) directory(await json(directoryUrl));
   } else if (area==='ask') {

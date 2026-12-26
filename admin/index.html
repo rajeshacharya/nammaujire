@@ -32,21 +32,21 @@ article button:hover{background:#fff1ea} .row{flex-wrap:wrap;gap:10px}#status{co
 #service-queue article button{background:#203b63;color:white;border-color:#203b63}
 #service-queue article button:disabled{opacity:.5;cursor:default}
 </style>
-<script src="admin.js?v=plumbing1" defer></script></head>
+<script src="admin.js?v=services2" defer></script></head>
 <body>
 <header><div class="wrap bar"><a class="brand" href="/"><img alt="" class="brand-logo" src="/images/seal-180.png">Namma Ujire</a><a href="/community/">Community</a></div></header>
 <main class="wrap">
 <form id="login" class="panel">
 <span class="source">Namma Ujire</span><h1>Site admin</h1>
-<p>Manage community posts, plumbing requests and visitor analytics.</p>
+<p>Manage community posts, service requests and visitor analytics.</p>
 <label>Admin key<input id="key" required type="password" autocomplete="off" minlength="24" maxlength="256"></label>
 <button>Sign in</button></form>
 <p role="status" id="status"></p>
 <div id="panel" hidden>
 <div class="row"><h1>Site admin</h1><button id="logout">Sign out</button></div>
-<div id="tabs"><button id="moderate" aria-pressed="true">Community posts</button><button id="plumbing" aria-pressed="false">Plumbing requests</button><button id="traffic" aria-pressed="false">Visitor analytics</button></div>
+<div id="tabs"><button id="moderate" aria-pressed="true">Community posts</button><button id="service-requests" aria-pressed="false">Service requests</button><button id="traffic" aria-pressed="false">Visitor analytics</button></div>
 <section id="service-queue" hidden>
-<h2>Plumbing requests</h2>
+<h2>Service requests</h2>
 <div class="row">
   <label>Status <select id="request-filter"><option>All</option><option>Pending</option><option>In progress</option><option>On hold</option><option>Completed</option></select></label>
   <button type="button" id="request-refresh">Refresh</button>

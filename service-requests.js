@@ -1,13 +1,17 @@
 'use strict';
 const endpoint = 'https://nammaujire-board.rajeshacharya65.workers.dev/service-requests';
 const get = id => document.getElementById(id);
-const requestForm = get('plumbing-request');
-const trackForm = get('plumbing-track');
+const requestForm = get('service-request');
+const trackForm = get('service-track');
 const sendButton = requestForm.querySelector('button');
 const checkButton = trackForm.querySelector('button');
-const requestMessage = get('plumbing-feedback');
+const requestMessage = get('service-feedback');
 const trackMessage = get('tracking-feedback');
-const codeInput = get('plumbing-code');
+const codeInput = get('service-code');
+const serviceInput = get('requested-service');
+const selectedService = new URLSearchParams(location.search).get('service') ||
+  (location.pathname.startsWith('/services/plumbing/')?'Plumber':'');
+if ([...serviceInput.options].some(option=>option.value===selectedService)) serviceInput.value=selectedService;
 const result = get('tracking-result');
 const format = new Intl.DateTimeFormat('en-IN', {
   dateStyle:'medium', timeStyle:'short', timeZone:'Asia/Kolkata'
@@ -28,6 +32,7 @@ async function call(payload) {
 function show(item, code) {
   codeInput.value = code;
   history.replaceState(history.state,'','#track='+code);
+  get('tracking-service').textContent = item.service;
   get('tracking-status').textContent = item.status;
   get('tracking-updated').textContent = 'Last updated '+format.format(item.updated)+' IST';
   result.hidden = false;
@@ -36,12 +41,13 @@ function show(item, code) {
 requestForm.addEventListener('submit', async event => {
   event.preventDefault();
   if (sendButton.disabled || checkButton.disabled) return;
-  const phone = get('plumbing-phone').value.trim();
-  const locality = get('plumbing-locality').value.trim();
-  if (!pending || pending.phone!==phone || pending.locality!==locality) {
+  const phone = get('service-phone').value.trim();
+  const locality = get('service-locality').value.trim();
+  const service=serviceInput.value;
+  if (!pending || pending.service!==service || pending.phone!==phone || pending.locality!==locality) {
     const code = Array.from(crypto.getRandomValues(new Uint8Array(16)),
       byte=>byte.toString(16).padStart(2,'0')).join('');
-    pending = {action:'create',code,phone,locality};
+    pending = {action:'create',code,service,phone,locality};
   }
   sendButton.disabled = true;
   requestMessage.textContent = 'Sending your request…';
@@ -49,6 +55,7 @@ requestForm.addEventListener('submit', async event => {
     show(await call(pending),pending.code);
     pending = null;
     requestForm.reset();
+    serviceInput.value=service;
     requestMessage.textContent = 'Request received. Save your tracking link.';
     trackMessage.textContent = '';
     get('track').scrollIntoView({block:'nearest'});
@@ -98,7 +105,7 @@ async function initialize() {
   try {
     const response = await fetch(endpoint,{credentials:'omit',signal:AbortSignal.timeout(8000)});
     const data = await response.json();
-    if (!response.ok || !data.available) throw Error();
+    if (!response.ok || !data.available || data.version!==2) throw Error();
     sendButton.disabled = false;
     checkButton.disabled = false;
     const savedCode = location.hash.match(/^#track=([a-f0-9]{32})$/)?.[1];
