@@ -29,10 +29,13 @@ article button:hover{background:#fff1ea} .row{flex-wrap:wrap;gap:10px}#status{co
 #service-queue form{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
 #service-queue select{padding:8px;max-width:100%}
 #request-cards{margin-top:18px}
+#service-queue .request-contact{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0}
+#service-queue .request-contact code{overflow-wrap:anywhere;user-select:all}
+#request-lookup{margin-top:12px}
 #service-queue article button{background:#203b63;color:white;border-color:#203b63}
 #service-queue article button:disabled{opacity:.5;cursor:default}
 </style>
-<script src="admin.js?v=services2" defer></script></head>
+<script src="admin.js?v=tracking-id1" defer></script></head>
 <body>
 <header><div class="wrap bar"><a class="brand" href="/"><img alt="" class="brand-logo" src="/images/seal-180.png">Namma Ujire</a><a href="/community/">Community</a></div></header>
 <main class="wrap">
@@ -47,6 +50,11 @@ article button:hover{background:#fff1ea} .row{flex-wrap:wrap;gap:10px}#status{co
 <div id="tabs"><button id="moderate" aria-pressed="true">Community posts</button><button id="service-requests" aria-pressed="false">Service requests</button><button id="traffic" aria-pressed="false">Visitor analytics</button></div>
 <section id="service-queue" hidden>
 <h2>Service requests</h2>
+<form id="request-lookup">
+  <label>Tracking ID <input id="request-code" type="search" autocomplete="off" spellcheck="false" maxlength="40"></label>
+  <button type="submit">Find request</button>
+  <button type="reset">Clear</button>
+</form>
 <div class="row">
   <label>Status <select id="request-filter"><option>All</option><option>Pending</option><option>In progress</option><option>On hold</option><option>Completed</option></select></label>
   <button type="button" id="request-refresh">Refresh</button>

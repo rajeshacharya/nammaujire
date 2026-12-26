@@ -377,6 +377,7 @@ footer .brand-logo{width:44px}
 .service-form label {overflow-wrap:anywhere;}
 .service-confirmation,#tracking-result {margin-top:20px;}
 .service-confirmation .service-nav {justify-content:flex-start; margin:0;}
+.booking-id code {display:block; overflow-wrap:anywhere; user-select:all;}
 .service-secondary {background:#fff; color:#182b4b; border:1px solid #cbbd9f;}
 .service-secondary:hover {background:#f9ebca;}
 .service-flow [role=status]:empty {display:none;}

@@ -6,6 +6,7 @@ if(location.protocol!=='https:') {
   const $=id=>document.getElementById(id);
   let key='',offset=0,timer,version=0;
   let requestPages=[0], nextRequestPage=null;
+  let requestCode='';
   const requestStatuses=['Pending','In progress','On hold','Completed'];
   function logout(message=''){
     clearTimeout(timer);
@@ -16,6 +17,8 @@ if(location.protocol!=='https:') {
     clearStats();
     switchTab('moderate');
     requestPages=[0];
+    requestCode='';
+    $('request-code').value='';
     $('request-filter').value='All';
     $('key').value='';
     $('panel').hidden=true;
@@ -107,6 +110,14 @@ if(location.protocol!=='https:') {
     const phone=document.createElement('a');
     phone.href='tel:'+item.phone;
     phone.textContent='Call '+item.phone;
+    const contact=document.createElement('div');
+    contact.className='request-contact';
+    const tracking=document.createElement('span');
+    tracking.append('Tracking ID ');
+    const code=document.createElement('code');
+    code.textContent=item.trackingId ?? 'Unavailable';
+    tracking.append(code);
+    contact.append(phone,tracking);
     const date=document.createElement('p');
     date.textContent='Received '+new Date(item.created).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})+' IST';
     const form=document.createElement('form');
@@ -121,7 +132,7 @@ if(location.protocol!=='https:') {
     button.disabled=true;
     select.onchange=()=>{button.disabled=select.value===item.status;};
     form.append(label,button);
-    article.append(heading,phone,date,form);
+    article.append(heading,contact,date,form);
     form.onsubmit=async event=>{
       event.preventDefault();
       const current=version;
@@ -147,8 +158,14 @@ if(location.protocol!=='https:') {
     $('request-next').disabled=true;
     $('status').textContent='Loading service requests…';
     try {
-      const data=await request('list',{status:$('request-filter').value,before:requestPages.at(-1)},'service-requests');
+      const data=await request('list',{
+        status:$('request-filter').value,before:requestPages.at(-1),code:requestCode
+      },'service-requests');
       if (current!==version) return;
+      if (requestCode && !data.trackingLookup) {
+        $('status').textContent='Tracking ID search is unavailable until the Worker is updated.';
+        return;
+      }
       nextRequestPage=data.next;
       $('request-prev').disabled=requestPages.length===1;
       $('request-next').disabled=!data.next;
@@ -213,6 +230,21 @@ if(location.protocol!=='https:') {
   $('updateStats').onclick=stats;
   $('moderate').onclick=()=>{switchTab('moderate');clearStats();load(offset);};
   $('service-requests').onclick=resetRequestPages;
+  $('request-lookup').onsubmit=event=>{
+    event.preventDefault();
+    const code=$('request-code').value.trim().toLowerCase().replace(/[\s-]/g,'');
+    if (!/^[a-f0-9]{32}$/.test(code)) {
+      $('status').textContent='Enter the tracking ID from the booking.';
+      return;
+    }
+    requestCode=code;
+    $('request-filter').value='All';
+    resetRequestPages();
+  };
+  $('request-lookup').onreset=()=>{
+    requestCode='';
+    resetRequestPages();
+  };
   $('request-filter').onchange=resetRequestPages;
   $('request-refresh').onclick=()=>loadRequests();
   $('request-prev').onclick=()=>{requestPages.pop();return loadRequests();};

@@ -86,6 +86,7 @@ async function booking(form) {
     try {
       const item=await call(pending);
       tracking.href=trackingLink(pending.code);
+      get('booking-tracking-id').textContent=pending.code;
       get('booking-summary').textContent=selectedService+' · '+item.status;
       pending=null;
       form.reset();

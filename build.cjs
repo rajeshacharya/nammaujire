@@ -70,6 +70,7 @@ const serviceRequestPage=`
     <section class="panel tint service-confirmation" id="booking-confirmation" hidden aria-labelledby="booking-received">
       <h2 id="booking-received" tabindex="-1">Request received</h2>
       <p id="booking-summary"></p>
+      <p class="booking-id"><strong>Tracking ID</strong> <code id="booking-tracking-id"></code></p>
       <p>Save your private tracking link to check for updates.</p>
       <div class="service-nav"><a class="button" id="booking-track" href="/services/track/">Track this request</a>
       <button type="button" class="service-secondary" id="booking-copy">Copy tracking link</button></div>
@@ -77,7 +78,7 @@ const serviceRequestPage=`
     </section>
   </div>
   <noscript>Enable JavaScript to send a booking request.</noscript>
-  <script type="module" src="/service-requests.js?v=4"></script>`;
+  <script type="module" src="/service-requests.js?v=5"></script>`;
 const trackingPage=`
   <div class="service-flow">
     <div class="service-nav"><a href="/services/">← All services</a></div>
@@ -99,7 +100,7 @@ const trackingPage=`
     </div>
   </div>
   <noscript>Enable JavaScript to check the status of a request.</noscript>
-  <script type="module" src="/service-requests.js?v=4"></script>`;
+  <script type="module" src="/service-requests.js?v=5"></script>`;
 const requestTitle='Book a service in Ujire | Namma Ujire';
 const requestDescription='Send a booking request for a local service in Ujire.';
 page('/services/request/',requestTitle,requestDescription,serviceRequestPage);
