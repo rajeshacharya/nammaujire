@@ -12,6 +12,10 @@ const error = (message, status=400) => json({error:message},status);
 
 const servicePath = '/service-requests';
 const requestStatuses = ['Pending','In progress','On hold','Completed'];
+const requestServices = new Set([
+  'Plumber','Electrician','Auto rickshaw','Barber','Pharmacy','Hospital',
+  'Bus stand','ATM','Mobile repair','Petrol pump','Restaurant','Grocery store'
+]);
 const digest = text=>crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
 
 async function readServicePayload(request) {
@@ -37,7 +41,9 @@ export default {
     const path=new URL(request.url).pathname;
     if (path===servicePath) {
       if (request.method==='OPTIONS') return new Response(null,{status:204,headers});
-      if (request.method==='GET') return json({available:typeof env.ADMIN_KEY==='string' && env.ADMIN_KEY.length>=24});
+      if (request.method==='GET') {
+        return json({version:2,available:typeof env.ADMIN_KEY==='string' && env.ADMIN_KEY.length>=24});
+      }
       if (request.method!=='POST') return error('Method not allowed',405);
       if (request.headers.get('Origin')!==origin) return error('Open the secure Namma Ujire site.',403);
       if (request.headers.get('Content-Type')?.split(';')[0]!=='application/json') return error('Expected JSON');
@@ -107,10 +113,15 @@ export class Community extends DurableObject {
         status TEXT NOT NULL DEFAULT 'Pending',
         created INTEGER NOT NULL,
         updated INTEGER NOT NULL,
-        revision INTEGER NOT NULL DEFAULT 1
+        revision INTEGER NOT NULL DEFAULT 1,
+        service TEXT NOT NULL DEFAULT 'Plumber'
       );
       CREATE INDEX IF NOT EXISTS service_requests_created ON service_requests(created);
     `);
+    const requestColumns=this.sql.exec('PRAGMA table_info(service_requests)').toArray();
+    if (!requestColumns.some(column=>column.name==='service')) {
+      this.sql.exec("ALTER TABLE service_requests ADD COLUMN service TEXT NOT NULL DEFAULT 'Plumber'");
+    }
     // Remove only the legacy address field values, preserving activity and vote records.
     const legacyActivity=this.sql.exec("SELECT name FROM sqlite_master WHERE type='table' AND name='activity'").toArray();
     if (legacyActivity.length) this.sql.exec('UPDATE activity SET ip=NULL WHERE ip IS NOT NULL');
@@ -163,7 +174,7 @@ export class Community extends DurableObject {
         const all=data.status==='All';
         if (!all && !requestStatuses.includes(data.status)) return error('Invalid status.');
         const rows=this.sql.exec(
-          'SELECT id, phone, locality, status, created, updated, revision FROM service_requests '+
+          'SELECT id, service, phone, locality, status, created, updated, revision FROM service_requests '+
           'WHERE (?=0 OR id<?) AND (?=1 OR status=?) ORDER BY id DESC LIMIT 26',
           before,before,all?1:0,data.status).toArray();
         const items=rows.slice(0,25);
@@ -186,13 +197,16 @@ export class Community extends DurableObject {
     const trackingDigest=Array.from(new Uint8Array(await digest(data.code)),
       byte=>byte.toString(16).padStart(2,'0')).join('');
     const track=()=>this.sql.exec(
-      'SELECT status, created, updated FROM service_requests WHERE tracking_digest=?',
+      'SELECT service, status, created, updated FROM service_requests WHERE tracking_digest=?',
       trackingDigest).toArray()[0];
     if (data.action==='track') {
       const item=track();
       return item?json({item}):error('Request not found. Check your tracking code.',404);
     }
 
+    // The original plumbing form did not send a service name.
+    const service=data.service ?? 'Plumber';
+    if (!requestServices.has(service)) return error('Choose a service from the list.');
     const phone=typeof data.phone==='string'?data.phone.trim().replace(/[ ()-]/g,''):'';
     const number=phone.replace(/^\+91(?=[0-9]{10}$)/,'');
     if (!/^[6-9][0-9]{9}$/.test(number)) return error('Enter a valid Indian mobile number.');
@@ -205,8 +219,8 @@ export class Community extends DurableObject {
     const now=Date.now();
     const {count}=this.sql.exec('SELECT count(*) AS count FROM service_requests WHERE created>?',now-60000).one();
     if (count>=25) return error('The request queue is busy. Please try again in a minute.',429);
-    this.sql.exec('INSERT INTO service_requests (tracking_digest,phone,locality,created,updated) VALUES (?,?,?,?,?)',
-      trackingDigest,'+91'+number,locality,now,now);
+    this.sql.exec('INSERT INTO service_requests (tracking_digest,service,phone,locality,created,updated) VALUES (?,?,?,?,?,?)',
+      trackingDigest,service,'+91'+number,locality,now,now);
     return json({item:track()},201);
   }
 
