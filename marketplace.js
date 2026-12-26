@@ -11,6 +11,17 @@ const savedStorage='ujire-market-saved-v1';
 let renderVersion=0;
 let enabled=null;
 let filters={q:'',category:'',sort:'newest',sold:false,offset:0};
+let unreadSupported=false;
+let unreadVersion=0;
+let lastUnreadCheck=0;
+let unreadState=null;
+let noticeTimer;
+let pendingRead;
+let readsInFlight=0;
+const unreadBadge=document.querySelector('#market-unread');
+const inboxLink=document.querySelector('#market-inbox-link');
+const notice=document.querySelector('#market-notice');
+const noticeText=document.querySelector('#market-notice-text');
 
 function element(tag,attrs={},...children) {
   const node=document.createElement(tag);
@@ -43,9 +54,15 @@ function empty(title,description,...actions) {
 function say(message='') {
   feedback.textContent=message;
 }
+function savedIdentity() {
+  try {
+    const key=localStorage.getItem(keyStorage);
+    return /^[a-f0-9]{64}$/.test(key || '')?key:null;
+  } catch {return null;}
+}
 function identity() {
-  let key=localStorage.getItem(keyStorage);
-  if (!/^[a-f0-9]{64}$/.test(key || '')) {
+  let key=savedIdentity();
+  if (!key) {
     key=Array.from(crypto.getRandomValues(new Uint8Array(32)),byte=>byte.toString(16).padStart(2,'0')).join('');
     localStorage.setItem(keyStorage,key);
   }
@@ -61,6 +78,64 @@ async function api(action,data={},privateAction=false) {
   const result=await response.json().catch(()=>null);
   if (!response.ok || !result) throw Error(result?.error || 'Marketplace is temporarily unavailable.');
   return result;
+}
+function unreadLabel(count) {
+  return count===1?'1 unread message':count+' unread messages';
+}
+function hideNotice() {
+  clearTimeout(noticeTimer);
+  notice.hidden=true;
+  noticeText.textContent='';
+}
+function updateUnread(state,notify=false) {
+  if (!Number.isSafeInteger(state?.count) || state.count<0) return;
+  const previous=unreadState;
+  unreadState=state;
+  unreadBadge.hidden=state.count===0;
+  unreadBadge.textContent=state.count>99?'99+':String(state.count);
+  inboxLink.setAttribute('aria-label',state.count?'Messages, '+unreadLabel(state.count):'Messages');
+  if (!state.count) hideNotice();
+  else if (notify && state.latest>(previous?.latest ?? 0)) {
+    hideNotice();
+    notice.hidden=false;
+    noticeText.textContent='You have '+unreadLabel(state.count)+'.';
+    noticeTimer=setTimeout(hideNotice,10000);
+  }
+  if (location.hash==='#messages' && previous && previous.count!==state.count &&
+      !content.contains(document.activeElement)) render();
+}
+async function refreshUnread() {
+  if (!enabled || !unreadSupported || document.hidden || readsInFlight || Date.now()-lastUnreadCheck<1500) return;
+  const key=savedIdentity();
+  if (!key) return;
+  lastUnreadCheck=Date.now();
+  const version=++unreadVersion;
+  try {
+    const state=await api('unread',{key});
+    if (version===unreadVersion && key===savedIdentity() && !document.hidden) updateUnread(state,true);
+  } catch {}
+}
+async function markVisibleConversationRead() {
+  if (document.hidden || !pendingRead || pendingRead.view!==renderVersion) return;
+  const read=pendingRead;
+  pendingRead=null;
+  const version=++unreadVersion;
+  readsInFlight++;
+  try {
+    const state=await api('read',{thread:read.thread,through:read.through,key:read.key});
+    if (version===unreadVersion && read.key===savedIdentity()) updateUnread(state,true);
+  } catch {}
+  finally {
+    readsInFlight--;
+    if (version!==unreadVersion && !readsInFlight) refreshUnread();
+  }
+}
+function resetUnread() {
+  ++unreadVersion;
+  lastUnreadCheck=0;
+  pendingRead=null;
+  updateUnread({count:0,latest:0});
+  unreadState=null;
 }
 function savedIds() {
   try {
@@ -307,7 +382,9 @@ function recoveryBox() {
     if (!/^[a-f0-9]{64}$/.test(value)) throw Error('Enter the complete recovery code.');
     if (localStorage.getItem(keyStorage)!==value && !confirm('Switch marketplace access to this recovery code? Save your current code first if you use it.')) return;
     localStorage.setItem(keyStorage,value);
+    resetUnread();
     await render();
+    refreshUnread();
   });
   return element('details',{class:'panel market-recovery'},element('summary',{},'Marketplace access and recovery'),
     element('p',{},'Keep your code private. It lets you access your listings and messages on another device.'),reveal,output,restore);
@@ -345,7 +422,14 @@ async function inbox(current) {
   const {items}=await api('inbox',{},true);
   if (current!==renderVersion) return;
   content.replaceChildren(
-    ...(items.length?items.map(item=>link(item.title+' · '+item.contact,'#message/'+item.id,'panel market-inbox-row'))
+    ...(items.length?items.map(item=>{
+      const row=link(item.title+' · '+item.contact,'#message/'+item.id,'panel market-inbox-row');
+      if (item.unread>0) {
+        row.dataset.unread='true';
+        row.append(element('span',{class:'market-unread'},unreadLabel(item.unread)));
+      }
+      return row;
+    })
       :[empty('No messages yet','When you contact a seller or a buyer contacts you, the conversation will appear here.')]),
     recoveryBox());
 }
@@ -371,6 +455,13 @@ async function conversation(id,current) {
   } else panel.append(element('p',{},'This listing was removed. The conversation is closed.'));
   content.replaceChildren(panel);
   log.scrollTop=log.scrollHeight;
+  if (unreadSupported && messages.length) {
+    const through=messages.at(-1).id;
+    if (Number.isSafeInteger(through)) {
+      pendingRead={view:current,thread:id,through,key:savedIdentity()};
+      markVisibleConversationRead();
+    }
+  }
 }
 
 async function render(focusSell=false) {
@@ -427,8 +518,27 @@ async function checkAvailability() {
     const response=await fetch(endpoint,{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(8000)});
     const info=await response.json();
     enabled=response.ok && info.available && info.version===1;
+    unreadSupported=enabled && info.unreadMessages===true;
   } catch {enabled=false;}
   render();
+  refreshUnread();
 }
 window.addEventListener('hashchange',()=>render(location.hash==='#sell'));
+document.querySelector('#market-notice-close').addEventListener('click',hideNotice);
+notice.querySelector('a').addEventListener('click',hideNotice);
+function syncVisibleMessages() {
+  if (document.hidden) return;
+  if (pendingRead?.view===renderVersion) markVisibleConversationRead();
+  else refreshUnread();
+}
+document.addEventListener('visibilitychange',syncVisibleMessages);
+window.addEventListener('focus',syncVisibleMessages);
+window.addEventListener('storage',event=>{
+  if (event.key===keyStorage || event.key===null) {
+    resetUnread();
+    render();
+    refreshUnread();
+  }
+});
+setInterval(syncVisibleMessages,60000);
 checkAvailability();
