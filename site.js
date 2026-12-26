@@ -7,7 +7,10 @@ const params = new URLSearchParams(location.search);
 const repo = 'rajeshacharya/nammaujire';
 const query = (params.get('q') || '').trim();
 const contacts = [['Emergency • Police', '112'], ['Ambulance', '108'], ['Fire brigade', '101'], ['Women’s helpline', '1091'], ['Child helpline', '1098']];
-const services = ['Plumber','Electrician','Auto rickshaw','Barber','Pharmacy','Hospital','Bus stand','ATM','Mobile repair','Petrol pump','Restaurant','Grocery store'];
+const services = [
+  'Plumber','Electrician','Auto Rickshaw','Barber','Aluminium Cupboards & Fabrication',
+  'Plywood Cupboards & Carpentry','Inverter and Battery Service','AC Service','Appliance Repair'
+];
 const escapeText = value => String(value ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const date = value => new Date(value).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'});
 const matches = text => !query || query.toLowerCase().split(/\s+/).some(word => text.toLowerCase().includes(word));

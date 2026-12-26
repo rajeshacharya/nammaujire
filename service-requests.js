@@ -36,25 +36,42 @@ async function call(payload) {
 async function ready() {
   const response=await fetch(endpoint,{credentials:'omit',signal:AbortSignal.timeout(8000)});
   const data=await response.json();
-  return response.ok && data.available && data.version===2;
+  return response.ok && data.available && data.version===2 ? data : null;
 }
 
 async function booking(form) {
   const button=form.querySelector('button');
   const feedback=get('service-feedback');
   const serviceInput=get('requested-service');
-  const selected=new URLSearchParams(location.search).get('service') ||
+  const selectedName=new URLSearchParams(location.search).get('service') ||
     (location.pathname.startsWith('/services/plumbing/')?'Plumber':'');
+  const selected=selectedName==='Auto rickshaw'?'Auto Rickshaw':selectedName;
   if ([...serviceInput.options].some(option=>option.value===selected)) serviceInput.value=selected;
   const confirmation=get('booking-confirmation');
   const tracking=get('booking-track');
   onCopy(get('booking-copy'),get('booking-copy-feedback'),()=>tracking.href);
   let pending;
+  let sending=false;
+  const previousCatalog=['Plumber','Electrician','Auto Rickshaw','Barber'];
+  const readiness=await ready().catch(()=>null);
+  const legacyBackend=readiness && !Array.isArray(readiness.services);
+  const availableServices=new Set(readiness?.services ?? (readiness?previousCatalog:[]));
+
+  function updateAvailability() {
+    const service=serviceInput.value;
+    button.disabled=sending || !availableServices.has(service);
+    if (!readiness) feedback.textContent='Online bookings are unavailable right now. Please try again later.';
+    else if (service && !availableServices.has(service)) feedback.textContent='Booking for this service is not open yet.';
+    else feedback.textContent='';
+  }
+  serviceInput.addEventListener('change',updateAvailability);
+  updateAvailability();
 
   form.addEventListener('submit',async event=>{
     event.preventDefault();
     if (button.disabled) return;
-    const service=serviceInput.value;
+    const selectedService=serviceInput.value;
+    const service=legacyBackend && selectedService==='Auto Rickshaw'?'Auto rickshaw':selectedService;
     const phone=get('service-phone').value.trim();
     const locality=get('service-locality').value.trim();
     if (!pending || pending.service!==service || pending.phone!==phone || pending.locality!==locality) {
@@ -62,12 +79,14 @@ async function booking(form) {
         byte=>byte.toString(16).padStart(2,'0')).join('');
       pending={action:'create',code,service,phone,locality};
     }
+    sending=true;
+    serviceInput.disabled=true;
     button.disabled=true;
     feedback.textContent='Sending your request…';
     try {
       const item=await call(pending);
       tracking.href=trackingLink(pending.code);
-      get('booking-summary').textContent=item.service+' · '+item.status;
+      get('booking-summary').textContent=selectedService+' · '+item.status;
       pending=null;
       form.reset();
       form.hidden=true;
@@ -77,12 +96,12 @@ async function booking(form) {
       feedback.textContent=error instanceof TypeError || error.name==='TimeoutError'
         ? 'We could not confirm your request. Retry with the same details.' : error.message;
     } finally {
-      button.disabled=false;
+      sending=false;
+      serviceInput.disabled=false;
+      button.disabled=!availableServices.has(serviceInput.value);
     }
   });
 
-  button.disabled=!await ready().catch(()=>false);
-  if (button.disabled) feedback.textContent='Online bookings are unavailable right now. Please try again later.';
 }
 
 async function tracking(form,savedCode) {
