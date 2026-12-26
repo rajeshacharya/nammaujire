@@ -398,72 +398,115 @@ async function linkOldAccess(recovery) {
 
 function signInForm() {
   const email=element('input',{type:'email',required:true,maxlength:254,autocomplete:'email',placeholder:'name@example.com'});
+  const firstName=element('input',{required:true,maxlength:40,autocomplete:'given-name'});
+  const password=element('input',{type:'password',required:true,maxlength:128,autocomplete:'current-password'});
   const code=element('input',{type:'text',required:true,inputmode:'numeric',autocomplete:'one-time-code',maxlength:6,pattern:'[0-9]{6}'});
-  const send=element('button',{type:'submit'},'Send one-time code');
-  const verify=element('button',{type:'submit'},'Verify and sign in');
+  const revoke=element('input',{type:'checkbox'});
+  const heading=element('h2',{},'Log in to Marketplace');
+  const intro=element('p',{},'Use your email and password to sell items or message a seller.');
+  const firstNameField=field('First name',firstName);
+  const codeField=field('One-time code',code);
+  const passwordField=field('Password',password);
+  const revokeField=element('label',{class:'market-checkbox'},revoke,' Log out of my other devices');
+  const action=element('button',{type:'submit'},'Log in');
   const note=element('p',{role:'status',class:'market-sell-feedback'});
-  const form=element('form',{class:'panel market-form'},
-    element('h2',{},'Sign in to Marketplace'),element('p',{},'Enter your email to get a six-digit sign-in code. Your email stays private.'),
-    field('Email address',email),send,note);
-  const codeStep=element('fieldset',{class:'market-sell-fields',hidden:true,disabled:true},
-    field('One-time code',code),verify,button('Change email',()=>{
-      challenge=null;
-      email.readOnly=false;
-      codeStep.hidden=true;
-      codeStep.disabled=true;
-      code.value='';
-      send.hidden=false;
-      resend.hidden=true;
-      report('');
-      email.focus();
-    }));
-  const resend=button('Resend code',()=>sendCode(resend));
-  resend.hidden=true;
-  form.append(codeStep,resend);
-  let challenge=null;
+  const change=button('Change email',()=>{challenge=null;code.value='';update();email.focus();});
+  const resend=button('Resend code',()=>sendCode());
+  const signup=button('Create an account',()=>setMode('signup'));
+  const reset=button('Forgot password?',()=>setMode('reset'));
+  const login=button('Back to log in',()=>setMode('login'));
+  const actions=element('div',{class:'market-actions market-auth-actions'},action,signup,reset,login,change,resend);
+  const form=element('form',{class:'panel market-form market-auth-form'},
+    heading,intro,firstNameField,field('Email address',email),codeField,passwordField,revokeField,actions,note);
+  let mode='login';
   let busy=false;
-  const report=message=>{note.textContent=message;};
+  let challenge=null;
 
-  async function sendCode(control) {
-    if (busy || !email.reportValidity()) return;
+  function visibility(wrapper,input,visible) {
+    wrapper.hidden=!visible;
+    input.disabled=!visible;
+  }
+  function update() {
+    const loggingIn=mode==='login';
+    heading.textContent=loggingIn?'Log in to Marketplace':mode==='signup'?'Create your Marketplace account':'Reset your password';
+    intro.textContent=loggingIn?'Use your email and password to sell items or message a seller.'
+      :mode==='signup'?'Verify your email once. Your first name will appear when you’re signed in.'
+        :'Verify your email to choose a new password.';
+    visibility(firstNameField,firstName,mode==='signup' && !challenge);
+    visibility(codeField,code,Boolean(challenge));
+    visibility(passwordField,password,loggingIn || Boolean(challenge));
+    visibility(revokeField,revoke,mode==='reset' && Boolean(challenge));
+    password.autocomplete=loggingIn?'current-password':'new-password';
+    password.minLength=loggingIn?1:12;
+    password.placeholder=loggingIn?'':'At least 12 characters';
+    email.readOnly=Boolean(challenge);
+    signup.hidden=!loggingIn;
+    reset.hidden=!loggingIn;
+    login.hidden=loggingIn;
+    change.hidden=!challenge;
+    resend.hidden=!challenge;
+    action.textContent=loggingIn?'Log in':!challenge?'Send email code':mode==='signup'?'Verify and create account':'Save new password';
+    for (const control of [action,signup,reset,login,change,resend]) control.disabled=busy;
+  }
+  function setMode(next,message='') {
+    mode=next;
+    challenge=null;
+    code.value='';
+    password.value='';
+    note.textContent=message;
+    update();
+    email.focus();
+  }
+  async function sendCode() {
+    if (busy || !email.reportValidity() || (mode==='signup' && !firstName.disabled && !firstName.reportValidity())) return;
     busy=true;
-    control.disabled=true;
-    report('Sending your code…');
+    update();
+    note.textContent='Sending your verification code…';
     try {
-      const response=await marketAuth('auth-send',{email:email.value});
+      const response=await marketAuth('auth-send',{mode,email:email.value,firstName:firstName.value});
       challenge=response.challenge;
-      email.readOnly=true;
-      codeStep.hidden=false;
-      codeStep.disabled=false;
-      send.hidden=true;
-      resend.hidden=false;
       code.value='';
-      report('Code sent. Check your inbox or spam folder.');
-      code.focus();
-    } catch(error) {report(error.message);}
-    finally {busy=false;control.disabled=false;}
+      note.textContent=mode==='signup'
+        ? 'Check your inbox or spam folder. Already registered? Go back to log in.'
+        : 'If the address has a Marketplace account, a code will arrive in your inbox.';
+    } catch(error) {note.textContent=error.message;}
+    finally {
+      busy=false;
+      update();
+      if (challenge) code.focus();
+    }
+  }
+  async function finish(account) {
+    const prior=oldAccessCode();
+    setMarketAccount(account);
+    if (/^[a-f0-9]{64}$/.test(prior)) {
+      try {await linkOldAccess(prior);} catch {}
+    }
+    location.hash=returnTo==='#sign-in'?'#mine':returnTo;
+    lastUnreadCheck=0;
+    refreshUnread();
   }
 
   form.addEventListener('submit',async event=>{
     event.preventDefault();
     if (busy) return;
-    if (!challenge) {await sendCode(send);return;}
+    if (mode!=='login' && !challenge) {await sendCode();return;}
     busy=true;
-    verify.disabled=true;
-    report('Checking your code…');
+    update();
+    note.textContent=mode==='login'?'Logging in…':'Checking your code…';
     try {
-      const account=await marketAuth('auth-verify',{email:email.value,challenge,code:code.value});
-      const prior=oldAccessCode();
-      setMarketAccount(account);
-      if (/^[a-f0-9]{64}$/.test(prior)) {
-        try {await linkOldAccess(prior);} catch {}
+      if (mode==='login') await finish(await marketAuth('auth-password',{email:email.value,password:password.value}));
+      else {
+        const result=await marketAuth('auth-verify',{
+          email:email.value,challenge,code:code.value,password:password.value,logoutOtherSessions:revoke.checked
+        });
+        if (result.reset) setMode('login','Password reset. Log in with your new password.');
+        else await finish(result);
       }
-      location.hash=returnTo==='#sign-in'?'#mine':returnTo;
-      lastUnreadCheck=0;
-      refreshUnread();
-    } catch(error) {report(error.message);}
-    finally {busy=false;verify.disabled=false;}
+    } catch(error) {note.textContent=error.message;}
+    finally {busy=false;update();}
   });
+  update();
   return form;
 }
 
@@ -569,7 +612,7 @@ async function render(focusSell=false) {
     say('');
     if (getMarketAccount()) location.hash=returnTo==='#sign-in'?'#mine':returnTo;
     else if (emailReady) content.replaceChildren(signInForm());
-    else content.replaceChildren(empty('Email sign-in is not available yet',
+    else content.replaceChildren(empty('Marketplace login is not available yet',
       'You can browse listings while sign-in is being set up.',link('Browse listings','#browse','button')));
     return;
   }
@@ -624,7 +667,7 @@ async function checkAvailability() {
     const info=await response.json();
     enabled=response.ok && info.available && info.version===1;
     unreadSupported=enabled && info.unreadMessages===true;
-    emailReady=enabled && info.emailSignIn===true;
+    emailReady=enabled && info.passwordSignIn===true;
   } catch {enabled=false;}
   render();
   refreshUnread();

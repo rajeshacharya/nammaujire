@@ -110,3 +110,7 @@
   .market-tabs a {font-size:12px;}
   .market-form-grid {grid-template-columns:1fr;}
 }
+
+.market-auth-form [hidden] {display:none;}
+.market-auth-form .market-checkbox {display:flex;align-items:center;gap:8px;}
+.market-auth-actions {margin-top:16px;}
