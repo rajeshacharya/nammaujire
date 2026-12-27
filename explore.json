@@ -501,28 +501,12 @@
     "image": "/images/places/36.webp"
   },
   {
-    "id": 37,
-    "name": "SDM College of Education",
-    "area": "Ujire",
-    "category": "education",
-    "description": "Teacher education college offering the B.Ed. programme.",
-    "map": "https://www.google.com/maps/search/?api=1&query=SDM+College+of+Education%2C+Ujire%2C+Belthangady%2C+Karnataka",
-    "source": "https://www.sdmesociety.in/institutions/",
-    "credit": [
-      "SDM Educational Society",
-      "Source preview",
-      "https://www.sdmesociety.in/sdm-b-ed-college-ujire/"
-    ],
-    "image": "/images/places/37.webp"
-  },
-  {
     "id": 38,
-    "name": "SDM Institute of Education",
+    "name": "SDM Primary School(2), Ujire",
     "area": "Ujire",
     "category": "education",
-    "description": "Teacher training institute also listed as SDM D.Ed. College.",
-    "map": "https://www.google.com/maps/search/?api=1&query=SDM+Institute+of+Education%2C+Ujire%2C+Belthangady%2C+Karnataka",
-    "source": "https://www.sdmesociety.in/institutions/",
+    "description": "An SDM primary school in Ujire.",
+    "map": "https://www.google.com/maps/search/?api=1&query=SDM+Primary+School%282%29%2C+Ujire%2C+Belthangady%2C+Karnataka",
     "credit": [
       "SDM Educational Society",
       "Source preview",
