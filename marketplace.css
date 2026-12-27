@@ -112,5 +112,5 @@
 }
 
 .market-auth-form [hidden] {display:none;}
-.market-auth-form .market-checkbox {display:flex;align-items:center;gap:8px;}
+.market-auth-form .market-checkbox:not([hidden]) {display:flex;align-items:center;gap:8px;}
 .market-auth-actions {margin-top:16px;}

@@ -406,7 +406,8 @@ function signInForm() {
   const intro=element('p',{},'Use your email and password to sell items or message a seller.');
   const firstNameField=field('First name',firstName);
   const codeField=field('One-time code',code);
-  const passwordField=field('Password',password);
+  const passwordLabel=element('span',{},'Password');
+  const passwordField=element('label',{},passwordLabel,password);
   const revokeField=element('label',{class:'market-checkbox'},revoke,' Log out of my other devices');
   const action=element('button',{type:'submit'},'Log in');
   const note=element('p',{role:'status',class:'market-sell-feedback'});
@@ -417,7 +418,7 @@ function signInForm() {
   const login=button('Back to log in',()=>setMode('login'));
   const actions=element('div',{class:'market-actions market-auth-actions'},action,signup,reset,login,change,resend);
   const form=element('form',{class:'panel market-form market-auth-form'},
-    heading,intro,firstNameField,field('Email address',email),codeField,passwordField,revokeField,actions,note);
+    heading,intro,firstNameField,field('Email address',email),passwordField,codeField,revokeField,actions,note);
   let mode='login';
   let busy=false;
   let challenge=null;
@@ -430,11 +431,12 @@ function signInForm() {
     const loggingIn=mode==='login';
     heading.textContent=loggingIn?'Log in to Marketplace':mode==='signup'?'Create your Marketplace account':'Reset your password';
     intro.textContent=loggingIn?'Use your email and password to sell items or message a seller.'
-      :mode==='signup'?'Verify your email once. Your first name will appear when you’re signed in.'
+      :mode==='signup'?'Choose a password and verify your email with a one-time code. Then use your email and password to log in.'
         :'Verify your email to choose a new password.';
     visibility(firstNameField,firstName,mode==='signup' && !challenge);
     visibility(codeField,code,Boolean(challenge));
-    visibility(passwordField,password,loggingIn || Boolean(challenge));
+    visibility(passwordField,password,loggingIn || mode==='signup' || Boolean(challenge));
+    passwordLabel.textContent=loggingIn?'Password':mode==='signup'?'Create password':'New password';
     visibility(revokeField,revoke,mode==='reset' && Boolean(challenge));
     password.autocomplete=loggingIn?'current-password':'new-password';
     password.minLength=loggingIn?1:12;
@@ -445,7 +447,7 @@ function signInForm() {
     login.hidden=loggingIn;
     change.hidden=!challenge;
     resend.hidden=!challenge;
-    action.textContent=loggingIn?'Log in':!challenge?'Send email code':mode==='signup'?'Verify and create account':'Save new password';
+    action.textContent=loggingIn?'Log in':!challenge?'Send verification code':mode==='signup'?'Verify and create account':'Save new password';
     for (const control of [action,signup,reset,login,change,resend]) control.disabled=busy;
   }
   function setMode(next,message='') {
