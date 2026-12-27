@@ -15,7 +15,7 @@
   display:flex;align-items:center;gap:6px;max-width:none;min-height:40px;
   padding:6px 4px;color:inherit;background:transparent;font:inherit;font-weight:650;
 }
-.header-account-name span {
+.header-account-name .header-account-label {
   max-width:clamp(60px,9vw,126px);overflow:hidden;text-overflow:ellipsis;
 }
 .header-account-name::after {
@@ -28,6 +28,7 @@
   padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--paper);
   color:var(--navy);box-shadow:0 8px 24px #10182429;
 }
+.header-profile-icon,.header-menu-username,.header-account-links .header-menu-logout {display:none;}
 .header-account-links a {display:block;padding:10px 12px;border-radius:6px;}
 .header-account-links a:hover,.header-account-links a:focus-visible {background:var(--surface-highlight,#fff0d9);}
 .header-account .header-logout {padding:9px 11px;min-height:40px;font-size:13px;white-space:nowrap;}
@@ -63,6 +64,25 @@
   .bar .brand {font-size:22px;}
   .bar .brand-logo {width:48px;}
   .header-actions {gap:7px;}
+}
+@media (max-width:760px) {
+  .header-account .header-logout {display:none;}
+  .header-account .header-account-name {min-width:44px;min-height:44px;padding:6px 8px;}
+  .header-account-name::after {display:none;}
+  .header-profile-icon {
+    display:block;position:relative;flex:0 0 22px;height:22px;
+    border:1.5px solid currentColor;border-radius:50%;
+  }
+  .header-profile-icon::before,.header-profile-icon::after {
+    content:"";position:absolute;left:50%;transform:translateX(-50%);border:1.5px solid currentColor;
+  }
+  .header-profile-icon::before {width:5px;height:5px;top:3px;border-radius:50%;}
+  .header-profile-icon::after {width:10px;height:5px;bottom:2px;border-radius:8px 8px 3px 3px;}
+  .header-menu-username {display:block;margin:0 5px;padding:8px 7px;border-bottom:1px solid var(--line);overflow-wrap:anywhere;}
+  .header-account-links .header-menu-logout {display:block;margin:4px 5px;width:calc(100% - 10px);min-height:44px;text-align:left;}
+}
+@media (max-width:370px) {
+  .header-account-name .header-account-label {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
 }
 @media (max-width:430px) {
   .header-actions {gap:7px;}

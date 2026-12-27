@@ -39,6 +39,9 @@ const usernameLink=document.querySelector('[data-market-username]');
 const logout=document.querySelector('[data-market-logout]');
 const message=document.querySelector('[data-market-account-message]');
 const username=document.createElement('span');
+const profileIcon=document.createElement('span');
+const menuUsername=document.createElement('strong');
+const menuLogout=document.createElement('button');
 const profileButton=document.createElement('button');
 const accountLinks=document.createElement('div');
 let verifiedToken;
@@ -52,11 +55,16 @@ if (header && usernameLink) {
   profileButton.className='header-account-name';
   profileButton.type='button';
   profileButton.setAttribute('aria-controls','header-account-links');
-  profileButton.append(username);
+  profileIcon.className='header-profile-icon';
+  profileIcon.setAttribute('aria-hidden','true');
+  username.className='header-account-label';
+  profileButton.append(profileIcon,username);
   usernameLink.replaceWith(profileButton);
 
   accountLinks.id='header-account-links';
   accountLinks.className='header-account-links';
+  menuUsername.className='header-menu-username';
+  accountLinks.append(menuUsername);
   for (const [label,href] of [
     ['My service requests','/services/track/'],
     ['My Marketplace listings','/marketplace/#mine'],
@@ -65,6 +73,13 @@ if (header && usernameLink) {
     link.href=href;
     link.textContent=label;
     accountLinks.append(link);
+  }
+  if (logout) {
+    menuLogout.className='header-menu-logout';
+    menuLogout.type='button';
+    menuLogout.textContent=logout.textContent;
+    menuLogout.addEventListener('click',()=>logout.click());
+    accountLinks.append(menuLogout);
   }
   profileButton.after(accountLinks);
   setAccountLinksOpen(false);
@@ -90,6 +105,7 @@ function showHeader(account) {
   if (!header) return;
   header.hidden=!account;
   username.textContent=account?.username ?? '';
+  menuUsername.textContent=username.textContent;
   profileButton.title=account?.username ?? '';
   if (!account) setAccountLinksOpen(false);
   document.documentElement.classList.toggle('market-signed-in',Boolean(account));
@@ -114,6 +130,7 @@ if (logout) logout.addEventListener('click',async ()=>{
   if (!account) return;
   setAccountLinksOpen(false);
   logout.disabled=true;
+  menuLogout.disabled=true;
   message.textContent='';
   try {
     await marketAuth('auth-logout',{session:account.token});
@@ -125,6 +142,7 @@ if (logout) logout.addEventListener('click',async ()=>{
     message.textContent='Could not log out. Please try again.';
   } finally {
     logout.disabled=false;
+    menuLogout.disabled=false;
   }
 });
 
