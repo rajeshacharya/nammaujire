@@ -64,7 +64,7 @@ export default {
       if (request.method==='GET' && path===marketPath) {
         return json({
           available:typeof env.ADMIN_KEY==='string' && env.ADMIN_KEY.length>=24,version:1,
-          unreadMessages:true,passwordSignIn:marketPasswordReady(env)
+          unreadMessages:true,passwordSignIn:marketPasswordReady(env),instantPublish:true
         });
       }
       const photo=request.method==='GET' && path.startsWith(marketPath+'/photo/');
@@ -475,9 +475,10 @@ export class Community extends DurableObject {
       return this.storage.transactionSync(()=>{
         const edited=this.sql.exec(`
           UPDATE market_listings SET title=?,description=?,category=?,condition=?,price=?,locality=?,seller=?,
-            status='pending',updated=?,revision=revision+1,photoCount=coalesce(?,photoCount)
+            status=CASE WHEN status='pending' THEN 'available' ELSE status END,
+            updated=?,revision=revision+1,photoCount=coalesce(?,photoCount)
           WHERE id=? AND id IN (SELECT id FROM market_owned_listings WHERE principal=?)
-            AND revision=? AND status IN ('pending','available','reserved') RETURNING id
+            AND revision=? AND status IN ('pending','available','reserved') RETURNING status
         `,title,description,data.category,data.condition,data.price,locality,seller,now,photos?.length??null,
           data.id,owner,data.revision).toArray();
         if (!edited.length) return error('This listing changed. Refresh your listings.',409);
@@ -485,7 +486,7 @@ export class Community extends DurableObject {
           this.sql.exec('DELETE FROM market_photos WHERE listing=?',data.id);
           photos.forEach((jpeg,position)=>this.sql.exec('INSERT INTO market_photos VALUES (?,?,?)',data.id,position,jpeg));
         }
-        return json({id:data.id,status:'pending'});
+        return json({id:data.id,status:edited[0].status});
       });
     }
     if (!marketId(data.id)) return error('Invalid listing.');
@@ -499,11 +500,11 @@ export class Community extends DurableObject {
       this.sql.exec(`
         INSERT INTO market_listings
           (id,owner,title,description,category,condition,price,locality,seller,status,photoCount,created,updated)
-        VALUES (?,?,?,?,?,?,?,?,?,'pending',?,?,?)
+        VALUES (?,?,?,?,?,?,?,?,?,'available',?,?,?)
       `,data.id,owner,title,description,data.category,data.condition,data.price,locality,seller,photos.length,now,now);
       photos.forEach((jpeg,position)=>this.sql.exec('INSERT INTO market_photos VALUES (?,?,?)',data.id,position,jpeg));
     });
-    return json({id:data.id,status:'pending'},201);
+    return json({id:data.id,status:'available'},201);
   }
 
   marketAdmin(data) {
@@ -682,7 +683,7 @@ export class Community extends DurableObject {
       const updated=this.sql.exec(`
         UPDATE market_listings SET status=?,updated=?,revision=revision+1
         WHERE id=? AND id IN (SELECT id FROM market_owned_listings WHERE principal=?)
-          AND revision=? AND status!='removed' AND (status!='pending' OR ?='removed')
+          AND revision=? AND status!='removed' AND (status!='pending' OR ? IN ('available','removed'))
         RETURNING id
       `,data.status,Date.now(),data.id,owner,data.revision,data.status).toArray();
       return updated.length?json({saved:true}):error('This listing changed. Refresh your listings.',409);
