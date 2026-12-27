@@ -8,6 +8,22 @@ const content=document.querySelector('#market-content');
 const feedback=document.querySelector('#market-feedback');
 const legacyStorage='ujire-market-key-v1';
 let returnTo='#mine';
+const signInParams=new URLSearchParams(location.search);
+const serviceReturn={
+  booking:'/services/request/',
+  requests:'/services/track/'
+}[signInParams.get('next')];
+
+function finishSignInNavigation() {
+  if (typeof serviceReturn==='string') {
+    const url=new URL(serviceReturn,location.origin);
+    const service=signInParams.get('service');
+    if (serviceReturn==='/services/request/' && service) url.searchParams.set('service',service);
+    location.replace(url.href);
+    return;
+  }
+  location.hash=returnTo==='#sign-in'?'#mine':returnTo;
+}
 const savedStorage='ujire-market-saved-v1';
 let renderVersion=0;
 let enabled=null;
@@ -429,8 +445,8 @@ function signInForm() {
   }
   function update() {
     const loggingIn=mode==='login';
-    heading.textContent=loggingIn?'Log in to Marketplace':mode==='signup'?'Create your Marketplace account':'Reset your password';
-    intro.textContent=loggingIn?'Use your email and password to sell items or message a seller.'
+    heading.textContent=loggingIn?(typeof serviceReturn==='string'?'Log in to Namma Ujire':'Log in to Marketplace'):mode==='signup'?(typeof serviceReturn==='string'?'Create your Namma Ujire account':'Create your Marketplace account'):'Reset your password';
+    intro.textContent=loggingIn?(typeof serviceReturn==='string'?'Use your email and password to book a service or track your requests.':'Use your email and password to sell items or message a seller.')
       :mode==='signup'?'Choose a password and verify your email with a one-time code. Then use your email and password to log in.'
         :'Verify your email to choose a new password.';
     visibility(firstNameField,firstName,mode==='signup' && !challenge);
@@ -484,7 +500,7 @@ function signInForm() {
     if (/^[a-f0-9]{64}$/.test(prior)) {
       try {await linkOldAccess(prior);} catch {}
     }
-    location.hash=returnTo==='#sign-in'?'#mine':returnTo;
+    finishSignInNavigation();
     lastUnreadCheck=0;
     refreshUnread();
   }
@@ -612,7 +628,7 @@ async function render(focusSell=false) {
   }
   if (view==='sign-in') {
     say('');
-    if (getMarketAccount()) location.hash=returnTo==='#sign-in'?'#mine':returnTo;
+    if (getMarketAccount()) finishSignInNavigation();
     else if (emailReady) content.replaceChildren(signInForm());
     else content.replaceChildren(empty('Marketplace login is not available yet',
       'You can browse listings while sign-in is being set up.',link('Browse listings','#browse','button')));

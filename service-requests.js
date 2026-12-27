@@ -1,4 +1,4 @@
-'use strict';
+import {getMarketAccount,setMarketAccount} from '/market-account.js?v=1';
 const endpoint = 'https://nammaujire-board.rajeshacharya65.workers.dev/service-requests';
 const get = id => document.getElementById(id);
 const trackingPath = '/services/track/';
@@ -29,8 +29,13 @@ async function call(payload) {
     body:JSON.stringify(payload)
   });
   const data = await response.json().catch(()=>null);
-  if (!response.ok || !data?.item) throw Error(data?.error || 'The request service is unavailable.');
-  return data.item;
+  if (!response.ok || !data) {
+    if (response.status===401 && payload.session && getMarketAccount()?.token===payload.session) {
+      setMarketAccount(null);
+    }
+    throw Error(data?.error || 'The request service is unavailable.');
+  }
+  return data;
 }
 
 async function ready() {
@@ -48,58 +53,72 @@ async function booking(form) {
   const selected=selectedName==='Auto rickshaw'?'Auto Rickshaw':selectedName;
   if ([...serviceInput.options].some(option=>option.value===selected)) serviceInput.value=selected;
   const confirmation=get('booking-confirmation');
-  const tracking=get('booking-track');
-  onCopy(get('booking-copy'),get('booking-copy-feedback'),()=>tracking.href);
+  const signIn=get('service-sign-in');
+  const login=get('service-login-link');
+  login.href='/marketplace/?'+new URLSearchParams({next:'booking',service:selected})+'#sign-in';
+  let session=getMarketAccount()?.token;
   let pending;
   let sending=false;
-  const previousCatalog=['Plumber','Electrician','Auto Rickshaw','Barber'];
   const readiness=await ready().catch(()=>null);
-  const legacyBackend=readiness && !Array.isArray(readiness.services);
-  const availableServices=new Set(readiness?.services ?? (readiness?previousCatalog:[]));
+  const availableServices=new Set(readiness?.services ?? []);
 
   function updateAvailability() {
     const service=serviceInput.value;
-    button.disabled=sending || !availableServices.has(service);
-    if (!readiness) feedback.textContent='Online bookings are unavailable right now. Please try again later.';
+    signIn.hidden=Boolean(session);
+    form.hidden=!session || !confirmation.hidden;
+    button.disabled=!session || sending || !readiness?.accountBookings || !availableServices.has(service);
+    if (!readiness?.accountBookings) feedback.textContent='Online bookings are unavailable right now. Please try again later.';
     else if (service && !availableServices.has(service)) feedback.textContent='Booking for this service is not open yet.';
     else feedback.textContent='';
   }
+  function syncAccount() {
+    const next=getMarketAccount()?.token;
+    if (next!==session) {
+      if (session) form.reset();
+      pending=null;
+      confirmation.hidden=true;
+      session=next;
+    }
+    updateAvailability();
+  }
+  window.addEventListener('market-account-change',syncAccount);
   serviceInput.addEventListener('change',updateAvailability);
-  updateAvailability();
+  syncAccount();
 
   form.addEventListener('submit',async event=>{
     event.preventDefault();
     if (button.disabled) return;
-    const selectedService=serviceInput.value;
-    const service=legacyBackend && selectedService==='Auto Rickshaw'?'Auto rickshaw':selectedService;
+    const service=serviceInput.value;
+    const bookingSession=session;
     const phone=get('service-phone').value.trim();
     const locality=get('service-locality').value.trim();
     if (!pending || pending.service!==service || pending.phone!==phone || pending.locality!==locality) {
       const code=Array.from(crypto.getRandomValues(new Uint8Array(16)),
         byte=>byte.toString(16).padStart(2,'0')).join('');
-      pending={action:'create',code,service,phone,locality};
+      pending={action:'create',code,service,phone,locality,session:bookingSession};
     }
     sending=true;
     serviceInput.disabled=true;
     button.disabled=true;
     feedback.textContent='Sending your request…';
     try {
-      const item=await call(pending);
-      tracking.href=trackingLink(pending.code);
-      get('booking-tracking-id').textContent=pending.code;
-      get('booking-summary').textContent=selectedService+' · '+item.status;
+      const request=pending;
+      const {item}=await call(request);
+      if (session!==bookingSession) return;
+      get('booking-tracking-id').textContent=request.code;
+      get('booking-summary').textContent=item.service+' · '+item.status;
       pending=null;
       form.reset();
       form.hidden=true;
       confirmation.hidden=false;
       get('booking-received').focus();
     } catch (error) {
-      feedback.textContent=error instanceof TypeError || error.name==='TimeoutError'
+      if (session===bookingSession) feedback.textContent=error instanceof TypeError || error.name==='TimeoutError'
         ? 'We could not confirm your request. Retry with the same details.' : error.message;
     } finally {
       sending=false;
       serviceInput.disabled=false;
-      button.disabled=!availableServices.has(serviceInput.value);
+      button.disabled=!session || !readiness?.accountBookings || !availableServices.has(serviceInput.value);
     }
   });
 
@@ -107,6 +126,8 @@ async function booking(form) {
 
 async function tracking(form,savedCode) {
   const input=get('service-code');
+  const claim=get('claim-request');
+  const requestAccount=await ready().catch(()=>null);
   const button=form.querySelector('button[type="submit"]');
   const another=get('track-another');
   const feedback=get('tracking-feedback');
@@ -117,7 +138,32 @@ async function tracking(form,savedCode) {
     input.readOnly=true;
     another.hidden=false;
   }
-  if (savedCode) lockCode(savedCode);
+  if (savedCode) {
+    get('earlier-request').open=true;
+    lockCode(savedCode);
+  }
+  window.addEventListener('market-account-change',()=>{
+    result.hidden=true;
+    feedback.textContent='';
+  });
+  claim.addEventListener('click',async ()=>{
+    const session=getMarketAccount()?.token;
+    if (!session || !codePattern.test(input.value)) return;
+    claim.disabled=true;
+    try {
+      await call({action:'claim',code:input.value,session});
+      if (session!==getMarketAccount()?.token) return;
+      await accountHistory.reload();
+      if (session===getMarketAccount()?.token) {
+        claim.hidden=true;
+        feedback.textContent='Booking added to your requests.';
+      }
+    } catch (error) {
+      if (session===getMarketAccount()?.token) feedback.textContent=error.message;
+    } finally {
+      claim.disabled=false;
+    }
+  });
   another.addEventListener('click',()=>{
     history.replaceState(history.state,'',trackingPath);
     input.readOnly=false;
@@ -140,8 +186,11 @@ async function tracking(form,savedCode) {
     const wasLocked=input.readOnly;
     input.readOnly=true;
     feedback.textContent='Checking status…';
+    const session=getMarketAccount()?.token;
     try {
-      const item=await call({action:'track',code});
+      const {item}=await call({action:'track',code,session});
+      if (session!==getMarketAccount()?.token) return;
+      claim.hidden=!session || !requestAccount?.accountBookings;
       lockCode(code);
       history.replaceState(history.state,'',trackingLink(code));
       get('tracking-service').textContent=item.service;
@@ -151,6 +200,7 @@ async function tracking(form,savedCode) {
       feedback.textContent='';
     } catch (error) {
       input.readOnly=wasLocked;
+      if (session!==getMarketAccount()?.token) return;
       feedback.textContent=error instanceof TypeError || error.name==='TimeoutError'
         ? 'Could not check the status. Please try again.' : error.message;
     } finally {
@@ -163,13 +213,83 @@ async function tracking(form,savedCode) {
     if (!button.disabled) check();
   });
 
-  button.disabled=!await ready().catch(()=>false);
+  button.disabled=!requestAccount;
   if (button.disabled) feedback.textContent='Status lookup is temporarily unavailable.';
   else if (savedCode) await check();
 }
 
+function requestHistory() {
+  const panel=get('request-account');
+  const feedback=get('request-account-feedback');
+  const list=get('request-account-list');
+  const login=get('tracking-login');
+  const more=get('request-more');
+  let generation=0;
+  let before=0;
+  let available;
+
+  function row(item) {
+    const card=document.createElement('article');
+    card.className='panel service-confirmation';
+    const title=document.createElement('h3');
+    title.textContent=item.service;
+    const status=document.createElement('strong');
+    status.className='service-status';
+    status.textContent=item.status;
+    const details=document.createElement('p');
+    details.textContent=item.locality+' · Updated '+format.format(item.updated)+' IST';
+    const tracking=document.createElement('code');
+    tracking.textContent=item.trackingId?'Tracking ID '+item.trackingId:'';
+    card.append(title,status,details,tracking);
+    return card;
+  }
+
+  async function load() {
+    const marker=++generation;
+    const session=getMarketAccount()?.token;
+    login.hidden=Boolean(session);
+    more.hidden=true;
+    feedback.textContent='';
+    if (!session) return;
+    if (!available) {
+      feedback.textContent='Account tracking is temporarily unavailable.';
+      return;
+    }
+    feedback.textContent='Loading your requests…';
+    try {
+      const {items,next}=await call({action:'mine',before,session});
+      if (marker!==generation || session!==getMarketAccount()?.token) return;
+      list.append(...items.map(row));
+      feedback.textContent=list.childElementCount?'':'You haven’t booked a service yet.';
+      before=next;
+      more.textContent='Load older requests';
+      more.hidden=next===null;
+    } catch (error) {
+      if (marker!==generation || session!==getMarketAccount()?.token) return;
+      feedback.textContent=error instanceof TypeError || error.name==='TimeoutError'
+        ? 'Could not load your requests.' : error.message;
+      more.textContent='Try again';
+      more.hidden=false;
+    }
+  }
+
+  async function reload() {
+    list.replaceChildren();
+    before=0;
+    await load();
+  }
+  more.addEventListener('click',load);
+  window.addEventListener('market-account-change',reload);
+  ready().then(value=>{available=value?.accountBookings;}).catch(()=>{}).finally(()=>{
+    panel.hidden=false;
+    reload();
+  });
+  return {reload};
+}
+
 const savedCode=location.hash.match(/^#track=([a-f0-9]{32})$/)?.[1];
 const bookingForm=get('service-request');
+const accountHistory=bookingForm?null:requestHistory();
 if (bookingForm) {
   if (savedCode || location.hash==='#track') location.replace(savedCode?trackingLink(savedCode):trackingPath);
   else booking(bookingForm);

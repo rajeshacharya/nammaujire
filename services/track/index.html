@@ -33,8 +33,16 @@
   <div class="service-flow">
     <div class="service-nav"><a href="/services/">← All services</a></div>
     <h1>Track a request</h1>
-    <p>Enter the tracking code from your booking, or open the private link you saved.</p>
-    <div class="panel">
+    <p>Sign in with your booking email to see your requests and their latest status.</p>
+    <section class="panel" id="request-account" hidden aria-labelledby="request-account-title">
+      <h2 id="request-account-title">My requests</h2>
+      <a class="button" id="tracking-login" href="/marketplace/?next=requests#sign-in" hidden>Log in or create an account</a>
+      <p id="request-account-feedback" role="status"></p>
+      <div id="request-account-list"></div>
+      <button type="button" class="service-secondary" id="request-more" hidden>Load older requests</button>
+    </section>
+    <details class="panel service-confirmation" id="earlier-request">
+      <summary>Track an older booking with a code</summary>
       <form id="service-track" class="service-form" method="post">
         <label>Tracking code<input id="service-code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" required></label>
         <div class="service-nav">
@@ -47,13 +55,13 @@
         <p id="tracking-service"></p>
         <strong id="tracking-status" class="service-status"></strong>
         <p id="tracking-updated"></p>
-        <p>Save your private tracking link to check for updates later.</p>
         <button type="button" class="service-secondary" id="copy-tracking">Copy tracking link</button>
+        <button type="button" id="claim-request" hidden>Add to my requests</button>
       </div>
-    </div>
+    </details>
   </div>
   <noscript>Enable JavaScript to check the status of a request.</noscript>
-  <script type="module" src="/service-requests.js?v=6"></script></main>
+  <script type="module" src="/service-requests.js?v=account1"></script></main>
 <footer class="wrap"><a href="/" class="brand"><img class="brand-logo" src="/images/seal-180.png" alt="">Namma Ujire</a><a href="/contacts/">Emergency numbers</a><a href="/community/">Community</a><a href="/daily/">Local news</a><div class="social-links" role="group" aria-label="Namma Ujire social media">
     <a class="social-link social-link--facebook" href="https://www.facebook.com/nammellaraujire"
       target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)">
