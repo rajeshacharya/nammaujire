@@ -35,16 +35,63 @@ export async function marketAuth(action,fields={}) {
 }
 
 const header=document.querySelector('[data-market-account]');
-const username=document.querySelector('[data-market-username]');
+const usernameLink=document.querySelector('[data-market-username]');
 const logout=document.querySelector('[data-market-logout]');
 const message=document.querySelector('[data-market-account-message]');
+const username=document.createElement('span');
+const profileButton=document.createElement('button');
+const accountLinks=document.createElement('div');
 let verifiedToken;
+
+function setAccountLinksOpen(open) {
+  accountLinks.hidden=!open;
+  profileButton.setAttribute('aria-expanded',String(open));
+}
+
+if (header && usernameLink) {
+  profileButton.className='header-account-name';
+  profileButton.type='button';
+  profileButton.setAttribute('aria-controls','header-account-links');
+  profileButton.append(username);
+  usernameLink.replaceWith(profileButton);
+
+  accountLinks.id='header-account-links';
+  accountLinks.className='header-account-links';
+  for (const [label,href] of [
+    ['My service requests','/services/track/'],
+    ['My Marketplace listings','/marketplace/#mine'],
+  ]) {
+    const link=document.createElement('a');
+    link.href=href;
+    link.textContent=label;
+    accountLinks.append(link);
+  }
+  profileButton.after(accountLinks);
+  setAccountLinksOpen(false);
+
+  profileButton.addEventListener('click',()=>setAccountLinksOpen(accountLinks.hidden));
+  accountLinks.addEventListener('click',event=>{
+    if (event.target.closest('a')) setAccountLinksOpen(false);
+  });
+  document.addEventListener('click',event=>{
+    if (!header.contains(event.target)) setAccountLinksOpen(false);
+  });
+  header.addEventListener('focusout',event=>{
+    if (event.relatedTarget && !header.contains(event.relatedTarget)) setAccountLinksOpen(false);
+  });
+  document.addEventListener('keydown',event=>{
+    if (event.key!=='Escape' || accountLinks.hidden) return;
+    setAccountLinksOpen(false);
+    profileButton.focus();
+  });
+}
 
 function showHeader(account) {
   if (!header) return;
   header.hidden=!account;
   username.textContent=account?.username ?? '';
-  username.title=account?.username ?? '';
+  profileButton.title=account?.username ?? '';
+  if (!account) setAccountLinksOpen(false);
   document.documentElement.classList.toggle('market-signed-in',Boolean(account));
 }
 
@@ -65,6 +112,7 @@ async function verifyHeader() {
 if (logout) logout.addEventListener('click',async ()=>{
   const account=getMarketAccount();
   if (!account) return;
+  setAccountLinksOpen(false);
   logout.disabled=true;
   message.textContent='';
   try {

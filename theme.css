@@ -11,6 +11,25 @@
   display:block;max-width:clamp(60px,9vw,126px);
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650;
 }
+.header-account .header-account-name {
+  display:flex;align-items:center;gap:6px;max-width:none;min-height:40px;
+  padding:6px 4px;color:inherit;background:transparent;font:inherit;font-weight:650;
+}
+.header-account-name span {
+  max-width:clamp(60px,9vw,126px);overflow:hidden;text-overflow:ellipsis;
+}
+.header-account-name::after {
+  content:"";width:6px;height:6px;border-right:1px solid;border-bottom:1px solid;
+  transform:rotate(45deg);margin:0 2px 3px;
+}
+.header-account-name[aria-expanded=true]::after {transform:rotate(225deg);margin-bottom:0;}
+.header-account-links {
+  position:absolute;top:100%;right:0;z-index:12;width:max-content;max-width:calc(100vw - 24px);
+  padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--paper);
+  color:var(--navy);box-shadow:0 8px 24px #10182429;
+}
+.header-account-links a {display:block;padding:10px 12px;border-radius:6px;}
+.header-account-links a:hover,.header-account-links a:focus-visible {background:var(--surface-highlight,#fff0d9);}
 .header-account .header-logout {padding:9px 11px;min-height:40px;font-size:13px;white-space:nowrap;}
 .header-account [role=status] {
   position:absolute;top:100%;right:0;z-index:11;width:190px;
