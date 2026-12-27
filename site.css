@@ -381,7 +381,7 @@ footer .brand-logo{width:44px}
 .booking-id code {display:block; overflow-wrap:anywhere; user-select:all;}
 .service-secondary {background:#fff; color:#182b4b; border:1px solid #cbbd9f;}
 .service-secondary:hover {background:#f9ebca;}
-.service-flow [role=status]:empty {display:none;}
+.service-flow [hidden], .service-flow [role=status]:empty {display:none;}
 .service-status {display:inline-block; padding:5px 12px; border-radius:12px; background:#fff0c4; color:#16294b;}
 .market-nav-mobile {display:none;}
 @media (max-width:760px){
