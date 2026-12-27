@@ -82,7 +82,8 @@ export default {
           version:2,
           available:typeof env.ADMIN_KEY==='string' && env.ADMIN_KEY.length>=24,
           services:[...requestServices],
-          trackingIds:true
+          trackingIds:true,
+          accountBookings:marketPasswordReady(env)
         });
       }
       if (request.method!=='POST') return error('Method not allowed',405);
@@ -157,7 +158,8 @@ export class Community extends DurableObject {
         updated INTEGER NOT NULL,
         revision INTEGER NOT NULL DEFAULT 1,
         service TEXT NOT NULL DEFAULT 'Plumber',
-        tracking_code TEXT
+        tracking_code TEXT,
+        account TEXT
       );
       CREATE INDEX IF NOT EXISTS service_requests_created ON service_requests(created);
     `);
@@ -168,6 +170,10 @@ export class Community extends DurableObject {
     if (!requestColumns.some(column=>column.name==='tracking_code')) {
       this.sql.exec('ALTER TABLE service_requests ADD COLUMN tracking_code TEXT');
     }
+    if (!requestColumns.some(column=>column.name==='account')) {
+      this.sql.exec('ALTER TABLE service_requests ADD COLUMN account TEXT');
+    }
+    this.sql.exec('CREATE INDEX IF NOT EXISTS service_requests_account ON service_requests(account,id)');
     // Remove only the legacy address field values, preserving activity and vote records.
     const legacyActivity=this.sql.exec("SELECT name FROM sqlite_master WHERE type='table' AND name='activity'").toArray();
     if (legacyActivity.length) this.sql.exec('UPDATE activity SET ip=NULL WHERE ip IS NOT NULL');
@@ -205,11 +211,21 @@ export class Community extends DurableObject {
       crypto.subtle.timingSafeEqual(await digest(key),await digest(this.adminKey));
   }
 
+  async serviceAccount(session) {
+    if (!marketKey(session)) return null;
+    const namespace=this.marketEmailSettings.BOARD;
+    const market=namespace.get(namespace.idFromName('ujire-marketplace'));
+    const response=await market.fetch('https://internal/service-account', {method:'POST',body:session});
+    if (response.status===401) return null;
+    if (!response.ok) throw Error('Service account lookup failed');
+    return (await response.json()).account;
+  }
+
   async serviceRequest(request) {
     const data=await readServicePayload(request);
     if (!data || typeof data!=='object') return error('Invalid request.');
     if (typeof this.adminKey!=='string' || this.adminKey.length<24) {
-      return error('Plumbing requests are currently unavailable.',503);
+      return error('Service requests are currently unavailable.',503);
     }
 
     if (data.action==='list' || data.action==='update') {
@@ -246,16 +262,46 @@ export class Community extends DurableObject {
       return json({saved:true});
     }
 
-    if (data.action!=='track' && data.action!=='create') return error('Invalid action.');
+    if (!['track','create','mine','claim'].includes(data.action)) return error('Invalid action.');
+    const requiresAccount=data.action!=='track';
+    let account=null;
+    if (requiresAccount || data.session) {
+      try {
+        account=await this.serviceAccount(data.session);
+      } catch {
+        return error('Could not check your sign-in. Please try again.',503);
+      }
+      if (!account) return error('Log in to manage your service requests.',401);
+    }
+
+    if (data.action==='mine') {
+      const before=data.before ?? 0;
+      if (!Number.isSafeInteger(before) || before<0) return error('Invalid page.');
+      const rows=this.sql.exec(
+        'SELECT id, service, locality, status, created, updated, tracking_code AS trackingId '+
+        'FROM service_requests WHERE account=? AND (?=0 OR id<?) ORDER BY id DESC LIMIT 26',
+        account,before,before).toArray();
+      const items=rows.slice(0,25);
+      return json({items,next:rows.length>25?items.at(-1).id:null});
+    }
+
     if (!isTrackingCode(data.code)) return error('Enter a valid tracking code.');
     const trackingDigest=await trackingDigestOf(data.code);
     const track=()=>this.sql.exec(
-      'SELECT service, status, created, updated FROM service_requests WHERE tracking_digest=?',
-      trackingDigest).toArray()[0];
+      'SELECT service, status, created, updated FROM service_requests WHERE tracking_digest=? '+
+      'AND (account IS NULL OR account=?)',
+      trackingDigest,account).toArray()[0];
     if (data.action==='track') {
       const item=track();
       if (item) this.saveTrackingCode(trackingDigest,data.code);
-      return item?json({item}):error('Request not found. Check your tracking code.',404);
+      return item?json({item}):error('Request not found. Check your tracking code or sign in to the account that booked it.',404);
+    }
+    if (data.action==='claim') {
+      const claimed=this.sql.exec(
+        'UPDATE service_requests SET account=?, tracking_code=COALESCE(tracking_code,?) '+
+        'WHERE tracking_digest=? AND (account IS NULL OR account=?) RETURNING id',
+        account,data.code,trackingDigest,account).toArray();
+      return claimed.length?json({saved:true}):error('This booking could not be added. Check your tracking code.',404);
     }
 
     // The original plumbing form did not send a service name.
@@ -269,16 +315,18 @@ export class Community extends DurableObject {
     if (locality.length<2 || locality.length>120 || /[\u0000-\u001f\u007f]/u.test(locality)) {
       return error('Enter a locality or landmark in 2 to 120 characters.');
     }
-    const existing=track();
+    const existing=this.sql.exec('SELECT account, service, status, created, updated FROM service_requests WHERE tracking_digest=?',
+      trackingDigest).toArray()[0];
     if (existing) {
-      this.saveTrackingCode(trackingDigest,data.code);
-      return json({item:existing});
+      const {account:owner,...item}=existing;
+      return owner===account?json({item}):error('Start a new request and try again.',409);
     }
     const now=Date.now();
     const {count}=this.sql.exec('SELECT count(*) AS count FROM service_requests WHERE created>?',now-60000).one();
     if (count>=25) return error('The request queue is busy. Please try again in a minute.',429);
-    this.sql.exec('INSERT INTO service_requests (tracking_digest,tracking_code,service,phone,locality,created,updated) VALUES (?,?,?,?,?,?,?)',
-      trackingDigest,data.code,service,'+91'+number,locality,now,now);
+    this.sql.exec(
+      'INSERT INTO service_requests (tracking_digest,tracking_code,service,phone,locality,created,updated,account) VALUES (?,?,?,?,?,?,?,?)',
+      trackingDigest,data.code,service,'+91'+number,locality,now,now,account);
     return json({item:track()},201);
   }
 
@@ -861,6 +909,12 @@ export class Community extends DurableObject {
   async fetch(request) {
     if (new URL(request.url).pathname.startsWith(marketPath)) return this.marketRequest(request);
     if (new URL(request.url).pathname===servicePath) return this.serviceRequest(request);
+    // The public fetch handler does not forward this internal session lookup.
+    if (request.url==='https://internal/service-account' && request.method==='POST') {
+      this.setupMarket();
+      const account=await this.marketSession(await request.text());
+      return account?json({account:account.id}):error('Sign in required.',401);
+    }
     const day=Math.floor((Date.now()+19800000)/86400000); // IST
     if(new URL(request.url).pathname==='/visit'){
       const v=await request.json();
