@@ -29,9 +29,11 @@
   color:var(--navy);box-shadow:0 8px 24px #10182429;
 }
 .header-profile-icon,.header-menu-username {display:none;}
-.header-account-links a {display:block;padding:10px 12px;border-radius:6px;}
-.header-account-links a:hover,.header-account-links a:focus-visible {background:var(--surface-highlight,#fff0d9);}
-.header-account-links .header-logout {display:block;margin:4px 5px;width:calc(100% - 10px);min-height:44px;text-align:left;}
+.header-account-links :is(a,.header-logout) {
+  display:block;width:100%;min-height:44px;padding:10px 12px;border-radius:6px;
+  background:transparent;color:inherit;font:inherit;text-align:left;
+}
+.header-account-links :is(a,.header-logout):is(:hover,:focus-visible) {background:var(--surface-highlight,#fff0d9);text-decoration:none;}
 .header-account [role=status] {
   position:absolute;top:100%;right:0;z-index:11;width:190px;
   margin:4px 0 0;padding:8px;background:var(--paper);color:var(--navy);border:1px solid var(--line);border-radius:8px;
@@ -137,6 +139,9 @@
 :root[data-theme=dark] .search svg {color:var(--muted);}
 :root[data-theme=dark] :is(button,.button) {background:var(--button-bg);color:#fff;}
 :root[data-theme=dark] :is(button,.button):hover {background:var(--button-hover);color:#fff;}
+:root[data-theme=dark] .header-account-links .header-logout {
+  --button-bg:transparent;--button-hover:var(--surface-highlight);color:inherit;
+}
 :root[data-theme=dark] :is(.search button,.home-feed .button,.market-heading .market-sell) {background:#ffce73;color:#172944;}
 :root[data-theme=dark] :is(.search button,.home-feed .button,.market-heading .market-sell):hover {background:#ffdd96;}
 :root[data-theme=dark] .theme-toggle {background:#263347;color:#ffd78d;border-color:#4b5970;}
