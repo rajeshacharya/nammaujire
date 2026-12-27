@@ -284,12 +284,22 @@ function directory(places) {
 const endpoint = 'https://nammaujire-board.rajeshacharya65.workers.dev/board';
 const keyFor = id=>'ujire:delete:'+id;
 const hex = bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
-const nameField = `<label>Display name (optional)<input name="author" maxlength="40" placeholder="Guest" autocomplete="nickname"></label>`;
+const nameField = `<label data-community-name>Display name (optional)<input name="author" maxlength="40" placeholder="Guest" autocomplete="nickname"></label>`;
+let communityAccount=()=>null;
+const invalidCommunityName=/[\[\]\u0000-\u001f\u202a-\u202e\u2066-\u2069]/gu;
+const normalizeCommunityName=name=>name.trim().replace(/\s+/g,' ');
+
+function syncCommunityName(field) {
+  const signedIn=Boolean(communityAccount());
+  field.hidden=signedIn;
+  field.querySelector('input').disabled=signedIn;
+}
+
 function askForm() {
   const topic = params.get('topic');
   const prompt = topic ? 'Can anyone recommend a '+topic.toLowerCase()+' in Ujire?' : query;
   return `<form class="panel tint" id="ask"><h2>Ask your neighbours</h2>
-  <p>Your name and post will be public. Leave the name blank to post as Guest.</p>
+  <p>Your name and post will be public.</p>
   ${nameField}
   <label>Question<input required maxlength="175" name="title" value="${escapeText(prompt)}" placeholder="Can anyone recommend a plumber?"></label>
   <label>Details (optional)<textarea maxlength="750" name="details" placeholder="Which area? What do you need?"></textarea></label>
@@ -311,6 +321,7 @@ function reportError(error) {
     ? 'Could not reach the board. Please retry.' : error.message;
 }
 function bindForm(form,parent,refresh) {
+  syncCommunityName(form.querySelector('[data-community-name]'));
   let previous, id, secret;
   form.onsubmit = async event=>{
     event.preventDefault();
@@ -318,8 +329,11 @@ function bindForm(form,parent,refresh) {
     if (button.disabled) return;
     const status = form.querySelector('[role=status]');
     const values = new FormData(form);
-    const author = values.get('author').trim().replace(/\s+/g,' ') || 'Guest';
-    if (/[\[\]\u0000-\u001f\u202a-\u202e\u2066-\u2069]/u.test(author)) {
+    const account=communityAccount();
+    const author=account
+      ? normalizeCommunityName(account.username.replace(invalidCommunityName,'')).slice(0,40) || 'Member'
+      : normalizeCommunityName(String(values.get('author') ?? '')) || 'Guest';
+    if (!account && author.replace(invalidCommunityName,'')!==author) {
       status.textContent='Please use a name without brackets or control characters.';
       return;
     }
@@ -440,7 +454,16 @@ function entry(item,isReply=false,reload) {
   return article;
 }
 
-function board(limit=100) {
+async function board(limit=100) {
+  try {
+    const accountModule=await import('/market-account.js?v=1');
+    communityAccount=accountModule.getMarketAccount;
+    window.addEventListener('market-account-change',()=>{
+      document.querySelectorAll('[data-community-name]').forEach(syncCommunityName);
+    });
+  } catch {
+    // The public board still accepts guest posts if the account script is unavailable.
+  }
   const target = document.querySelector('#questions');
   let version = 0;
   async function refresh(showAll=false) {
