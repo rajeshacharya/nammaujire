@@ -403,15 +403,9 @@
     "name": "Southadka Mahaganapathi Temple",
     "area": "Kokkada",
     "category": "temples",
-    "description": "An open-air Ganesha shrine known for rows of bells. The photo shows the temple’s bellada appa offering.",
+    "description": "An open-air Ganesha shrine known for rows of bells.",
     "map": "https://www.google.com/maps/search/?api=1&query=12.8723709%2C75.3973615",
-    "image": "/images/southadka.jpg",
-    "credit": [
-      "Sannidhishetty",
-      "CC BY-SA 4.0",
-      "https://commons.wikimedia.org/wiki/File:Bellada_Appa_(Temple_Prasada).jpg",
-      "https://creativecommons.org/licenses/by-sa/4.0"
-    ],
+    "image": "/images/southadka-mahaganapathi.png",
     "source": "https://www.openstreetmap.org/way/549550802"
   },
   {
@@ -637,7 +631,8 @@
     "category": "education",
     "description": "The higher primary school run by the SDM education group.",
     "map": "https://www.google.com/maps/search/?api=1&query=SDM+Higher+Primary+School%2C+Ujire%2C+Belthangady%2C+Karnataka",
-    "source": "https://sdm.ac.in/files/docs/naac-5/CollegeCalendar/CollegeCalendar2026-2027.pdf#page=52"
+    "source": "https://sdm.ac.in/files/docs/naac-5/CollegeCalendar/CollegeCalendar2026-2027.pdf#page=52",
+    "image": "/images/sdm-higher-primary-ujire.jpg"
   },
   {
     "id": 46,
