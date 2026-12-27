@@ -54,6 +54,7 @@ section,.gap{margin-top:36px}
 .thread p{white-space:pre-wrap}
 .reply{margin:14px 0;padding:12px 18px;border-left:3px solid #e8c27e;background:#fffaf2}
 label{display:block;margin:16px 0;font-weight:600}
+[data-community-name][hidden]{display:none}
 textarea{min-height:105px;resize:vertical}
 footer.wrap{padding:28px 0;border-top:1px solid var(--line);margin-top:50px;flex-wrap:wrap;font-size:14px}
 footer strong{margin-right:auto}
