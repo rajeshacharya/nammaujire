@@ -675,13 +675,32 @@ export class Community extends DurableObject {
 
   async descope(path,body,refresh) {
     const project=this.marketEmailSettings.DESCOPE_PROJECT_ID;
-    const response=await fetch('https://api.descope.com'+path,{
-      method:'POST',redirect:'error',signal:AbortSignal.timeout(10000),
-      headers:{'Content-Type':'application/json',Authorization:'Bearer '+project+(refresh?':'+refresh:'')},
-      body:JSON.stringify(body)
-    });
-    if (response.status>=500) throw Error('Identity provider unavailable');
-    return {ok:response.ok,status:response.status,data:await response.json().catch(()=>null)};
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),10000);
+    try {
+      const response=await fetch('https://api.descope.com'+path,{
+        method:'POST',redirect:'manual',signal:controller.signal,
+        headers:{
+          'Content-Type':'application/json',Accept:'application/json',
+          'User-Agent':'Namma-Ujire-Marketplace/1.0',
+          Authorization:'Bearer '+project+(refresh?':'+refresh:'')
+        },
+        body:JSON.stringify(body)
+      });
+      const data=await response.json().catch(()=>null);
+      if (response.status>=500 || (response.status>=300 && response.status<400) || (!data && !response.ok)) {
+        const status=response.status;
+        return {ok:false,status,unavailable:'D'+status};
+      }
+      if (data?.errorCode==='E061001') {
+        return {ok:false,status:response.status,unavailable:'D-METHOD'};
+      }
+      return {ok:response.ok,status:response.status,data};
+    } catch {
+      return {ok:false,status:503,unavailable:controller.signal.aborted?'D-TIMEOUT':'D-CONNECTION'};
+    } finally {
+      clearTimeout(timeout);
+    }
   }
 
   authAccount(email) {
@@ -736,6 +755,7 @@ export class Community extends DurableObject {
         const route=purpose==='signup'?'/v1/auth/otp/signup-in/email':'/v1/auth/otp/signin/email';
         const result=await this.descope(route,{loginId:email});
         if (result.status===429) return error('Please wait before requesting another code.',429);
+        if (result.unavailable) return error('Could not send a verification code. Reference '+result.unavailable+'.',503);
         sent=result.ok;
       }
     } catch {
@@ -768,6 +788,7 @@ export class Community extends DurableObject {
     let used=false;
     try {
       const verified=await this.descope('/v1/auth/otp/verify/email',{loginId:email,code:data.code});
+      if (verified.unavailable) return error('Could not check your verification code. Reference '+verified.unavailable+'.',503);
       if (!verified.ok) return invalid();
       used=true;
       const profile=verified.data?.user;
@@ -778,6 +799,7 @@ export class Community extends DurableObject {
       if (challenge.purpose==='signup' && existing?.descope_id) return error('This address already has a Marketplace account. Please log in.',409);
       const changed=await this.descope('/v1/auth/password/update',
         {loginId:email,newPassword:data.password},verified.data.refreshJwt);
+      if (changed.unavailable) return error('Could not set your password. Request a new code. Reference '+changed.unavailable+'.',503);
       if (!changed.ok) return error('The password was not accepted. Choose a different password and request a new code.');
       if (challenge.purpose==='reset') {
         if (data.logoutOtherSessions===true) this.sql.exec('DELETE FROM market_sessions WHERE account=?',existing.id);
@@ -825,6 +847,7 @@ export class Community extends DurableObject {
     const account=this.authAccount(email);
     try {
       const result=await this.descope('/v1/auth/password/signin',{loginId:email,password:data.password});
+      if (result.unavailable) return error('Marketplace login is temporarily unavailable. Reference '+result.unavailable+'.',503);
       const profile=result.data?.user;
       if (!result.ok || profile?.verifiedEmail!==true || profile.test===true ||
           marketEmail(profile.email)!==email || !account?.descope_id || account.descope_id!==profile.userId) {
