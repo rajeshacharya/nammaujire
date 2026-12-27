@@ -29,6 +29,7 @@ const savedStorage='ujire-market-saved-v1';
 let renderVersion=0;
 let enabled=null;
 let emailReady=false;
+let instantPublish=false;
 let filters={q:'',category:'',sort:'newest',sold:false,offset:0};
 let unreadSupported=false;
 let unreadVersion=0;
@@ -376,7 +377,8 @@ function listingForm(current,item) {
     field('Photos',files),photoHelp,photoStatus,photos,
     ...(item?.photoCount?[element('p',{},'Choose new photos to replace the existing set.')]:[]),
     element('p',{},'Leave phone numbers and exact addresses out of the listing. Buyers can message you privately.'),
-    element('button',{type:'submit'},item?'Send changes for review':'Submit listing for review'));
+    element('button',{type:'submit'},instantPublish?(item?'Save changes':'Publish listing'):
+      (item?'Send changes for review':'Submit listing for review')));
   const heading=element('h2',{tabindex:'-1'},titleText);
   const status=element('p',{class:'market-sell-feedback',role:'status',tabindex:'-1'});
   const form=element('form',{class:'panel market-form',id:item?null:'sell'},heading,fields,status);
@@ -559,9 +561,10 @@ async function mine(current) {
   const rows=items.map(item=>{
     const actions=element('div',{class:'market-actions'});
     if (['pending','available','reserved'].includes(item.status)) actions.append(link('Edit','#edit/'+item.id,'market-secondary'));
-    const next={available:['reserved','sold'],reserved:['available','sold'],sold:['available']}[item.status] || [];
+    const next=item.status==='pending' && instantPublish?['available']:
+      {available:['reserved','sold'],reserved:['available','sold'],sold:['available']}[item.status] || [];
     for (const status of [...next,'removed']) {
-      const labels={available:'Mark available',reserved:'Reserve',sold:'Mark sold',removed:'Remove'};
+      const labels={available:item.status==='pending'?'Publish':'Mark available',reserved:'Reserve',sold:'Mark sold',removed:'Remove'};
       const control=button(labels[status],async()=>{
         if (status==='removed' && !confirm('Remove this listing from the marketplace?')) return;
         control.disabled=true;
@@ -574,10 +577,10 @@ async function mine(current) {
       actions.append(control);
     }
     return element('article',{class:'panel market-listing-row'},
-      element('div',{},element('h2',{},item.title),element('p',{},statuses[item.status])),actions);
+      element('div',{},element('h2',{},item.title),element('p',{},item.status==='pending' && instantPublish?'Ready to publish':statuses[item.status])),actions);
   });
   content.replaceChildren(
-    ...(items.length?rows:[empty('No listings yet','Items you submit will appear here, even while awaiting review.',link('Sell an item','#sell','button'))]),
+    ...(items.length?rows:[empty('No listings yet','Your items will appear here after you post them.',link('Sell an item','#sell','button'))]),
     transferBox());
 }
 
@@ -696,7 +699,8 @@ async function checkAvailability() {
     enabled=response.ok && info.available && info.version===1;
     unreadSupported=enabled && info.unreadMessages===true;
     emailReady=enabled && info.passwordSignIn===true;
-  } catch {enabled=false;}
+    instantPublish=enabled && info.instantPublish===true;
+  } catch {enabled=false;instantPublish=false;}
   render();
   refreshUnread();
 }
