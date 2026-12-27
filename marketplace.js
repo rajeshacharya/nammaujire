@@ -399,7 +399,7 @@ async function linkOldAccess(recovery) {
 function signInForm() {
   const email=element('input',{type:'email',required:true,maxlength:254,autocomplete:'email',placeholder:'name@example.com'});
   const firstName=element('input',{required:true,maxlength:40,autocomplete:'given-name'});
-  const password=element('input',{type:'password',required:true,maxlength:128,autocomplete:'current-password'});
+  const password=element('input',{type:'password',required:true,maxlength:64,autocomplete:'current-password'});
   const code=element('input',{type:'text',required:true,inputmode:'numeric',autocomplete:'one-time-code',maxlength:6,pattern:'[0-9]{6}'});
   const revoke=element('input',{type:'checkbox'});
   const heading=element('h2',{},'Log in to Marketplace');
@@ -439,8 +439,8 @@ function signInForm() {
     passwordLabel.textContent=loggingIn?'Password':mode==='signup'?'Create password':'New password';
     visibility(revokeField,revoke,mode==='reset' && Boolean(challenge));
     password.autocomplete=loggingIn?'current-password':'new-password';
-    password.minLength=loggingIn?1:12;
-    password.placeholder=loggingIn?'':'At least 12 characters';
+    password.minLength=loggingIn?1:6;
+    password.placeholder=loggingIn?'':'At least 6 characters';
     email.readOnly=Boolean(challenge);
     signup.hidden=!loggingIn;
     reset.hidden=!loggingIn;
