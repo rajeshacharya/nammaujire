@@ -98,7 +98,7 @@ const types = {
   historical:'Heritage & museums', temples:'Temples', jain:'Jain sites', churches:'Churches',
   mosques:'Mosques & dargahs', education:'Schools & colleges'
 };
-const directoryUrl = '/explore.json?v=photos22';
+const directoryUrl = '/explore.json?v=school-name1';
 const foodLabels = {
   veg:'Veg menu', nonveg:'Serves non-veg', egg:'Contains egg',
   unknown:'Check with outlet', stay:'Lodging'
