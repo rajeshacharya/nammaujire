@@ -41,7 +41,6 @@ const message=document.querySelector('[data-market-account-message]');
 const username=document.createElement('span');
 const profileIcon=document.createElement('span');
 const menuUsername=document.createElement('strong');
-const menuLogout=document.createElement('button');
 const profileButton=document.createElement('button');
 const accountLinks=document.createElement('div');
 let verifiedToken;
@@ -74,13 +73,7 @@ if (header && usernameLink) {
     link.textContent=label;
     accountLinks.append(link);
   }
-  if (logout) {
-    menuLogout.className='header-menu-logout';
-    menuLogout.type='button';
-    menuLogout.textContent=logout.textContent;
-    menuLogout.addEventListener('click',()=>logout.click());
-    accountLinks.append(menuLogout);
-  }
+  if (logout) accountLinks.append(logout);
   profileButton.after(accountLinks);
   setAccountLinksOpen(false);
 
@@ -130,7 +123,6 @@ if (logout) logout.addEventListener('click',async ()=>{
   if (!account) return;
   setAccountLinksOpen(false);
   logout.disabled=true;
-  menuLogout.disabled=true;
   message.textContent='';
   try {
     await marketAuth('auth-logout',{session:account.token});
@@ -142,7 +134,6 @@ if (logout) logout.addEventListener('click',async ()=>{
     message.textContent='Could not log out. Please try again.';
   } finally {
     logout.disabled=false;
-    menuLogout.disabled=false;
   }
 });
 
