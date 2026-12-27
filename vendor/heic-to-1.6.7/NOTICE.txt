@@ -1,0 +1,8 @@
+heic-to 1.6.7, unmodified CSP-compatible browser build
+License: GNU LGPL v3 or later, see LICENSE.txt.
+Corresponding source (includes the bundled libheif source and build instructions):
+https://github.com/hoppergee/heic-to/tree/78345a3fcdb4a1d70d513fce2646aeff0127f7ba
+Published package including source and build files:
+https://registry.npmjs.org/heic-to/-/heic-to-1.6.7.tgz
+The Marketplace loads this file as a separate ES module. It can be replaced
+with a compatible modified build at the same URL.

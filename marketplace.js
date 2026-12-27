@@ -1,3 +1,4 @@
+import {encodePhoto} from './market-photos.js?v=1';
 import {marketEndpoint as endpoint,getMarketAccount,setMarketAccount,marketAuth} from '/market-account.js?v=1';
 const categories=['Furniture','Electronics','Appliances','Vehicles & parts','Tools & garden','Clothing','Books & study','Sports & hobbies','Other'];
 const conditions=['New','Like new','Good','Fair','Needs repair'];
@@ -320,26 +321,6 @@ async function itemView(id,current) {
   content.replaceChildren(link('← Back to listings','#browse'),element('div',{class:'market-item'},gallery,detail));
 }
 
-async function encodePhoto(file) {
-  if (!file.type.startsWith('image/') || file.size>15*1024*1024) throw Error('Choose image files under 15 MB.');
-  const bitmap=await createImageBitmap(file).catch(()=>{throw Error('That photo format could not be opened.');});
-  try {
-    const canvas=document.createElement('canvas');
-    const factor=Math.min(1,800/Math.max(bitmap.width,bitmap.height));
-    canvas.width=Math.max(1,Math.round(bitmap.width*factor));
-    canvas.height=Math.max(1,Math.round(bitmap.height*factor));
-    const ctx=canvas.getContext('2d',{alpha:false});
-    ctx.fillStyle='#ffffff';
-    ctx.fillRect(0,0,canvas.width,canvas.height);
-    ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
-    for (const quality of [.78,.62,.45,.30]) {
-      const jpeg=canvas.toDataURL('image/jpeg',quality).split(',')[1];
-      if (jpeg && jpeg.length<=190000) return jpeg;
-    }
-    throw Error('This photo is too detailed. Try a smaller image.');
-  } finally {bitmap.close();}
-}
-
 function listingForm(current,item) {
   const title=element('input',{name:'title',required:true,minlength:4,maxlength:85});
   const seller=element('input',{name:'seller',required:true,minlength:2,maxlength:40});
@@ -351,13 +332,39 @@ function listingForm(current,item) {
   condition.required=true;
   const description=element('textarea',{name:'description',required:true,minlength:10,maxlength:1200,rows:5});
   for (const input of [title,seller,locality,price,description]) input.value=item?.[input.name] ?? '';
-  const files=element('input',{type:'file',multiple:true,accept:'image/*'});
+  const files=element('input',{type:'file',multiple:true,accept:'image/*,.heic,.heif','aria-describedby':'market-photo-help market-photo-status'});
   const photos=element('div',{class:'market-thumbnails'});
-  let previewUrls=[];
+  const photoHelp=element('small',{id:'market-photo-help'},'Up to four photos, 15 MB each. JPEG, PNG, WebP and iPhone HEIC/HEIF are supported.');
+  const photoStatus=element('p',{id:'market-photo-status',role:'status',class:'market-sell-feedback'});
+  let selection=0;
+  let prepared=Promise.resolve({images:[]});
   files.addEventListener('change',()=>{
-    previewUrls.forEach(url=>URL.revokeObjectURL(url));
-    previewUrls=[...files.files].slice(0,4).map(file=>URL.createObjectURL(file));
-    photos.replaceChildren(...previewUrls.map((url,index)=>element('img',{src:url,alt:'Selected photo '+(index+1)})));
+    const selected=[...files.files];
+    const currentSelection=++selection;
+    photos.replaceChildren();
+    photoStatus.textContent=selected.length?'Preparing photos…':'';
+    prepared=(async()=>{
+      if (selected.length>4) return {error:'Choose up to four photos.'};
+      const images=[];
+      for (const [index,file] of selected.entries()) {
+        try {
+          images.push(await encodePhoto(file));
+        } catch (error) {
+          return {error:'Photo '+(index+1)+' ('+file.name+'): '+error.message};
+        }
+        if (currentSelection!==selection) return {images:[]};
+      }
+      return {images};
+    })().then(result=>{
+      if (currentSelection===selection) {
+        photoStatus.textContent=result.error || '';
+        if (result.images) {
+          photos.replaceChildren(...result.images.map((jpeg,index)=>
+            element('img',{src:'data:image/jpeg;base64,'+jpeg,alt:'Selected photo '+(index+1)})));
+        }
+      }
+      return result;
+    });
   });
   const titleText=item?'Edit listing':'Sell an item';
   if (!item && getMarketAccount()) seller.value=getMarketAccount().username;
@@ -366,7 +373,7 @@ function listingForm(current,item) {
     element('div',{class:'market-form-grid'},field('Category',category),field('Condition',condition),
       field('Price in rupees (0 for free)',price),field('Locality in Ujire',locality)),
     field('Description',description),field('Seller display name',seller),
-    field('Photos (up to four)',files),photos,
+    field('Photos',files),photoHelp,photoStatus,photos,
     ...(item?.photoCount?[element('p',{},'Choose new photos to replace the existing set.')]:[]),
     element('p',{},'Leave phone numbers and exact addresses out of the listing. Buyers can message you privately.'),
     element('button',{type:'submit'},item?'Send changes for review':'Submit listing for review'));
@@ -377,16 +384,19 @@ function listingForm(current,item) {
   const id=item?.id || crypto.randomUUID();
   submit(form,async()=>{
     if (!enabled) return;
-    if (files.files.length>4) throw Error('Choose up to four photos.');
     report(item?'Saving changes…':'Preparing your listing…');
-    const images=[];
-    for (const file of files.files) images.push(await encodePhoto(file));
-    await api(item?'edit':'create',{
-      id,revision:item?.revision,title:title.value,seller:seller.value,locality:locality.value,
-      price:Number(price.value),category:category.value,condition:condition.value,description:description.value,
-      photos:!item || images.length?images:undefined
-    },true);
-    previewUrls.forEach(url=>URL.revokeObjectURL(url));
+    files.disabled=true;
+    try {
+      const {images,error}=await prepared;
+      if (error) throw Error(error);
+      await api(item?'edit':'create',{
+        id,revision:item?.revision,title:title.value,seller:seller.value,locality:locality.value,
+        price:Number(price.value),category:category.value,condition:condition.value,description:description.value,
+        photos:!item || images.length?images:undefined
+      },true);
+    } finally {
+      files.disabled=false;
+    }
     if (current===renderVersion) location.hash='#mine';
   },report);
   return form;
