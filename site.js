@@ -8,8 +8,15 @@ const repo = 'rajeshacharya/nammaujire';
 const query = (params.get('q') || '').trim();
 const contacts = [['Emergency • Police', '112'], ['Ambulance', '108'], ['Fire brigade', '101'], ['Women’s helpline', '1091'], ['Child helpline', '1098']];
 const services = [
-  'Plumber','Electrician','Auto Rickshaw','Barber','Aluminium Cupboards & Fabrication',
-  'Plywood Cupboards & Carpentry','Inverter and Battery Service','AC Service','Appliance Repair'
+  ['Plumber','Leaking taps, pipes and fittings'],
+  ['Electrician','Lights, switches and wiring'],
+  ['Auto Rickshaw','Local pickups and drop-offs'],
+  ['Barber','Haircuts and beard trims'],
+  ['Aluminium Cupboards & Fabrication','Cabinets, frames and fittings'],
+  ['Plywood Cupboards & Carpentry','Cupboards, shelves and woodwork'],
+  ['Inverter and Battery Service','Backup power and battery checks'],
+  ['AC Service','AC cleaning, servicing and repairs'],
+  ['Appliance Repair','Help with household appliances']
 ];
 const escapeText = value => String(value ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const date = value => new Date(value).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'});
@@ -51,16 +58,15 @@ function calls(list) {
 }
 function serviceRequestIntro() {
   return `<div class="service-request-intro">
-    <p>Choose a service. The Namma Ujire team will call you to help find a local provider.</p>
+    <p>Select a service to book. Our team will call to help arrange it.</p>
     <a class="service-track-link" href="/services/track/">Track a request →</a>
   </div>`;
 }
 function serviceCards(list) {
-  return list.map(name => `<div class="panel service">
-    <h3>${escapeText(name)}</h3>
-    <a class="button service-request-cta" href="/services/request/?service=${encode(name)}"
-      aria-label="Book ${escapeText(name)}">Book</a>
-  </div>`).join('');
+  return list.map(([name,description]) => `<a class="panel service" href="/services/request/?service=${encode(name)}">
+    <div><h2>${escapeText(name)}</h2><p>${escapeText(description)}</p></div>
+    <span class="service-card-arrow" aria-hidden="true">→</span>
+  </a>`).join('');
 }
 async function json(url) {
   const response = await fetch(url,{signal:AbortSignal.timeout(9000)});
@@ -573,7 +579,7 @@ async function start() {
   } else if (area==='locations') {
     if(!main.dataset.pageId) directory(await json(directoryUrl));
   } else if (area==='ask') {
-    const found = serviceCards(services.filter(matches));
+    const found = serviceCards(services.filter(service=>matches(service.join(' '))));
     const numbers = calls(contacts.filter(pair=>matches(pair.join(' '))));
     const foundPlaces = (await json(directoryUrl)).filter(p=>placeMatches(p,query,true));
     const places = placeCards(foundPlaces.slice(0,9));

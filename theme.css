@@ -96,11 +96,12 @@
   background:var(--surface);
   border-color:var(--line);
 }
-:root[data-theme=dark] :is(.panel.tint,.service-request-intro,.social-strip,.service .more,.story b,.market-posting-notice,.market-badge,.service-status,#market-feedback:not(:empty)) {
+:root[data-theme=dark] :is(.panel.tint,.social-strip,.service .more,.story b,.market-posting-notice,.market-badge,.service-status,#market-feedback:not(:empty)) {
   background:var(--warm-surface);
   border-color:var(--warm-border);
   color:#f7dcab;
 }
+:root[data-theme=dark] .service:is(:hover,:focus-visible) {--surface:var(--surface-highlight);--line:var(--accent);color:var(--navy);}
 :root[data-theme=dark] .home-feed .tint {background:radial-gradient(ellipse at top right,#304b79,#142949);color:#fff;}
 :root[data-theme=dark] .tile:hover {background:var(--surface-highlight);}
 :root[data-theme=dark] .tile .icon {background:#263957;color:#c7dcff;}
