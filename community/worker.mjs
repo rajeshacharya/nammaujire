@@ -754,8 +754,8 @@ export class Community extends DurableObject {
     if (!email || !marketId(data.challenge) || typeof data.code!=='string' || !/^[0-9]{6}$/.test(data.code)) {
       return error('Enter the six-digit code from your email.');
     }
-    if (typeof data.password!=='string' || data.password.length<12 || data.password.length>128) {
-      return error('Use a password between 12 and 128 characters.');
+    if (typeof data.password!=='string' || data.password.length<6 || data.password.length>64) {
+      return error('Use a password between 6 and 64 characters.');
     }
     const invalid=()=>error('The code is incorrect or expired. Try again or request a new code.');
     const now=Date.now();
@@ -778,7 +778,7 @@ export class Community extends DurableObject {
       if (challenge.purpose==='signup' && existing?.descope_id) return error('This address already has a Marketplace account. Please log in.',409);
       const changed=await this.descope('/v1/auth/password/update',
         {loginId:email,newPassword:data.password},verified.data.refreshJwt);
-      if (!changed.ok) return error('The password was not accepted. Request a new code and choose a stronger password.');
+      if (!changed.ok) return error('The password was not accepted. Choose a different password and request a new code.');
       if (challenge.purpose==='reset') {
         if (data.logoutOtherSessions===true) this.sql.exec('DELETE FROM market_sessions WHERE account=?',existing.id);
         return json({reset:true});
