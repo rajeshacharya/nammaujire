@@ -400,3 +400,10 @@ footer .brand-logo{width:44px}
   .market-nav-desktop {display:none;}
   .market-nav-mobile {display:block;}
 }
+
+.news-pagination {display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-top:18px;}
+.news-pagination[hidden] {display:none;}
+.news-pagination a {display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;color:var(--navy);font-weight:650;}
+.news-pagination a:first-child {justify-self:start;}
+.news-pagination a:last-child {justify-self:end;}
+.news-pagination [aria-live] {color:var(--muted);font-size:14px;}

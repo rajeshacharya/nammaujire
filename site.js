@@ -22,7 +22,7 @@ const escapeText = value => String(value ?? '').replaceAll('&','&amp;').replaceA
 const date = value => new Date(value).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'});
 const matches = text => !query || query.toLowerCase().split(/\s+/).some(word => text.toLowerCase().includes(word));
 const encode = encodeURIComponent;
-const localNews = '/news.json?v=ujire5';
+const localNews = '/news.json?v=ujire-archive1';
 const liveNews = 'https://raw.githubusercontent.com/' + repo + '/main/community/news.json';
 const paths = {
   home:'M3 10 12 3l9 7v11h-6v-7H9v7H3z',
@@ -73,31 +73,71 @@ async function json(url) {
   if (!response.ok) throw Error('Unavailable');
   return response.json();
 }
-function renderNews(data,limit) {
+
+function newsStories(feeds) {
   const publishers = {'Udayavani':'udayavani.com','Vijaya Karnataka':'vijaykarnataka.com','Vijayavani':'www.vijayavani.net','Suddi Udaya':'suddiudaya.com','Suddi Bidugade':'belthangady.suddinews.com'};
-  const stories = [];
-  for (const [source,host] of Object.entries(publishers)) {
-    for (const item of data[source]?.items || []) {
-      if (item.location === 'Ujire' && item.url.startsWith('https://'+host+'/') && matches(item.title+' '+source+' Ujire ಉಜಿರೆ')) stories.push({...item,source});
+  const byUrl=new Map();
+  for (const data of feeds) {
+    for (const [source,host] of Object.entries(publishers)) {
+      for (const item of data[source]?.items || []) {
+        if (item.location==='Ujire' && typeof item.title==='string' &&
+            item.url?.startsWith('https://'+host+'/') && Number.isFinite(Date.parse(item.date)) &&
+            matches(item.title+' '+source+' Ujire ಉಜಿರೆ')) {
+          byUrl.set(item.url,{...item,source});
+        }
+      }
     }
   }
-  stories.sort((a,b)=>b.date.localeCompare(a.date));
   const seen=new Set();
-  const visible=stories.filter(item=>{
+  return [...byUrl.values()].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).filter(item=>{
     const key=item.title.normalize('NFC').replace(/[^\p{L}\p{M}\p{N}]/gu,'').toLowerCase();
     if(seen.has(key)) return false;
     seen.add(key);
     return true;
-  }).slice(0,limit);
-  document.querySelector('#news').innerHTML = visible.map(item=>
-    `<a class="story" target="_blank" rel="noopener noreferrer" href="${escapeText(item.url)}"><small><span class="source">${item.source}</span>${date(item.date)} <span class="out">↗</span></small><strong lang="kn">${escapeText(item.title)}</strong></a>`).join('') || 'No matching stories.';
-
+  });
 }
-async function news(limit=20) {
-  try { renderNews(await json(localNews),limit); } catch {}
-  try { renderNews(await json(liveNews),limit); } catch {
-    document.querySelector('#news').insertAdjacentHTML('beforeend','<small>Live refresh unavailable. Showing saved links where available.</small>');
+
+function renderNews(target,stories) {
+  target.innerHTML=stories.map(item=>
+    `<a class="story" target="_blank" rel="noopener noreferrer" href="${escapeText(item.url)}"><small><span class="source">${item.source}</span>${date(item.date)} <span class="out">↗</span></small><strong lang="kn">${escapeText(item.title)}</strong></a>`).join('') || 'No matching stories.';
+}
+
+async function news(limit=20,paginate=false) {
+  const target=document.querySelector('#news');
+  const results=await Promise.allSettled([json(localNews),json(liveNews)]);
+  const feeds=results.filter(result=>result.status==='fulfilled').map(result=>result.value);
+  if (!feeds.length) {
+    target.textContent='Could not load the headlines. Refresh to try again.';
+    return;
   }
+  const stories=newsStories(feeds);
+  if (!paginate) {
+    renderNews(target,stories.slice(0,limit));
+    return;
+  }
+  const controls=document.querySelector('#news-pages');
+  const pageCount=Math.max(1,Math.ceil(stories.length/limit));
+  const pageUrl=page=>page===1?'/daily/':'/daily/?page='+page;
+  function showPage() {
+    const requested=Number(new URLSearchParams(location.search).get('page'));
+    const page=Number.isSafeInteger(requested) && requested>0?Math.min(requested,pageCount):1;
+    renderNews(target,stories.slice((page-1)*limit,page*limit));
+    controls.hidden=pageCount===1;
+    if (controls.hidden) return;
+    controls.innerHTML=`${page>1?`<a href="${pageUrl(page-1)}">← Previous</a>`:'<span></span>'}
+      <span aria-live="polite">Page ${page} of ${pageCount}</span>
+      ${page<pageCount?`<a href="${pageUrl(page+1)}">Next →</a>`:'<span></span>'}`;
+  }
+  controls.addEventListener('click',event=>{
+    const link=event.target.closest('a');
+    if (!link || event.defaultPrevented || event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    history.pushState(null,'',link.href);
+    showPage();
+    target.focus();
+  });
+  window.addEventListener('popstate',showPage);
+  showPage();
 }
 const types = {
   food:'Hotels & restaurants', nature:'Hills & trails', falls:'Waterfalls', rivers:'Rivers & lakes', parks:'Parks & gardens',
@@ -566,8 +606,10 @@ async function start() {
     }
   }
   if (area==='daily') {
-    main.innerHTML = `<h1>Ujire news</h1><p>Ujire headlines in Kannada, refreshed every Monday.</p>${newsPanel}`;
-    news(50);
+    main.innerHTML = '<h1>Ujire news</h1><p>Ujire headlines in Kannada, refreshed every Monday.</p>'+
+      '<div class="panel" id="news" tabindex="-1">Loading headlines…</div>'+
+      '<div class="news-pagination" id="news-pages" role="navigation" aria-label="News pages" hidden></div>';
+    news(10,true);
   } else if (area==='community') {
     main.innerHTML = `<h1>Community questions</h1><p>Ask a question, reply to a neighbour or vote on a helpful answer.</p><div class="split"><div class="panel">${questions}</div>${askForm()}</div>`;
     board();
