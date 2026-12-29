@@ -2,7 +2,7 @@
 import json
 import subprocess
 import re
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from html import unescape
 from pathlib import Path
@@ -59,6 +59,25 @@ def headlines(host):
         yield {"title": label, "url": url, "date": date.astimezone(timezone.utc).isoformat(), "location": "Ujire"}
 
 
+def merge_stories(host, previous, incoming):
+    """Keep every saved Ujire headline, updating it by publisher URL."""
+    links = {}
+    for story in [*previous, *incoming]:
+        url = story.get("url", "")
+        title = story.get("title", "")
+        if story.get("location") != "Ujire" or not url.startswith("https://" + host + "/") or not title:
+            continue
+        try:
+            date = datetime.fromisoformat(story["date"].replace("Z", "+00:00"))
+        except (KeyError, TypeError, ValueError):
+            continue
+        if date.tzinfo is None:
+            continue
+        links[url] = dict(title=title, url=url, location="Ujire",
+                          date=date.astimezone(timezone.utc).isoformat())
+    return sorted(links.values(), key=lambda story: story["date"], reverse=True)
+
+
 def regional(data):
     try:
         raw = subprocess.check_output(
@@ -83,22 +102,22 @@ def regional(data):
     now = datetime.now(timezone.utc)
     for name, host in DAILIES.items():
         previous = data.get(name, {})
-        links = {}
-        for story in previous.get("items", []) + feeds.get(host, []):
+        incoming = []
+        for story in feeds.get(host, []):
             title = " ".join(unescape(story["title"]).split("|")[0].split())
-            url = story["url"]
-            if not url.startswith("https://" + host + "/") or not is_local(title, ""):
+            if not is_local(title, ""):
                 continue
             try:
-                date = datetime.fromisoformat(story["date"].replace("Z", "+00:00")).astimezone(timezone.utc)
-            except ValueError:
+                date = datetime.fromisoformat(story["date"].replace("Z", "+00:00"))
+            except (TypeError, ValueError):
                 continue
-            if now - timedelta(days=90) <= date <= now:
-                links[url] = dict(title=title[:160], url=url, location="Ujire", date=date.isoformat())
+            if date.tzinfo is not None and date <= now:
+                incoming.append(dict(title=title[:160], url=story["url"], location="Ujire",
+                                     date=date.isoformat()))
+        stories = merge_stories(host, previous.get("items", []), incoming)
         checked = now.isoformat() if host in feeds else previous.get("checked")
-        data[name] = {"checked": checked, "items": sorted(
-            links.values(), key=lambda item: item["date"], reverse=True)[:10]}
-        print(name, len(links))
+        data[name] = {"checked": checked, "items": stories}
+        print(name, len(stories))
     return len(feeds)
 
 
@@ -106,16 +125,14 @@ def refresh():
     data = json.loads(OUTPUT.read_text(encoding="utf-8")) if OUTPUT.exists() else {}
     successes = regional(data)
     for source, host in SOURCES.items():
-        if source in data:
-            data[source]["items"] = [
-                story for story in data[source]["items"] if story.get("location") == "Ujire"
-            ]
+        previous = data.get(source, {}).get("items", [])
         try:
-            stories = sorted(headlines(host), key=lambda story: story["date"], reverse=True)
+            incoming = list(headlines(host))
         except Exception as error:
             print(f"::warning::{source} retained previous links ({type(error).__name__})")
             continue
-        data[source] = {"checked": datetime.now(timezone.utc).isoformat(), "items": stories[:10]}
+        stories = merge_stories(host, previous, incoming)
+        data[source] = {"checked": datetime.now(timezone.utc).isoformat(), "items": stories}
         successes += 1
         print(source, len(stories))
     if not successes:
