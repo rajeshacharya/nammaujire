@@ -407,3 +407,7 @@ footer .brand-logo{width:44px}
 .news-pagination a:first-child {justify-self:start;}
 .news-pagination a:last-child {justify-self:end;}
 .news-pagination [aria-live] {color:var(--muted);font-size:14px;}
+
+.service-symbol{display:grid;place-items:center;flex:0 0 36px;font:28px/1 "Segoe UI Emoji","Apple Color Emoji",sans-serif}
+.service-copy{flex:1;min-width:0}
+@media(max-width:480px){.service{gap:10px}.service-symbol{flex-basis:30px;font-size:25px}}

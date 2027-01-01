@@ -8,15 +8,15 @@ const repo = 'rajeshacharya/nammaujire';
 const query = (params.get('q') || '').trim();
 const contacts = [['Emergency • Police', '112'], ['Ambulance', '108'], ['Fire brigade', '101'], ['Women’s helpline', '1091'], ['Child helpline', '1098']];
 const services = [
-  ['Plumber','Leaking taps, pipes and fittings'],
-  ['Electrician','Lights, switches and wiring'],
-  ['Auto Rickshaw','Local pickups and drop-offs'],
-  ['Barber','Haircuts and beard trims'],
-  ['Aluminium Cupboards & Fabrication','Cabinets, frames and fittings'],
-  ['Plywood Cupboards & Carpentry','Cupboards, shelves and woodwork'],
-  ['Inverter and Battery Service','Backup power and battery checks'],
-  ['AC Service','AC cleaning, servicing and repairs'],
-  ['Appliance Repair','Help with household appliances']
+  ['Plumber','Leaking taps, pipes and fittings', '🚰'],
+  ['Electrician','Lights, switches and wiring', '⚡'],
+  ['Auto Rickshaw','Local pickups and drop-offs', '🛺'],
+  ['Barber','Haircuts and beard trims', '✂️'],
+  ['Aluminium Cupboards & Fabrication','Cabinets, frames and fittings', '<svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="3" width="22" height="24" rx="2" fill="#9aaabc" fill-opacity=".28"/><path d="M16 3v24M13 13v4m6-4v4M8 27v2m16-2v2"/></svg>'],
+  ['Plywood Cupboards & Carpentry','Cupboards, shelves and woodwork', '🪚'],
+  ['Inverter and Battery Service','Backup power and battery checks', '🔋'],
+  ['AC Service','AC cleaning, servicing and repairs', '❄️'],
+  ['Appliance Repair','Help with household appliances', '🛠️']
 ];
 const escapeText = value => String(value ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const date = value => new Date(value).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'});
@@ -63,8 +63,9 @@ function serviceRequestIntro() {
   </div>`;
 }
 function serviceCards(list) {
-  return list.map(([name,description]) => `<a class="panel service" href="/services/request/?service=${encode(name)}">
-    <div><h2>${escapeText(name)}</h2><p>${escapeText(description)}</p></div>
+  return list.map(([name,description,symbol]) => `<a class="panel service" href="/services/request/?service=${encode(name)}">
+    <span class="service-symbol" aria-hidden="true">${symbol}</span>
+    <div class="service-copy"><h2>${escapeText(name)}</h2><p>${escapeText(description)}</p></div>
     <span class="service-card-arrow" aria-hidden="true">→</span>
   </a>`).join('');
 }
