@@ -130,10 +130,34 @@ if(location.protocol!=='https:') {
     select.value=item.status;
     label.append(select);
     const button=document.createElement('button');
-    button.textContent='Save status';
-    button.disabled=true;
-    select.onchange=()=>{button.disabled=select.value===item.status;};
-    form.append(label,button);
+    const visit=document.createElement('fieldset');
+    visit.className='visit-editor';
+    visit.hidden=!Object.hasOwn(item,'visit');
+    visit.innerHTML=`<legend>Confirmed visit</legend>
+      <label>Technician or provider name<input name="provider" autocomplete="off" maxlength="80"></label>
+      <label>Expected visit (IST)<input type="datetime-local" name="visitTime" min="2000-01-01T00:00" max="2099-12-31T23:59"></label>
+      <label>Visit charge (₹)<input type="number" name="charge" min="0" max="99999999" step="1" inputmode="numeric" placeholder="0 if free"></label>
+      <small>Save all three details after confirmation. The customer will see them in My Requests.</small>`;
+    const [provider,time,charge]=visit.querySelectorAll('input');
+    provider.value=item.visit?.name??'';
+    time.value=item.visit?.time??'';
+    charge.value=item.visit?.charge??'';
+    function values(){
+      return provider.value || time.value || charge.value
+        ? {name:provider.value.trim(),time:time.value,charge:charge.valueAsNumber} : null;
+    }
+    const visitChanged=()=>JSON.stringify(values())!==JSON.stringify(item.visit??null);
+    function updateButton(){
+      const filled=!!values();
+      for (const field of [provider,time,charge]) field.required=filled;
+      provider.setCustomValidity(filled && !provider.value.trim()?'Enter the provider name.':'');
+      button.disabled=!visitChanged() && select.value===item.status;
+      button.textContent=visitChanged()?(filled?'Save visit details':'Remove visit details'):'Save status';
+    }
+    form.oninput=updateButton;
+    form.onchange=updateButton;
+    form.append(visit,label,button);
+    updateButton();
     article.append(heading);
     if(parts.length){
       const note=document.createElement('p');
@@ -147,14 +171,19 @@ if(location.protocol!=='https:') {
       const current=version;
       button.disabled=true;
       select.disabled=true;
+      visit.disabled=true;
+      const fields={id:item.id,revision:item.revision,status:select.value};
+      const changed=visitChanged();
+      if (changed) fields.visit=values();
       try {
-        await request('update',{id:item.id,revision:item.revision,status:select.value},'service-requests');
-        if (current===version) await loadRequests('Status saved.');
+        await request('update',fields,'service-requests');
+        if (current===version) await loadRequests(changed?(fields.visit?'Visit details saved.':'Visit details removed.'):'Status saved.');
       } catch (error) {
         if (current===version) $('status').textContent=error.message;
       } finally {
         select.disabled=false;
-        button.disabled=select.value===item.status;
+        visit.disabled=false;
+        updateButton();
       }
     };
     return article;

@@ -30,6 +30,12 @@ article button:hover{background:#fff1ea} .row{flex-wrap:wrap;gap:10px}#status{co
 #usage table{table-layout:fixed}#analytics h2{margin-top:24px}
 #service-queue form{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
 #service-queue select{padding:8px;max-width:100%}
+#service-queue .visit-editor{display:grid;grid-template-columns:1fr 1fr .7fr;gap:12px;flex:1 0 100%;min-width:0;border:1px solid var(--line);border-radius:12px;padding:14px}
+#service-queue .visit-editor[hidden]{display:none}
+.visit-editor legend{font-weight:700}
+.visit-editor small{grid-column:1/-1}
+.visit-editor input{display:block;margin-top:5px}
+@media(max-width:750px){#service-queue .visit-editor{grid-template-columns:minmax(0,1fr)}}
 #request-cards{margin-top:18px}
 #service-queue .request-contact{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0}
 #service-queue .request-contact code{overflow-wrap:anywhere;user-select:all}
@@ -37,7 +43,7 @@ article button:hover{background:#fff1ea} .row{flex-wrap:wrap;gap:10px}#status{co
 #service-queue article button{background:#203b63;color:white;border-color:#203b63}
 #service-queue article button:disabled{opacity:.5;cursor:default}
 </style>
-<script type="module" src="admin.js?v=persistent1"></script></head>
+<script type="module" src="admin.js?v=visit1"></script></head>
 <body>
 <header><div class="wrap bar"><a class="brand" href="/"><img alt="" class="brand-logo" src="/images/seal-180.png">Namma Ujire</a><div class="header-actions"><a href="/community/">Community</a><button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" data-theme-toggle hidden><span class="theme-moon" aria-hidden="true">☾</span><span class="theme-sun" aria-hidden="true">☀</span></button></div></div></header>
 <main class="wrap">

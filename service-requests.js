@@ -281,6 +281,25 @@ function requestHistory() {
       note.textContent='Help needed: '+parts.join(noteMarker);
       card.append(note);
     }
+    if(item.visit){
+      const {name,time,charge}=item.visit;
+      const visit=document.createElement('section');
+      visit.className='panel tint';
+      visit.style.overflowWrap='anywhere';
+      const heading=document.createElement('h3');
+      heading.textContent='Confirmed visit';
+      visit.append(heading);
+      const when=format.format(new Date(time+'+05:30'))+' IST';
+      const fee=charge===0?'₹0 (no visit charge)':'₹'+charge.toLocaleString('en-IN');
+      for(const [key,value] of [['Service provider',name],['Expected visit',when],['Visit charge',fee]]){
+        const line=document.createElement('p');
+        const label=document.createElement('strong');
+        label.textContent=key+' · ';
+        line.append(label,value);
+        visit.append(line);
+      }
+      card.append(visit);
+    }
     card.append(tracking);
     return card;
   }
