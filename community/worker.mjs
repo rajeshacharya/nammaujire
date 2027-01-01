@@ -24,6 +24,22 @@ const marketEmail = value=>{
   return email.length<=254 && /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email)?email:'';
 };
 const marketText = (value,max)=>typeof value==='string' && value.trim().length<=max?value.trim():'';
+function requestWithVisit(row) {
+  return {...row,visit:row.visit ? JSON.parse(row.visit) : null};
+}
+
+function confirmedVisit(input) {
+  const name=typeof input?.name==='string'?input.name.trim():'';
+  const {time,charge}=input??{};
+  if (!name || name.length>80 || /[\u0000-\u001f\u007f]/u.test(name) ||
+      typeof time!=='string' || !/^20\d\d-\d\d-\d\dT\d\d:\d\d$/.test(time) ||
+      !Number.isSafeInteger(charge) || charge<0 || charge>99999999) return null;
+  // Keep the admin's IST wall time and validate the calendar date independently of host TZ.
+  const date=new Date(time+'Z');
+  if (!Number.isFinite(+date) || date.toISOString().slice(0,16)!==time) return null;
+  return JSON.stringify({name,time,charge});
+}
+
 const requestStatuses = ['Pending','In progress','On hold','Completed'];
 const requestServices = new Set([
   'Plumber','Electrician','Auto Rickshaw','Barber','Aluminium Cupboards & Fabrication',
@@ -90,7 +106,7 @@ export default {
           available:typeof env.ADMIN_KEY==='string' && env.ADMIN_KEY.length>=24,
           services:[...requestServices],
           trackingIds:true,
-          accountBookings:marketPasswordReady(env)
+          visitDetails:true,accountBookings:marketPasswordReady(env)
         });
       }
       if (request.method!=='POST') return error('Method not allowed',405);
@@ -182,6 +198,9 @@ export class Community extends DurableObject {
     }
     if (!requestColumns.some(column=>column.name==='account')) {
       this.sql.exec('ALTER TABLE service_requests ADD COLUMN account TEXT');
+    }
+    if (!requestColumns.some(column=>column.name==='visit')) {
+      this.sql.exec('ALTER TABLE service_requests ADD COLUMN visit TEXT');
     }
     this.sql.exec('CREATE INDEX IF NOT EXISTS service_requests_account ON service_requests(account,id)');
     // Remove only the legacy address field values, preserving activity and vote records.
@@ -293,11 +312,11 @@ export class Community extends DurableObject {
         if (code!=='' && !isTrackingCode(code)) return error('Enter a valid tracking ID.');
         const targetDigest=code?await trackingDigestOf(code):'';
         const rows=this.sql.exec(
-          'SELECT id, service, phone, locality, status, created, updated, revision, tracking_code AS trackingId '+
+          'SELECT id, service, phone, locality, visit, status, created, updated, revision, tracking_code AS trackingId '+
           'FROM service_requests WHERE (?=0 OR id<?) AND (?=1 OR status=?) '+
           "AND (?='' OR tracking_digest=?) ORDER BY id DESC LIMIT 26",
           before,before,all?1:0,data.status,targetDigest,targetDigest).toArray();
-        const items=rows.slice(0,25);
+        const items=rows.slice(0,25).map(requestWithVisit);
         if (code && items.length) {
           this.saveTrackingCode(targetDigest,code);
           items[0].trackingId=code;
@@ -308,10 +327,16 @@ export class Community extends DurableObject {
       if (!Number.isSafeInteger(data.id) || data.id<1 ||
           !Number.isSafeInteger(data.revision) || data.revision<1 ||
           !requestStatuses.includes(data.status)) return error('Invalid status update.');
+      // Omitted visit preserves the assignment for older status-only clients.
+      const changeVisit=Object.hasOwn(data,'visit');
+      const visit=confirmedVisit(data.visit);
+      if (changeVisit && data.visit!==null && !visit) {
+        return error('Enter the technician name, valid visit date and time, and charge.');
+      }
       const updated=this.sql.exec(
-        'UPDATE service_requests SET status=?, updated=?, revision=revision+1 '+
+        'UPDATE service_requests SET status=?, visit=CASE WHEN ? THEN ? ELSE visit END, updated=?, revision=revision+1 '+
         'WHERE id=? AND revision=? RETURNING id',
-        data.status,Date.now(),data.id,data.revision).toArray();
+        data.status,changeVisit?1:0,visit,Date.now(),data.id,data.revision).toArray();
       if (!updated.length) return error('This request changed. Refresh the queue before updating it.',409);
       return json({saved:true});
     }
@@ -332,10 +357,10 @@ export class Community extends DurableObject {
       const before=data.before ?? 0;
       if (!Number.isSafeInteger(before) || before<0) return error('Invalid page.');
       const rows=this.sql.exec(
-        'SELECT id, service, locality, status, created, updated, tracking_code AS trackingId '+
+        'SELECT id, service, locality, visit, status, created, updated, tracking_code AS trackingId '+
         'FROM service_requests WHERE account=? AND (?=0 OR id<?) ORDER BY id DESC LIMIT 26',
         account,before,before).toArray();
-      const items=rows.slice(0,25);
+      const items=rows.slice(0,25).map(requestWithVisit);
       return json({items,next:rows.length>25?items.at(-1).id:null});
     }
 
