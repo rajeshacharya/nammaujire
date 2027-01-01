@@ -46,6 +46,9 @@
       </select>
       <label>Mobile number<input id="service-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit Indian mobile number" maxlength="20" required></label>
       <label>Locality or nearby landmark<input id="service-locality" type="text" placeholder="For example, near Ujire bus stand" minlength="2" maxlength="120" required></label>
+      <label for="service-help">What do you need help with? (optional)</label>
+      <textarea id="service-help" rows="3" aria-describedby="help-limit" maxlength="110" placeholder="Briefly describe what you need"></textarea>
+      <small id="help-limit"></small>
       <button type="submit" disabled>Send booking request</button>
       <p id="service-feedback" role="status"></p>
     </form>
@@ -57,7 +60,7 @@
     </section>
   </div>
   <noscript>Enable JavaScript to send a booking request.</noscript>
-  <script type="module" src="/service-requests.js?v=account1"></script></main>
+  <script type="module" src="/service-requests.js?v=help1"></script></main>
 <footer class="wrap"><a href="/" class="brand"><img class="brand-logo" src="/images/seal-180.png" alt="">Namma Ujire</a><a href="/contacts/">Emergency numbers</a><a href="/community/">Community</a><a href="/daily/">Local news</a><div class="social-links" role="group" aria-label="Namma Ujire social media">
     <a class="social-link social-link--facebook" href="https://www.facebook.com/nammellaraujire"
       target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)">

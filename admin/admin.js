@@ -106,7 +106,8 @@ if(location.protocol!=='https:') {
     const article=document.createElement('article');
     article.className='panel';
     const heading=document.createElement('h3');
-    heading.textContent='Request #'+item.id+' · '+(item.service ?? 'Plumber')+' · '+item.locality;
+    const [area,...parts]=item.locality.split(' | Help: ');
+    heading.textContent='Request #'+item.id+' · '+(item.service ?? 'Plumber')+' · '+area;
     const phone=document.createElement('a');
     phone.href='tel:'+item.phone;
     phone.textContent='Call '+item.phone;
@@ -132,7 +133,14 @@ if(location.protocol!=='https:') {
     button.disabled=true;
     select.onchange=()=>{button.disabled=select.value===item.status;};
     form.append(label,button);
-    article.append(heading,contact,date,form);
+    article.append(heading);
+    if(parts.length){
+      const note=document.createElement('p');
+      note.textContent='Help needed: '+parts.join(' | Help: ');
+      note.style.overflowWrap='anywhere';
+      article.append(note);
+    }
+    article.append(contact,date,form);
     form.onsubmit=async event=>{
       event.preventDefault();
       const current=version;

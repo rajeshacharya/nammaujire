@@ -60,10 +60,13 @@ const serviceRequestPage=`
       <label for="requested-service">Service</label>
       <select id="requested-service" required>
         <option value="">Choose a service</option>
-        ${services.map(name=>'<option>'+esc(name)+'</option>').join('')}
+        ${services.map(([name])=>'<option>'+esc(name)+'</option>').join('')}
       </select>
       <label>Mobile number<input id="service-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit Indian mobile number" maxlength="20" required></label>
       <label>Locality or nearby landmark<input id="service-locality" type="text" placeholder="For example, near Ujire bus stand" minlength="2" maxlength="120" required></label>
+      <label for="service-help">What do you need help with? (optional)</label>
+      <textarea id="service-help" rows="3" aria-describedby="help-limit" maxlength="110" placeholder="Briefly describe what you need"></textarea>
+      <small id="help-limit"></small>
       <button type="submit" disabled>Send booking request</button>
       <p id="service-feedback" role="status"></p>
     </form>
@@ -78,7 +81,7 @@ const serviceRequestPage=`
     </section>
   </div>
   <noscript>Enable JavaScript to send a booking request.</noscript>
-  <script type="module" src="/service-requests.js?v=6"></script>`;
+  <script type="module" src="/service-requests.js?v=help1"></script>`;
 const trackingPage=`
   <div class="service-flow">
     <div class="service-nav"><a href="/services/">← All services</a></div>
@@ -103,7 +106,7 @@ const trackingPage=`
     </div>
   </div>
   <noscript>Enable JavaScript to check the status of a request.</noscript>
-  <script type="module" src="/service-requests.js?v=6"></script>`;
+  <script type="module" src="/service-requests.js?v=help1"></script>`;
 const requestTitle='Book a service in Ujire | Namma Ujire';
 const requestDescription='Send a booking request for a local service in Ujire.';
 page('/services/request/',requestTitle,requestDescription,serviceRequestPage);

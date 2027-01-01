@@ -1,6 +1,19 @@
 import {getMarketAccount,setMarketAccount} from '/market-account.js?v=1';
 const endpoint = 'https://nammaujire-board.rajeshacharya65.workers.dev/service-requests';
 const get = id => document.getElementById(id);
+// The v2 booking API stores a single private 120-character location line.
+const noteMarker=' | Help: ';
+const examples={
+  'Plumber':'The kitchen tap is leaking.',
+  'Electrician':'The lights in one room have stopped working.',
+  'Auto Rickshaw':'Pickup at Ujire bus stand at 9 am for SDM College.',
+  'Barber':'I need a haircut and beard trim.',
+  'Aluminium Cupboards & Fabrication':'I need an aluminium cupboard for the kitchen.',
+  'Plywood Cupboards & Carpentry':'A wardrobe door needs new hinges.',
+  'Inverter and Battery Service':'My inverter battery drains quickly.',
+  'AC Service':'My AC is running but is not cooling.',
+  'Appliance Repair':'My washing machine is not draining.'
+};
 const trackingPath = '/services/track/';
 const codePattern = /^[a-f0-9]{32}$/;
 const format = new Intl.DateTimeFormat('en-IN', {
@@ -52,6 +65,24 @@ async function booking(form) {
     (location.pathname.startsWith('/services/plumbing/')?'Plumber':'');
   const selected=selectedName==='Auto rickshaw'?'Auto Rickshaw':selectedName;
   if ([...serviceInput.options].some(option=>option.value===selected)) serviceInput.value=selected;
+  const areaInput=get('service-locality');
+  const help=get('service-help');
+  const clean=input=>input.value.trim().replace(/\s+/g,' ');
+  function updateHelp(){
+    const area=clean(areaInput);
+    const available=Math.max(0,120-noteMarker.length-Math.max(2,area.length));
+    const remaining=available-clean(help).length;
+    help.placeholder=examples[serviceInput.value] || 'Briefly describe what you need';
+    areaInput.setCustomValidity(area.length<2?'Enter a locality or landmark.':
+      area.includes(noteMarker)?'Put the help details in the optional field below.':'');
+    help.setCustomValidity(remaining<0?'Shorten the note or locality to continue.':'');
+    get('help-limit').textContent=remaining<0?'Shorten the note or locality by '+(-remaining)+' characters.':
+      remaining+' characters left for your note. Leave out passwords and payment details.';
+  }
+  form.addEventListener('input',updateHelp);
+  serviceInput.addEventListener('change',updateHelp);
+  form.addEventListener('reset',()=>queueMicrotask(updateHelp));
+  updateHelp();
   const confirmation=get('booking-confirmation');
   const signIn=get('service-sign-in');
   const login=get('service-login-link');
@@ -91,7 +122,10 @@ async function booking(form) {
     const service=serviceInput.value;
     const bookingSession=session;
     const phone=get('service-phone').value.trim();
-    const locality=get('service-locality').value.trim();
+    updateHelp();
+    if(!form.reportValidity()) return;
+    const note=clean(help);
+    const locality=clean(areaInput)+(note?noteMarker+note:'');
     if (!pending || pending.service!==service || pending.phone!==phone || pending.locality!==locality) {
       const code=Array.from(crypto.getRandomValues(new Uint8Array(16)),
         byte=>byte.toString(16).padStart(2,'0')).join('');
@@ -237,10 +271,17 @@ function requestHistory() {
     status.className='service-status';
     status.textContent=item.status;
     const details=document.createElement('p');
-    details.textContent=item.locality+' · Updated '+format.format(item.updated)+' IST';
+    const [area,...parts]=item.locality.split(noteMarker);
+    details.textContent=area+' · Updated '+format.format(item.updated)+' IST';
     const tracking=document.createElement('code');
     tracking.textContent=item.trackingId?'Tracking ID '+item.trackingId:'';
-    card.append(title,status,details,tracking);
+    card.append(title,status,details);
+    if(parts.length){
+      const note=document.createElement('p');
+      note.textContent='Help needed: '+parts.join(noteMarker);
+      card.append(note);
+    }
+    card.append(tracking);
     return card;
   }
 
