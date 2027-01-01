@@ -11,6 +11,7 @@ const json = (body, status=200) => Response.json(body, {status, headers});
 const error = (message, status=400) => json({error:message},status);
 
 const servicePath = '/service-requests';
+const adminSessionPath = '/admin-session';
 const marketPath = '/marketplace';
 const marketCategories = ['Furniture','Electronics','Appliances','Vehicles & parts','Tools & garden','Clothing','Books & study','Sports & hobbies','Other'];
 const marketConditions = ['New','Like new','Good','Fair','Needs repair'];
@@ -74,6 +75,12 @@ export default {
         return error('Open the secure Namma Ujire marketplace.',403);
       }
       return env.BOARD.get(env.BOARD.idFromName('ujire-marketplace')).fetch(request);
+    }
+    if (path===adminSessionPath) {
+      if (request.method==='OPTIONS') return new Response(null,{status:204,headers});
+      if (request.method!=='POST' || request.headers.get('Origin')!==origin ||
+          request.headers.get('Content-Type')?.split(';')[0]!=='application/json') return error('Forbidden',403);
+      return env.BOARD.get(env.BOARD.idFromName('ujire')).fetch(request);
     }
     if (path===servicePath) {
       if (request.method==='OPTIONS') return new Response(null,{status:204,headers});
@@ -162,6 +169,9 @@ export class Community extends DurableObject {
         account TEXT
       );
       CREATE INDEX IF NOT EXISTS service_requests_created ON service_requests(created);
+      CREATE TABLE IF NOT EXISTS admin_sessions (
+        digest TEXT PRIMARY KEY, key_digest TEXT NOT NULL
+      ) WITHOUT ROWID;
     `);
     const requestColumns=this.sql.exec('PRAGMA table_info(service_requests)').toArray();
     if (!requestColumns.some(column=>column.name==='service')) {
@@ -211,6 +221,49 @@ export class Community extends DurableObject {
       crypto.subtle.timingSafeEqual(await digest(key),await digest(this.adminKey));
   }
 
+  async adminSession(request) {
+    const data=await readServicePayload(request);
+    if (data?.action==='login') {
+      if (!await this.adminAuthorized(data.key)) return error('Incorrect admin key.',403);
+      const token=randomToken();
+      const [sessionDigest,keyDigest]=await Promise.all([trackingDigestOf(token),trackingDigestOf(this.adminKey)]);
+      this.storage.transactionSync(()=>{
+        this.sql.exec('DELETE FROM admin_sessions WHERE key_digest!=?',keyDigest);
+        this.sql.exec('INSERT INTO admin_sessions VALUES (?,?)',sessionDigest,keyDigest);
+      });
+      return json({token});
+    }
+    if (data?.action==='logout' && marketKey(data.session)) {
+      this.sql.exec('DELETE FROM admin_sessions WHERE digest=?',await trackingDigestOf(data.session));
+      return json({saved:true});
+    }
+    return error('Invalid admin session request.');
+  }
+
+  async validAdminSession(token) {
+    if (!marketKey(token) || typeof this.adminKey!=='string' || this.adminKey.length<24) return false;
+    const [sessionDigest,keyDigest]=await Promise.all([trackingDigestOf(token),trackingDigestOf(this.adminKey)]);
+    return Boolean(this.sql.exec('SELECT 1 FROM admin_sessions WHERE digest=? AND key_digest=?',
+      sessionDigest,keyDigest).toArray().length);
+  }
+
+  async adminRejection(data,market=false) {
+    if (data.adminSession===undefined) {
+      return await this.adminAuthorized(data.adminKey)?null:error('Incorrect admin key.',403);
+    }
+    let valid=false;
+    if (marketKey(data.adminSession)) {
+      if (market) {
+        const namespace=this.marketEmailSettings.BOARD;
+        const admin=namespace.get(namespace.idFromName('ujire'));
+        const response=await admin.fetch('https://internal/verify-admin-session', {method:'POST',body:data.adminSession});
+        if (response.status!==204 && response.status!==401) return error('Could not check your admin sign-in.',503);
+        valid=response.status===204;
+      } else valid=await this.validAdminSession(data.adminSession);
+    }
+    return valid?null:error('Admin sign-in is no longer valid. Sign in again.',401);
+  }
+
   async serviceAccount(session) {
     if (!marketKey(session)) return null;
     const namespace=this.marketEmailSettings.BOARD;
@@ -229,7 +282,8 @@ export class Community extends DurableObject {
     }
 
     if (data.action==='list' || data.action==='update') {
-      if (!await this.adminAuthorized(data.adminKey)) return error('Incorrect admin key.',403);
+      const rejection=await this.adminRejection(data);
+      if (rejection) return rejection;
       if (data.action==='list') {
         const before=data.before ?? 0;
         if (!Number.isSafeInteger(before) || before<0) return error('Invalid page.');
@@ -646,7 +700,8 @@ export class Community extends DurableObject {
       return item?json({item}):error('Listing not found.',404);
     }
     if (data.action==='admin-list' || data.action==='admin-review' || data.action==='admin-photo') {
-      if (!await this.adminAuthorized(data.adminKey)) return error('Incorrect admin key.',403);
+      const rejection=await this.adminRejection(data,true);
+      if (rejection) return rejection;
       if (data.action==='admin-photo') {
         if (!marketId(data.id) || !Number.isInteger(data.position) || data.position<0 || data.position>3) return error('Invalid photo.');
         const row=this.sql.exec('SELECT jpeg FROM market_photos WHERE listing=? AND position=?',data.id,data.position).toArray()[0];
@@ -910,6 +965,10 @@ export class Community extends DurableObject {
   async fetch(request) {
     if (new URL(request.url).pathname.startsWith(marketPath)) return this.marketRequest(request);
     if (new URL(request.url).pathname===servicePath) return this.serviceRequest(request);
+    if (new URL(request.url).pathname===adminSessionPath) return this.adminSession(request);
+    if (request.url==='https://internal/verify-admin-session' && request.method==='POST') {
+      return new Response(null,{status:await this.validAdminSession(await request.text())?204:401});
+    }
     // The public fetch handler does not forward this internal session lookup.
     if (request.url==='https://internal/service-account' && request.method==='POST') {
       this.setupMarket();
@@ -955,8 +1014,8 @@ export class Community extends DurableObject {
     if (rate.count>20) return error('Please wait a minute before trying again.',429);
     if (admin) {
       if (!this.adminKey || this.adminKey.length<24) return error('Admin access is not configured.',503);
-      if (!await this.adminAuthorized(data.adminKey))
-        return error('Incorrect admin key.',403);
+      const rejection=await this.adminRejection(data);
+      if (rejection) return rejection;
       if(data.action==='admin-stats'){
         const since=day-([1,7,30].includes(data.days)?data.days:7)+1;
         this.sql.exec('DELETE FROM visits WHERE day<?',day-29);
