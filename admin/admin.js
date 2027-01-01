@@ -1,17 +1,17 @@
+import {adminRequest,endAdminSession,hasAdminSession,startAdminSession} from './session.js?v=1';
+
 'use strict';
 if(location.protocol!=='https:') {
   document.querySelector('#login').hidden=true;
   location.replace('https://nammaujire.com/admin/');
 } else {
   const $=id=>document.getElementById(id);
-  let key='',offset=0,timer,version=0;
+  let offset=0,version=0;
   let requestPages=[0], nextRequestPage=null;
   let requestCode='';
   const requestStatuses=['Pending','In progress','On hold','Completed'];
-  function logout(message=''){
-    clearTimeout(timer);
+  function showSignedOut(message=''){
     version++;
-    key='';
     offset=0;
     $('posts').replaceChildren();
     clearStats();
@@ -25,18 +25,7 @@ if(location.protocol!=='https:') {
     $('login').hidden=false;
     $('status').textContent=message;
   }
-  window.addEventListener('pagehide',()=>logout());
-  async function request(action,fields,route='board'){
-    clearTimeout(timer);
-    timer=setTimeout(()=>logout('Session expired. Sign in again.'),15*60*1000);
-    const response=await fetch('https://nammaujire-board.rajeshacharya65.workers.dev/'+route,{
-      method:'POST',headers:{'Content-Type':'application/json'},redirect:'error',credentials:'omit',
-      body:JSON.stringify({action,adminKey:key,...fields}),signal:AbortSignal.timeout(15000)
-    });
-    const data=await response.json();
-    if(!response.ok) throw Error(data.error||'Request failed.');
-    return data;
-  }
+  const request=(action,fields,route='board')=>adminRequest(route,action,fields);
   function card(item){
     const article=document.createElement('article');
     article.className='panel';
@@ -63,7 +52,8 @@ if(location.protocol!=='https:') {
         if(current!==version)return;
         if(!result.saved)throw Error('Deletion not confirmed.');
         await load(offset);
-      }catch(e){if(current===version)logout(e.message);}
+      }catch(e){if(current===version)$('status').textContent=e.message;}
+      finally {button.disabled=false;}
     };
     return article;
   }
@@ -82,13 +72,24 @@ if(location.protocol!=='https:') {
       $('prev').disabled=!start;
       $('next').disabled=!data.more;
       $('number').textContent='Page '+(1+start/25);
-    }catch(e){if(current===version)logout(e.message);}
+    }catch(e){if(current===version)$('status').textContent=e.message;}
   }
-  $('login').onsubmit=e=>{
+  $('login').onsubmit=async e=>{
     e.preventDefault();
-    key=$('key').value;
+    const button=$('login').querySelector('button');
+    if (button.disabled) return;
+    const key=$('key').value;
     $('key').value='';
-    load(0);
+    button.disabled=true;
+    $('status').textContent='Signing in…';
+    try {
+      await startAdminSession(key);
+      await load(0);
+    } catch (error) {
+      $('status').textContent=error.message;
+    } finally {
+      button.disabled=false;
+    }
   };
   function switchTab(tab){
     const sections={moderate:'moderation','service-requests':'service-queue',traffic:'analytics'};
@@ -257,8 +258,18 @@ if(location.protocol!=='https:') {
   $('request-refresh').onclick=()=>loadRequests();
   $('request-prev').onclick=()=>{requestPages.pop();return loadRequests();};
   $('request-next').onclick=()=>{requestPages.push(nextRequestPage);return loadRequests();};
-  $('logout').onclick=()=>logout();
+  $('logout').onclick=async ()=>{
+    $('logout').disabled=true;
+    try {await endAdminSession();}
+    catch (error) {$('status').textContent=error.message;}
+    finally {$('logout').disabled=false;}
+  };
   $('refresh').onclick=()=>load(offset);
   $('prev').onclick=()=>load(offset-25);
   $('next').onclick=()=>load(offset+25);
+  window.addEventListener('admin-session-change',event=>{
+    if (hasAdminSession()) load(0);
+    else showSignedOut(event.detail);
+  });
+  if (hasAdminSession()) load(0);
 }

@@ -1,41 +1,30 @@
-const endpoint='https://nammaujire-board.rajeshacharya65.workers.dev/marketplace';
+import {adminRequest,endAdminSession,hasAdminSession,startAdminSession} from '../session.js?v=1';
 const get=id=>document.getElementById(id);
 const login=get('market-login');
 const panel=get('market-admin-panel');
 const queue=get('market-review');
 const status=get('market-feedback');
 const price=new Intl.NumberFormat('en-IN',{maximumFractionDigits:0,style:'currency',currency:'INR'});
-let key='';
 let version=0;
-let timer;
 let photos=[];
 function clear() {
   for (const url of photos) URL.revokeObjectURL(url);
   photos=[];
   queue.replaceChildren();
 }
-function signOut(message='') {
-  clearTimeout(timer);
+function showSignedOut(message='') {
   version++;
-  key='';
   clear();
   login.hidden=false;
   panel.hidden=true;
   status.textContent=message;
 }
-async function api(action,fields={}) {
-  clearTimeout(timer);
-  timer=setTimeout(()=>signOut('Your session ended. Sign in again.'),15*60*1000);
-  const response=await fetch(endpoint,{
-    method:'POST',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',
-    headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(12000),
-    body:JSON.stringify({action,adminKey:key,...fields})
-  });
-  if (response.ok && action==='admin-photo') return response.blob();
-  const data=await response.json().catch(()=>null);
-  if (!response.ok || !data) throw Error(data?.error==='Not found'
-    ? 'Marketplace moderation requires the updated Worker.' : data?.error || 'Marketplace unavailable.');
-  return data;
+async function api(action,fields) {
+  try {return await adminRequest('marketplace',action,fields);}
+  catch (error) {
+    if (error.message==='Not found') throw Error('Marketplace moderation requires the updated Worker.');
+    throw error;
+  }
 }
 function create(tag,text='') {
   const node=document.createElement(tag);
@@ -112,15 +101,36 @@ async function load(message='') {
     status.textContent=message || (items.length?'':'No listings need review.');
     queue.replaceChildren(...items.map(item=>card(item,current)));
   } catch(error) {
-    if (current===version) signOut(error.message);
+    if (current===version) status.textContent=error.message;
   }
 }
-login.addEventListener('submit',event=>{
+login.addEventListener('submit',async event=>{
   event.preventDefault();
-  key=get('market-admin-key').value;
+  const button=login.querySelector('button');
+  if (button.disabled) return;
+  const key=get('market-admin-key').value;
   get('market-admin-key').value='';
-  load();
+  button.disabled=true;
+  status.textContent='Signing in…';
+  try {
+    await startAdminSession(key);
+    await load();
+  } catch (error) {
+    status.textContent=error.message;
+  } finally {
+    button.disabled=false;
+  }
 });
 get('market-refresh').onclick=()=>load();
-get('market-signout').onclick=()=>signOut();
-window.addEventListener('pagehide',()=>signOut());
+const signout=get('market-signout');
+signout.onclick=async ()=>{
+  signout.disabled=true;
+  try {await endAdminSession();}
+  catch (error) {status.textContent=error.message;}
+  finally {signout.disabled=false;}
+};
+window.addEventListener('admin-session-change',event=>{
+  if (hasAdminSession()) load();
+  else showSignedOut(event.detail);
+});
+if (hasAdminSession()) load();
